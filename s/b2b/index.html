@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en"><head>
+<title>B2B Demand Generation: MQL to SQL Pipeline Model | Wendel Freitas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="How Wendel de Freitas builds B2B demand generation: a scored account model, an MQL to SQL handoff with SLAs, segment routing across direct, distributor and online channels, and the executive dashboard behind it. Illustrative model.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V8C7DKJK8P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V8C7DKJK8P");</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: wendelfreitas.com look. Near-black ground, lime accent, Inter 700 headlines. Sticky tab bar, one view per tab. */
+:root{
+  --bg:#0a0a0a; --panel:#111311; --panel2:#171a16; --line:#252a23; --ink:#F5F5F0; --muted:#98a191;
+  --lime:#C8F135; --lime-ink:#0a0a0a; --green:#3cb54e; --deep:#2e7b3e; --amber:#F2B84B; --red:#FF6B5E;
+  --tt:#25F4EE; --ttp:#FE2C55; --ig:#E1306C;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 1px 1px,rgba(200,241,53,.07) 1px,transparent 0);background-size:26px 26px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--sans);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,6.6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lime{color:var(--lime)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.lede{max-width:64ch;color:var(--muted);font-size:1.05rem;margin-top:14px}
+.muted{color:var(--muted)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{width:20px;height:20px;fill:currentColor;flex:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding-block:10px}
+.wf{height:30px;width:auto;flex:none;display:block}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--muted);padding:8px 13px;border-radius:99px;border:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--lime-ink);background:var(--lime);font-weight:700}
+nav a.cta{border-color:var(--line)}
+nav a.cta[aria-current="page"]{border-color:var(--lime)}
+
+/* generic */
+.view{padding-bottom:40px}
+section{padding-block:52px;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:44px}
+.head{display:flex;flex-direction:column;gap:6px;margin-bottom:26px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);width:fit-content}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.pill{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;align-self:flex-start;display:inline-block}
+.p-live{color:var(--lime)} .p-built{color:var(--amber)} .p-ramp{color:var(--muted)} .p-est{color:var(--tt)} .p-rep{color:var(--lime)} .p-when{color:var(--amber)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:6px;background:var(--lime);color:var(--lime-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.logos .lg{background:var(--panel);border:1px solid var(--line);border-radius:8px;height:96px;display:grid;place-items:center;padding:14px;position:relative}
+.logos .lg.wide{grid-column:1/-1}
+.logos img{max-width:100%;max-height:64px;width:auto;height:auto;display:block}
+.lg .cap{position:absolute;right:10px;bottom:6px;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.stat b{display:block;font-size:clamp(1.5rem,4.4vw,2.2rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.stat.hot{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.stat.hot span{color:#2b3a08}
+.stat .pill{margin-top:8px}
+
+/* brand header on tab pages */
+.bhead{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media(max-width:620px){.bhead{grid-template-columns:1fr}}
+.bhead .lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:220px;height:130px;display:grid;place-items:center;padding:20px;position:relative}
+.bhead .lg img{max-width:100%;max-height:84px;width:auto;height:auto}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.soc{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;min-width:0}
+.soc .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}
+.soc .ic.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4);color:#fff}
+.soc .ic.tt{background:#000;color:#fff;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.soc .ic.wa{background:#1f9d55;color:#fff}
+.soc b{display:block;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.soc small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--muted);overflow-wrap:anywhere}
+
+/* role panel */
+.role{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:22px}
+.role h3{font-size:1.35rem;margin-top:6px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.rg div{min-width:0}
+.rg svg{color:var(--lime);margin-bottom:6px}
+.rg b{display:block;font-size:.95rem;margin-bottom:4px}
+.rg p{font-size:.86rem;color:var(--muted)}
+.role .fine{font-size:.76rem;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card p{font-size:.92rem;color:var(--muted)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .top svg{color:var(--lime)}
+.card.link{text-decoration:none;transition:border-color .15s}
+.card.link:hover{border-color:var(--lime)}
+.card .lgs{height:70px;display:grid;place-items:center;background:var(--bg);border-radius:8px;padding:12px}
+.card .lgs img{max-height:46px;max-width:80%;width:auto;height:auto}
+.mini{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.mini div{font-size:.74rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.mini b{font-size:1.2rem;color:var(--ink);display:flex;align-items:center;gap:6px}
+.mini b svg{width:15px;height:15px;color:var(--muted)}
+.go{margin-top:auto;font-size:.86rem;font-weight:600;color:var(--lime)}
+
+/* chart */
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.chart h3{margin-bottom:4px}
+.chart .sub{font-size:.84rem;color:var(--muted);margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(130px,200px) 1fr 66px;gap:10px;align-items:center;padding-block:6px;font-size:.88rem}
+.row .t{display:flex;align-items:center;gap:8px;min-width:0}
+.row .t svg{width:16px;height:16px;color:var(--muted)}
+.row .t span{display:block;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+.meter{height:14px;background:var(--panel2);border-radius:3px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:var(--w);background:var(--lime)}
+.meter.tt i{background:var(--tt)}
+.meter b{position:absolute;top:0;bottom:0;left:var(--m);width:2px;background:var(--amber)}
+.row output{font-family:var(--mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:1fr 60px}.row .meter{grid-column:1/-1;order:3}}
+.vb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:200px;align-items:end;padding-top:22px}
+.vb .pair i.a{position:relative}
+.vb .pair i.a u{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:600 .56rem var(--mono);color:var(--fg);text-decoration:none;white-space:nowrap}
+.vb .col{display:flex;flex-direction:column;height:100%;justify-content:flex-end;gap:6px;min-width:0}
+.vb .pair{display:flex;gap:3px;align-items:flex-end;flex:1;min-height:0}
+.vb .pair i{flex:1;border-radius:2px 2px 0 0;min-height:2px}
+.vb .a{background:var(--lime)} .vb .b{background:var(--tt)}
+.vb .col span{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-align:center;white-space:nowrap}
+.key2{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.key2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step svg{color:var(--lime)}
+.step p{font-size:.85rem;color:var(--muted)}
+.step .n{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+
+/* kpi tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.kpi b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-top:6px}
+.kpi.key b{color:var(--lime)}
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.model .mh{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.seg button{font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:none;border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.84rem;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);font-weight:400}
+tr.tot td{border-top:1px solid var(--lime);font-weight:700;color:var(--lime)}
+td.z{color:#4d5548}
+td.src,th.src{text-align:left;color:var(--muted);font-size:.74rem}
+.note{font-size:.78rem;color:var(--muted);margin-top:14px;max-width:80ch}
+.note a{color:var(--lime)}
+
+.wf-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:18px;background:var(--panel2)}
+.wf-bar i{display:block;height:100%;width:var(--w);min-width:2px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 18px;margin-top:16px;font-size:.84rem}
+.legend div{display:flex;align-items:center;gap:8px;min-width:0}
+.legend i{width:11px;height:11px;border-radius:2px;flex:none}
+.legend output{margin-left:auto;font-family:var(--mono);font-size:.78rem}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin-top:20px}
+.sliders label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted)}
+.sliders label span{display:flex;justify-content:space-between}
+.sliders output{color:var(--ink);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--lime)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.panel ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.panel li{margin-bottom:6px}
+.panel.lime{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.panel.lime ul{color:#2b3a08}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.day{border-left:3px solid var(--lime);padding:2px 0 2px 18px}
+.day ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.day li{margin-bottom:5px}
+.twologo{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.twologo .x{font-family:var(--mono);color:var(--muted)}
+.twologo .lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;height:84px;padding:14px 20px;display:grid;place-items:center}
+.twologo img{max-height:50px;max-width:200px;width:auto;height:auto}
+.twologo svg{height:44px;width:auto}
+
+/* strategy cards */
+.strat{counter-reset:s}
+.strat .card{position:relative;padding-top:44px}
+.strat .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:16px;left:20px;font-family:var(--mono);font-size:.72rem;color:var(--lime);letter-spacing:.1em}
+.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.box div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.84rem;color:var(--muted)}
+.box svg{color:var(--lime);margin-bottom:6px}
+.box b{display:block;color:var(--ink);font-size:.9rem;margin-bottom:2px}
+
+
+/* scorecard */
+.bigrow{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:12px}
+@media(max-width:760px){.bigrow{grid-template-columns:1fr 1fr 1fr}.bigrow .big{grid-column:1/-1}}
+.big{background:var(--lime);color:var(--lime-ink);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.big span{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.big b{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:.84rem;color:#2b3a08}
+.bigk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.bigk span{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bigk b{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bigk small{font-size:.74rem;color:var(--muted)}
+.defs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.76rem;color:var(--muted)}
+.defs b{color:var(--lime);font-family:var(--mono);font-weight:500;margin-right:4px}
+
+.scope{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;font-size:.82rem;color:var(--muted)}
+.scope svg{width:18px;height:18px;color:var(--lime);margin-top:2px}
+.scope b{color:var(--ink)}
+.co{display:flex;align-items:center;gap:10px}
+.co img{width:44px;height:26px;object-fit:contain;flex:none;background:#0a0a0a;border-radius:4px}
+.chs{display:inline-flex;gap:5px;vertical-align:middle;margin-right:8px}
+.ch{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font:700 12px/1 var(--sans);flex:none}
+.ch svg{width:14px;height:14px}
+.ch.g{background:#fff;color:#4285F4}
+.ch.m{background:#0866FF;color:#fff}
+.ch.s{background:#FFFC00;color:#000}
+.ch.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4);color:#fff}
+.ch.tt{background:#000;color:#fff;box-shadow:inset -1.5px -1.5px 0 var(--ttp),inset 1.5px 1.5px 0 var(--tt)}
+td.chan{white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding-block:36px 56px;font-size:.84rem;color:var(--muted)}
+footer .row2{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--ink);font-family:var(--mono);font-size:.82rem}
+footer .row2 svg.wf{height:26px}
+
+/* v3: navigation */
+.bar{padding-block:0}
+.bar .b1{display:flex;align-items:center;gap:14px;padding-block:10px 6px}
+.bar .b1 .home .wf{height:28px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.85rem;color:var(--lime-ink);background:var(--lime);padding:8px 14px 8px 10px;border-radius:99px;white-space:nowrap}
+.back svg{width:16px;height:16px}
+.crumb{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb b{color:var(--ink);font-weight:500}
+.bar .b2{padding-block:4px 10px;position:relative}
+.bar .b2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:36px;background:linear-gradient(90deg,transparent,rgba(10,10,10,.95));pointer-events:none}
+#nav{gap:8px;scroll-snap-type:x proximity;padding-right:30px}
+#nav a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);scroll-snap-align:start}
+#nav a img{height:18px;width:auto;max-width:54px;background:#fff;border-radius:4px;padding:2px 4px;object-fit:contain}
+#nav a .ov{width:18px;height:18px;border-radius:4px;background:var(--lime);display:inline-block}
+#nav a[aria-current="page"] .ov{background:var(--lime-ink)}
+#nav a .mea{font:700 .58rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:3px;padding:1px 4px}
+#nav a[aria-current="page"] .mea{background:var(--lime-ink);color:var(--lime)}
+@media(max-width:560px){.crumb{display:none}.back{font-size:.8rem}}
+.casenav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.casenav a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.casenav a:hover{border-color:var(--lime)}
+.casenav a.nx{justify-content:flex-end;text-align:right}
+.casenav a.all{background:var(--lime);color:var(--lime-ink);font-weight:800;justify-content:center;border-color:var(--lime)}
+.casenav img{height:26px;width:auto;max-width:90px;background:#fff;border-radius:5px;padding:3px 6px}
+.casenav small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.casenav b{font-size:.95rem}
+.casenav svg{width:18px;height:18px;flex:none}
+@media(max-width:700px){.casenav{grid-template-columns:1fr 1fr}.casenav a.all{grid-column:1/-1;order:-1}}
+
+#nav a[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);font-weight:700}
+.cover + .bhead{grid-template-columns:1fr}.cover + .bhead > .lg{display:none}
+/* v3: hero covers */
+.cover{position:relative;margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/8;min-height:240px;max-width:100%;background:#111}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.45) 45%,rgba(10,10,10,.05) 100%),linear-gradient(0deg,rgba(10,10,10,.75),transparent 55%)}
+.cover .cv{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cover .cvlogo{background:#fff;border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:8px}
+.cover .cvlogo img{height:clamp(26px,4vw,40px);width:auto;max-width:200px}
+.cover .cvlogo .mea{font:800 .7rem var(--mono);background:#0a0a0a;color:var(--lime);border-radius:4px;padding:3px 6px}
+.cover .cvch{display:flex;gap:8px;flex-wrap:wrap}
+.chl{display:inline-flex;align-items:center;gap:7px;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 12px 4px 4px;font-size:.78rem;font-weight:600;color:#fff}
+.chl .ch{width:26px;height:26px;border-radius:99px}
+.chl .ch svg{width:16px;height:16px}
+.cover figcaption{position:absolute;right:10px;top:10px;font:500 .6rem var(--mono);color:rgba(255,255,255,.65);background:rgba(0,0,0,.4);border-radius:4px;padding:3px 6px}
+.cover.mosaic{aspect-ratio:auto;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:4px;background:var(--bg)}
+.cover.mosaic .tile{position:relative;overflow:hidden}
+.cover.mosaic .tile:first-child{grid-row:1/3}
+.cover.mosaic .tile img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.mosaic .tile .lb{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:7px;padding:5px 9px;display:flex;align-items:center;gap:6px}
+.cover.mosaic .tile .lb img{height:20px;width:auto;max-width:110px}
+.cover.mosaic .tile .lb .mea{font:800 .6rem var(--mono);background:#0a0a0a;color:var(--lime);border-radius:3px;padding:2px 4px}
+.cover.mosaic .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.55),transparent 50%);pointer-events:none}
+.cover.mosaic .tile .lb{z-index:2}
+@media(max-width:700px){.cover{aspect-ratio:4/3}.cover.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px 120px}.cover.mosaic .tile:first-child{grid-row:auto;grid-column:1/-1}}
+
+/* v3: profile cards */
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
+a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
+.pcard .pimg{height:120px;background-size:cover;background-position:center top;position:relative}
+.pcard .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 70%)}
+.pcard .pbadge{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;z-index:2;color:#fff}
+.pcard .pbadge svg{width:19px;height:19px}
+.pcard .pbadge.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4)}
+.pcard .pbadge.tt{background:#000;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.pcard .pbadge.wa{background:#1f9d55}
+.pcard .pbody{padding:0 14px 14px;margin-top:-26px;position:relative;z-index:2;display:flex;flex-direction:column;gap:4px}
+.pcard .plogo{height:30px;width:auto;max-width:120px;background:#fff;border-radius:6px;padding:4px 8px;align-self:flex-start;margin-bottom:6px}
+.pcard b{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pcard small{font-size:.74rem;color:var(--muted)}
+.pcard em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--ink);overflow-wrap:anywhere}
+.pcard .pgo{margin-top:6px;font-size:.78rem;font-weight:700;color:var(--lime);display:inline-flex;align-items:center;gap:5px}
+.pcard .pgo svg{width:13px;height:13px}
+
+/* v3: channel tables */
+.chm{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
+.chm th{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:10px 8px;border-bottom:1px solid var(--line)}
+.chm th:first-child{text-align:left}
+.chm td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.chm td.cn{text-align:left}
+.cnw{display:flex;align-items:center;gap:10px}
+.cnw .chs{margin:0}
+.cnw .ch{width:30px;height:30px;border-radius:9px}
+.cnw .ch svg{width:18px;height:18px}
+.cnw b{display:block;font-size:.95rem}
+.cnw small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cell b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
+.cell b.n{color:var(--ink)}
+.cell i{font-style:normal;font:600 .6rem var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.cell span{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
+.cell.z{color:#3a3a3a;font-size:1.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.legend .chl{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.bt{width:100%;border-collapse:collapse;min-width:680px}
+.bt th{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line)}
+.bt td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bt tr{cursor:pointer}
+.bt tr:hover td{background:rgba(200,241,53,.04)}
+.blogo{display:flex;align-items:center;gap:10px}
+.blogo img{height:34px;width:auto;max-width:120px;background:#fff;border-radius:7px;padding:4px 8px}
+.blogo .mea{font:800 .62rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:4px;padding:2px 5px}
+.bt .big1{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:var(--lime)}
+.bt small{display:block;font-size:.72rem;color:var(--muted)}
+.bt .bc{display:flex;align-items:center;gap:8px}
+.bt .bc .ch{width:28px;height:28px;border-radius:8px}
+.bt .bc .ch svg{width:17px;height:17px}
+.bt .go{font-weight:700;color:var(--lime);white-space:nowrap}
+.cov{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cov img{height:22px;width:auto;max-width:76px;background:#fff;border-radius:4px;padding:2px 5px}
+.cov .mea{font:800 .55rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:3px;padding:1px 4px}
+.ch.g{background:#fff}
+
+/* v4: site header + 3-level nav */
+.sitehdr{border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.sitehdr .sh1{display:flex;align-items:center;gap:22px;padding-block:14px}
+.sitehdr .home .wf{height:30px}
+.mainnav{display:flex;gap:26px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mainnav a:hover,.mainnav a.on{color:var(--ink)}
+.mainnav a.on{box-shadow:0 2px 0 var(--lime)}
+.audit{text-decoration:none;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:6px;white-space:nowrap}
+@media(max-width:760px){.audit{display:none}.mainnav{gap:16px}.mainnav a{font-size:.72rem}}
+.bar .lv2{display:flex;align-items:center;gap:12px;padding-block:10px 6px}
+.lvl{font:500 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none}
+.cats{display:flex;gap:4px;background:#121212;border:1px solid var(--line);border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.cats::-webkit-scrollbar{display:none}
+.cats a{font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.cats a:hover{color:var(--ink)}
+.cats a.on{background:var(--lime);color:var(--lime-ink)}
+.bar .lv3{display:flex;align-items:center;gap:10px;padding-block:4px 12px;position:relative}
+.lv3 .tree{flex:none;display:flex;align-items:center;gap:6px;font:600 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);white-space:nowrap}
+.lv3 .tree svg{width:16px;height:16px}
+.lv3 #nav{flex:1}
+.lv3::after{content:"";position:absolute;right:0;top:0;bottom:8px;width:36px;background:linear-gradient(90deg,transparent,rgba(10,10,10,.95));pointer-events:none}
+.crumb2{font:500 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 0 0}
+.crumb2 a{color:var(--muted);text-decoration:none}.crumb2 a:hover{color:var(--lime)}
+.crumb2 b{color:var(--ink);font-weight:500}
+@media(max-width:560px){.lv3 .tree span{display:none}.bar .lv2 .lvl{display:none}}
+/* v4: store link on hero */
+.cover .store{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0a0a0a;font-weight:700;font-size:.78rem;text-decoration:none;border-radius:99px;padding:7px 12px}
+.cover .store svg{width:13px;height:13px}
+/* v4: live feeds */
+.feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:12px;align-items:start}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.fhd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fhd .pb{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.fhd .pb svg{width:18px;height:18px}
+.fhd .pb.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4)}
+.fhd .pb.tt{background:#000;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.fhd .pb.wa{background:#1f9d55}
+.fhd .pl{height:26px;width:auto;max-width:90px;background:#fff;border-radius:5px;padding:3px 7px}
+.fhd .fn{min-width:0}
+.fhd .fn b{display:block;font-size:1.1rem;font-weight:800;line-height:1}
+.fhd .fn small{display:block;font-size:.68rem;color:var(--muted)}
+.fhd .fgo{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.76rem;color:var(--lime);text-decoration:none;white-space:nowrap}
+.fhd .fgo svg{width:13px;height:13px}
+.fbody{background:#fff;line-height:0}
+.fbody iframe{width:100%;border:0;display:block}
+.fbody.tk iframe{height:300px}
+.fbody.img{position:relative;height:260px;background-size:cover;background-position:center}
+.fbody.img .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.85),transparent 60%)}
+.fbody.img .st{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;line-height:1.2}
+.fbody.img .st span{background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 10px;font-size:.72rem}
+.fbody.img .st b{display:block;font-size:1.1rem;color:var(--lime)}
+.fbody.wa{background:var(--panel);padding:16px 14px;line-height:1.4;font-size:.85rem;color:var(--muted)}
+.feedcap{font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-top:26px;display:flex;align-items:center;gap:8px}
+.feedcap i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 4px rgba(255,59,48,.2)}
+
+/* v5 nav: one calm sticky context bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,10,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .ctx{display:flex;align-items:center;gap:14px;min-height:60px;padding-block:8px}
+.up{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.85rem;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:99px;flex:none}
+.up:hover{border-color:var(--lime);color:var(--lime)}
+.up svg{width:16px;height:16px}
+.here{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none}
+.here .sep{margin:0 8px;color:#444}
+.here b{color:var(--ink);font-weight:600}
+.here .cur-sep,.here b{display:none}
+.pills{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:4px 2px;min-width:0}
+.pills::-webkit-scrollbar{display:none}
+.pills a{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#fff;border-radius:99px;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.pills a img{height:22px;width:auto;max-width:92px;display:block}
+.pills a em{font:800 .58rem var(--mono);font-style:normal;letter-spacing:.06em;background:#0a0a0a;color:#fff;border-radius:4px;padding:3px 5px}
+.pills a.pall{background:transparent;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.82rem}
+.pills a.pall svg{width:15px;height:15px}
+.pills a:hover{transform:translateY(-1px)}
+.pills a[aria-current="page"]{border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,241,53,.28)}
+.pills a.pall[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.pills a[aria-current="page"] em{background:var(--lime);color:var(--lime-ink)}
+.switch{display:none;margin-left:auto;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;background:#fff;color:#0a0a0a;border:0;border-radius:99px;font:700 .85rem var(--sans);cursor:pointer;max-width:62vw}
+.switch .swl{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 6px}
+.switch .swl img{height:20px;width:auto;max-width:70px}
+.switch .swl em{font:800 .55rem var(--mono);font-style:normal;background:#0a0a0a;color:#fff;border-radius:3px;padding:2px 4px}
+.switch .caret{width:18px;height:18px;transition:transform .2s;flex:none}
+.switch[aria-expanded="true"] .caret{transform:rotate(180deg)}
+#sw-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csheet{border-top:1px solid var(--line);background:#0d0d0d;padding-block:16px 20px;max-height:calc(100vh - 140px);overflow:auto}
+.csh{font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct{position:relative;display:block;height:120px;border-radius:14px;overflow:hidden;text-decoration:none;background:#1a1a1a;border:2px solid transparent}
+.ct[aria-current="page"]{border-color:var(--lime)}
+.cti{position:absolute;inset:0;background-size:cover;background-position:center 22%}
+.ct .ctl{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:5px 10px}
+.ct .ctl img{height:18px;width:auto;max-width:90px}
+.ct .ctl em{font:800 .55rem var(--mono);font-style:normal;background:#0a0a0a;color:#fff;border-radius:3px;padding:2px 4px}
+.ct .ctl.all{position:static;display:flex;height:100%;border-radius:0;background:var(--lime);color:var(--lime-ink);font-weight:800;justify-content:center}
+.ct:first-child{grid-column:1/-1;height:52px}
+/* main menu on mobile */
+.mbtn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mbtn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mbtn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mbtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mbtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{border-top:1px solid var(--line);padding-block:8px 16px}
+.mmenu .wrap{display:flex;flex-direction:column}
+.mmenu a{padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:1rem}
+.mmenu a.on{color:var(--lime)}
+.mmenu a.audit{margin-top:14px;border:0;text-align:center;border-radius:10px;padding:14px}
+@media(max-width:900px){.here{display:none}}
+@media(max-width:760px){
+  .mainnav,.sitehdr .sh1 > .audit{display:none}
+  .mbtn{display:flex}
+  .sitehdr .sh1{padding-block:10px}
+  .pills{display:none}
+  .switch{display:inline-flex}
+  .bar .ctx{min-height:62px}
+}
+@media(min-width:761px){.csheet{display:none!important}}
+/* v5 overview mosaic: five equal model tiles */
+.cover.mosaic.m5{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:360px;gap:6px;aspect-ratio:auto;background:transparent;border:0}
+.cover.mosaic.m5 .tile{border-radius:14px}
+.cover.mosaic.m5 .tile:first-child{grid-row:auto;grid-column:auto}
+.cover.mosaic.m5 .tile img.ph{object-position:center 22%;transition:transform .4s}
+.cover.mosaic.m5 .tile:hover img.ph{transform:scale(1.04)}
+@media(max-width:900px){.cover.mosaic.m5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-rows:none;scrollbar-width:none}.cover.mosaic.m5::-webkit-scrollbar{display:none}.cover.mosaic.m5 .tile{flex:0 0 62%;height:320px;scroll-snap-align:start}}
+
+[hidden]{display:none!important}
+.csheet .wrap{display:block}
+#nav.pills{gap:8px;padding:4px 2px;scroll-snap-type:none}
+#nav.pills a{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#fff;color:#0a0a0a;border-radius:99px;border:2px solid #fff;font-size:.82rem}
+#nav.pills a.pall{background:transparent;border-color:var(--line);color:var(--ink);font-weight:700}
+#nav.pills a[aria-current="page"]{background:#fff;color:#0a0a0a;border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,241,53,.35)}
+#nav.pills a.pall[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.mmenu a{border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line)}
+/* v5 equal feed heights */
+.feeds{align-items:stretch}
+.feed{display:flex;flex-direction:column}
+.fbody{flex:1;height:var(--fh,440px);overflow:hidden}
+.fbody iframe,.fbody.tk iframe{height:100%!important}
+.fbody.img{height:var(--fh,440px)}
+.fbody.wa{height:auto;flex:1}
+
+/* v6: square profile cards with a scrollable peek of the feed */
+.feeds{align-items:start}
+.fbody{flex:none;height:auto;aspect-ratio:1/1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#c9c9c9 transparent;-webkit-overflow-scrolling:touch}
+.fbody iframe.igf{height:var(--igh,640px)}
+.fbody.tk iframe{height:var(--tkh,700px)}
+.fbody.img{height:auto;overflow:hidden}
+.fbody.wa{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+/* v6: sticky bar hides while scrolling down on phones, returns on scroll up */
+.bar{transition:transform .28s ease}
+@media(max-width:900px){.bar.hide{transform:translateY(calc(-100% - 2px))}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+
+.pills a em,.switch .swl em,.ct .ctl em{display:none!important}
+</style>
+<style>
+/* marketplace page additions */
+.ch.az{background:#131921;color:#FF9900}
+.ch.wm{background:#0071CE;color:#FFC220}
+.mk-logo{height:22px;width:auto}
+#nav.pills a img.wide{max-width:84px}
+.pill.p-rep{border-color:rgba(200,241,53,.35)}
+.rng{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rng:last-child{border-bottom:0}
+.rng .rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.rng .rh b{font-size:.95rem}.rng .rh span{font:500 .68rem var(--mono);color:var(--muted);letter-spacing:.04em}
+.rng .tr{position:relative;height:30px}
+.rng .tr:before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--panel2)}
+.rng .band{position:absolute;top:9px;height:12px;border-radius:6px;background:rgba(255,255,255,.18);left:var(--a);width:calc(var(--b) - var(--a))}
+.rng .dot{position:absolute;top:5px;left:var(--v);width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--lime);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--lime)}
+.rng .dot u{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:700 .7rem var(--mono);text-decoration:none;color:var(--lime);white-space:nowrap}
+.rng .lab{display:flex;justify-content:space-between;font:500 .62rem var(--mono);color:var(--muted)}
+.rng .tr{margin-top:14px}
+.vb .b.amz{background:#FF9900}
+.key2 i.amz{background:#FF9900}
+.brandrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brandrow img{height:44px;width:auto;background:#fff;border-radius:10px;padding:8px 14px}
+.brandrow span{display:inline-flex;align-items:center;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.85rem;background:var(--panel)}
+.fcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.fcard{grid-template-columns:minmax(0,1fr)}}
+.route{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden;min-width:0}
+.route:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.route .rt{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.route .rt b{font-size:1rem}.route .rt small{display:block;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.route dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+@media(max-width:520px){.route dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.route dl div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.route dt{font:500 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.route dd{margin:4px 0 0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.route dd.hi{color:var(--lime)}
+.callout2{margin-top:14px;border:1px solid rgba(200,241,53,.35);background:rgba(200,241,53,.06);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.callout2 svg{width:22px;height:22px;flex:none;stroke:var(--lime);fill:none;stroke-width:1.8;margin-top:2px}
+.callout2 p{margin:0}
+.covr{display:inline-flex;gap:4px;align-items:center}
+</style>
+<style>
+/* site footer on case pages */
+.srcnote{border-top:1px solid var(--line);margin-top:40px;padding-top:22px}
+.srcnote h3{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.srcnote p{color:var(--muted);font-size:.78rem;line-height:1.6;max-width:110ch;margin:0}
+.sitefoot{background:#0a0a0a;border-top:1px solid var(--line);margin-top:56px;padding-block:56px calc(28px + env(safe-area-inset-bottom,0px))}
+.sitefoot .wrap{display:block}
+.sitefoot .fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:760px){.sitefoot .fg{grid-template-columns:1fr 1fr;gap:28px}.sitefoot .fbrand{grid-column:1/-1}}
+.sitefoot .flogo{display:inline-block}.sitefoot .flogo .wf{height:34px;width:auto}
+.sitefoot .fbrand p{color:var(--muted);font-size:.85rem;line-height:1.6;max-width:36ch;margin:14px 0 0}
+.sitefoot h3{font-size:.9rem;font-weight:700;margin:0 0 14px;color:var(--fg)}
+.sitefoot .fl{display:flex;flex-direction:column;gap:10px}
+.sitefoot .fl a,.sitefoot .loc a{color:var(--muted);text-decoration:none;font-size:.85rem}
+.sitefoot .fl a:hover,.sitefoot .loc a:hover{color:var(--lime)}
+.sitefoot .loc{display:flex;flex-direction:column;gap:3px;margin-bottom:16px;font-size:.85rem}
+.sitefoot .loc span{color:var(--muted);font-size:.75rem}
+.sitefoot .fb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.sitefoot .copy{color:var(--muted);font-size:.78rem}
+.sitefoot .soc{display:flex;gap:8px;flex-wrap:wrap;border:0;background:none;padding:0;margin:0;box-shadow:none}
+.sitefoot .soc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line)}
+.sitefoot .soc a:hover{color:var(--lime);border-color:var(--lime)}
+.sitefoot .soc svg{width:15px;height:15px;fill:currentColor}
+.sitefoot .langbar{display:flex;align-items:center;gap:10px}
+.sitefoot .langbar>span{font:500 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wf-lang{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.wf-lang button{background:none;border:0;color:var(--muted);font:600 .7rem var(--mono);letter-spacing:.08em;padding:6px 11px;border-radius:99px;cursor:pointer}
+.wf-lang button.on{background:var(--lime);color:#0a0a0a}
+</style>
+<style>
+/* model heroes: full model, centered, blurred fill behind */
+.cover:not(.mosaic)>.cbg{position:absolute;inset:-40px;background-size:cover;background-position:center 30%;filter:blur(30px) brightness(.5) saturate(1.15)}
+.cover:not(.mosaic)>img{object-fit:contain!important;object-position:center!important}
+.cover:not(.mosaic) .shade{background:linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,0) 38%),linear-gradient(0deg,rgba(10,10,10,.65),transparent 45%)!important}
+.here a.crumb-up{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.25)}
+.here a.crumb-up:hover{color:var(--lime);border-color:var(--lime)}
+.bar a.up.sub{border-color:var(--lime);color:var(--lime)}
+</style>
+<style>
+/* fitted thumbnails */
+.cover.mosaic.mfit .tile{position:relative;overflow:hidden;background:#111}
+.cover.mosaic.mfit .tile>.cbg{position:absolute;inset:-30px;background-size:cover;background-position:center 30%;filter:blur(22px) brightness(.5) saturate(1.15)}
+.cover.mosaic.mfit .tile img.ph{object-fit:contain!important;object-position:center!important;z-index:1}
+.cover.mosaic.mfit .tile::after{z-index:1}
+@media(max-width:900px){
+ .cover.mosaic.m5.mfit{display:grid!important;overflow:visible;grid-template-columns:repeat(6,1fr)!important;grid-template-rows:190px 190px!important;gap:6px}
+ .cover.mosaic.m5.mfit .tile{flex:none;height:auto;grid-column:span 2}
+ .cover.mosaic.m5.mfit .tile:nth-child(n+4){grid-column:span 3}
+ .cover.mosaic.mfit .tile .lb{left:6px;bottom:6px;padding:4px 7px}
+ .cover.mosaic.mfit .tile .lb img{height:15px;max-width:80px}
+}
+.ct{background:#111}
+.ct .ctb{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(16px) brightness(.5)}
+.ct .cti{background-size:contain!important;background-repeat:no-repeat;background-position:center!important}
+
+/* b2b additions */
+.vb .b.sql{background:var(--green)}
+.ch.ps{background:#fff;color:#4285F4}.ch.so{background:#0866FF;color:#fff}.ch.se{background:#1f6f3a;color:#fff}.ch.em{background:var(--amber);color:#0a0a0a}.ch.di{background:#6f5bd6;color:#fff}.ch.ev{background:var(--tt);color:#0a0a0a}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.funnel .fs{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:.84rem}
+.funnel .fs b{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.funnel .fs .fb{height:34px;border-radius:6px;background:var(--panel2);position:relative;overflow:hidden}
+.funnel .fs .fb i{min-width:48px;position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:var(--w);background:var(--lime);border-radius:6px;display:grid;place-items:center;font:800 .82rem var(--sans);color:var(--lime-ink);letter-spacing:-.01em}
+.funnel .fs:nth-child(n+3) .fb i{background:var(--green);color:#fff}
+.funnel .fs:nth-child(n+5) .fb i{background:var(--deep);color:#fff}
+.funnel .fs output{font:700 .78rem var(--mono);color:var(--lime);text-align:right}
+.fkey{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.74rem;color:var(--muted)}
+.fkey span{display:inline-flex;align-items:center;gap:6px}.fkey i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.score{grid-template-columns:1fr}}
+.score .panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.score .panel h3 em{font:700 .72rem var(--mono);font-style:normal;color:var(--lime)}
+.score .row{grid-template-columns:1fr 100px 44px}
+.score .row .t{font-size:.86rem;line-height:1.3}
+.score .row .t span{display:block;font:500 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.sl{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600}
+.sl label output{font-family:var(--mono);color:var(--lime);font-weight:700}
+.sl input[type=range]{width:100%;accent-color:var(--lime)}
+.sl small{font-size:.72rem;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:600px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal>div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.cal b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cal span{display:block;font-size:.72rem;color:var(--muted);margin-top:5px}
+.cal .hot{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}.cal .hot span{color:#2b3a08}
+.stage-tbl td:first-child{white-space:nowrap}
+.own{font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 8px;border:1px solid var(--line);white-space:nowrap}
+.own.mk{color:var(--lime);border-color:rgba(200,241,53,.5)}.own.sl{color:var(--tt);border-color:rgba(37,244,238,.5)}
+.wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:980px){.wk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wk .card{padding:14px}.wk .card .n{font:600 .62rem var(--mono);letter-spacing:.1em;color:var(--lime);text-transform:uppercase}
+.wk .card h3{font-size:.95rem;margin-top:6px}.wk .card p{font-size:.8rem}
+.wk .card .out{margin-top:10px;font:500 .68rem var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.illu{display:inline-flex;align-items:center;gap:6px;font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(242,184,75,.5);border-radius:99px;padding:4px 9px}
+.flow.f5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.flow.f5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.flow.f5{grid-template-columns:1fr}}
+.hero .fun{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero .fun .eyebrow{margin-bottom:12px;display:block}
+</style>
+<link rel="preload" as="style" href="/wf-hero/wf-hero.v2.css">
+<script src="/wf-hero/wf-hero.v3.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.19-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 18.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3 3 2.600 5.500 6 6.500l1.200-1.400-2-1-.9.8c-1-.4-1.900-1.300-2.300-2.300l.8-.9-1-2z" fill="currentColor"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><circle cx="17" cy="9" r="2.400"/><path d="M17 13.800c2.300 0 4 1.500 4 4"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.400"/><circle cx="17" cy="20" r="1.400"/><path d="M3 4h3l2.400 11h9.200L20 8H7"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M14.500 9.200c-.5-.8-1.400-1.200-2.500-1.200-1.400 0-2.400.7-2.400 1.800 0 2.700 5 1.300 5 4 0 1.100-1.100 1.900-2.600 1.900-1.200 0-2.200-.5-2.700-1.400M12 6.500V8M12 16v1.500"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.500" r="3.500"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.500"/><circle cx="5.500" cy="17" r="2.500"/><circle cx="18.500" cy="17" r="2.500"/><path d="M12 8.500v3M12 11.500 6.500 14.800M12 11.500l5.500 3.300"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.500A7 7 0 0 0 5 9.500C5 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.200"/><circle cx="18" cy="6" r="2.200"/><path d="M8 17.500c6 0 2-11 8-11"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M12 9v11M3.500 13h17M12 9c-3-4-6-3-5 0M12 9c3-4 6-3 5 0"/></symbol>
+  <symbol id="meta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 12c-1.800-2.800-3.200-4.500-5-4.500a4.500 4.500 0 0 0 0 9c1.800 0 3.200-1.700 5-4.500zm0 0c1.800 2.800 3.200 4.500 5 4.500a4.500 4.500 0 0 0 0-9c-1.800 0-3.200 1.700-5 4.500z"/></symbol>
+  <symbol id="snap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.500c-2.600 0-4.100 1.900-4.100 4.300v2.200c-.8.100-1.500.5-1.500 1 .2.700 1.100.9 1.600 1.100-.4 1.200-1.400 2.100-2.600 2.500.3.700 1.700.8 2.300.9.300.4.500 1 .9 1.200.9.300 1.800-.4 3.400-.4s2.500.7 3.400.4c.4-.2.600-.8.900-1.200.6-.1 2-.2 2.300-.9-1.200-.4-2.200-1.300-2.600-2.500.5-.2 1.400-.4 1.600-1.100 0-.5-.7-.9-1.500-1V7.800c0-2.400-1.500-4.300-4.100-4.300z"/></symbol>
+  <symbol id="gads" viewBox="0 0 24 24"><line x1="12" y1="5" x2="6" y2="15.6" stroke="#FBBC04" stroke-width="5.2" stroke-linecap="round"/><line x1="12" y1="5" x2="18.4" y2="16.2" stroke="#4285F4" stroke-width="5.2" stroke-linecap="round"/><circle cx="5.9" cy="16.6" r="2.9" fill="#34A853"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="amz" viewBox="0 0 24 24"><path fill="currentColor" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
+  <symbol id="wmt" viewBox="0 0 24 24"><g fill="currentColor"><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(0 12 12)"/><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(60 12 12)"/><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(120 12 12)"/><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(180 12 12)"/><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(240 12 12)"/><rect x="10.7" y="1.4" width="2.6" height="7.6" rx="1.3" transform="rotate(300 12 12)"/></g></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+</svg>
+
+<template id="wflogo"><svg class="wf" viewBox="-3 -3 588 315" role="img" aria-label="Wendel Freitas logo"><path fill="#3cb54e" d="M225 281C214 263 173 192 154 159C112 87 115 94 122 81C127 70 153 26 154 27C154 27 156 30 158 33C160 37 178 67 197 100C224 146 233 160 234 159C235 157 279 82 293 57C308 30 311 26 324 24C326 24 385 24 455 24L582 24L570 45C548 86 546 88 537 90C533 91 507 91 445 91C360 92 359 92 355 94C348 97 343 102 334 119C313 157 243 276 236 287L232 293L225 281ZM110 288C105 279 25 143 9 114L2 102L2 92C2 83 2 82 5 75C10 65 33 27 34 27C35 27 116 166 129 189C147 222 148 233 138 254C133 262 114 291 113 291C113 291 112 290 110 288Z"/><path fill="#2e7b3e" d="M341 298C327 277 308 249 307 246C306 239 310 230 346 171C371 130 371 129 376 126L380 122L453 122C493 122 526 122 526 123C526 123 499 171 494 178C488 189 488 189 458 189C409 190 412 187 369 267C358 288 348 306 348 306C348 307 345 303 341 298Z"/></svg></template>
+
+<header class="sitehdr"><div class="wrap sh1">
+  <a class="home" href="/" aria-label="Wendel Freitas home" data-logo></a>
+  <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/services">Services</a><a href="/cases" class="on">Cases</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  <a class="audit" href="/contact">Get Free Audit &rarr;</a>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div id="mmenu" class="mmenu" role="navigation" aria-label="Main" hidden><div class="wrap"><a href="/">Home</a><a href="/services">Services</a><a href="/cases" class="on">Cases</a><a href="/about">About</a><a href="/contact">Contact</a><a class="audit" href="/contact">Get Free Audit &rarr;</a></div></div>
+</header>
+<div class="bar"><div class="wrap ctx">
+  <a class="up" href="/cases#b2b" data-ga="back_to_cases" aria-label="Back to all cases"><svg viewBox="0 0 24 24"><use href="#chev"/></svg><span>Cases</span></a>
+  <span class="here"><span class="sep">/</span><a class="crumb-up" href="#overview">B2B demand generation</a><span class="sep cur-sep">/</span><b id="crumb-cur">Overview</b></span>
+  <nav id="nav" class="pills" aria-label="B2B demand generation sections"><a href="#overview" data-label="Overview" class="pall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a><a href="#scoring" data-label="Scoring" class="pall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Scoring</a><a href="#playbook" data-label="Playbook" class="pall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5zM9 12h6M9 16h6"/></svg>Playbook</a></nav>
+  <button class="switch" type="button" aria-expanded="false" aria-controls="csheet"><span id="sw-logo" class="swl"></span><span id="sw-name">Overview</span><svg viewBox="0 0 24 24" class="caret"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</div>
+<div id="csheet" class="csheet" hidden><div class="wrap"><p class="csh">B2B demand generation</p><div class="cgrid"><a class="ct" href="#overview" data-label="Overview"><span class="ctl all">Dashboard</span></a><a class="ct" href="#scoring" data-label="Scoring"><span class="ctl all">Scoring model</span></a><a class="ct" href="#playbook" data-label="Playbook"><span class="ctl all">90-day playbook</span></a></div></div></div>
+</div>
+
+<div class="wrap">
+<main class="view" id="v-overview">
+  <section class="first">
+    <div class="hero">
+      <div>
+        <p class="tag">Case study · B2B demand generation</p>
+        <h1 style="margin-top:18px">From inbound interest to <span class="lime">qualified sales pipeline</span></h1>
+        <p class="lede">A B2B manufacturer sells direct, through distributors and online. Marketing creates demand, but sales time is finite. This is the system I build to decide which accounts earn that time: a scored account model, an MQL to SQL handoff with a one-day SLA, routing by segment, and one dashboard the executive team reviews weekly. Every number on this page is Modeled to show the method, not a client result.</p>
+        <div class="btnrow">
+          <a class="btn" href="#b2b-results" data-jump="results">See the dashboard</a>
+          <a class="btn ghost" href="#scoring">Scoring model</a>
+          <a class="btn ghost" href="#playbook">90-day playbook</a>
+        </div>
+      </div>
+      <div class="fun" aria-label="Monthly funnel, Modeled">
+        <span class="eyebrow">Monthly funnel · Modeled</span>
+        <div class="funnel"><div class="fs"><b>Engaged leads</b><div class="fb"><i style="--w:100%">1,000</i></div><output>100%</output></div><div class="fs"><b>MQL</b><div class="fb"><i style="--w:32%">320</i></div><output>32%</output></div><div class="fs"><b>SQL</b><div class="fb"><i style="--w:14%">128</i></div><output>40%</output></div><div class="fs"><b>Opportunity</b><div class="fb"><i style="--w:14%">51</i></div><output>40%</output></div><div class="fs"><b>Closed-won</b><div class="fb"><i style="--w:14%">18</i></div><output>35%</output></div></div>
+        <div class="fkey"><span><i style="background:var(--lime)"></i>Marketing owns</span><span><i style="background:var(--green)"></i>Sales owns</span><span>Percent = conversion from the stage above</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat hot"><b>40%</b><span>MQL to SQL acceptance, the number the handoff is judged on</span></div>
+      <div class="stat"><b>3.5h</b><span>Median speed to lead against a 24-hour SLA</span></div>
+      <div class="stat"><b>$188</b><span>Cost per SQL, blended across paid, content and partners</span></div>
+      <div class="stat"><b>$245K</b><span>Weighted pipeline created per month</span></div>
+    </div>
+  </section>
+
+  <section id="b2b-results">
+    <div class="head"><p class="eyebrow">Executive dashboard · Modeled</p><h2>One page the executive team reads every Monday</h2><p class="lede">Volume first, then quality, then cost. If the first three numbers move the wrong way, the fourth explains why.</p></div>
+    <div class="bigrow">
+      <div class="big"><span>MQLs per month</span><b>320</b><small>From 1,000 engaged leads · 32% qualify</small></div>
+      <div class="bigk"><span>SQLs per month</span><b>128</b><small>40% accepted by sales</small></div>
+      <div class="bigk"><span>New deals per month</span><b>18</b><small>51 opportunities · 35% win rate</small></div>
+      <div class="bigk"><span>Cost per deal</span><b>$1,339</b><small>$24K monthly program spend</small></div>
+    </div>
+    <div class="chart" style="margin-top:14px">
+      <h3>Funnel by stage</h3><p class="sub">Who owns each stage, the exit rule, and the service level attached to it.</p>
+      <div class="scroll" style="margin-top:0"><table class="stage-tbl" style="min-width:720px">
+        <thead><tr><th>Stage</th><th>Per month</th><th>Conversion</th><th>Exit rule</th><th>Owner</th><th>SLA</th></tr></thead>
+        <tbody>
+          <tr><td>Engaged lead</td><td>1,000</td><td>&mdash;</td><td class="src">Email known or gated content opened</td><td><span class="own mk">Marketing</span></td><td>Nurture starts same day</td></tr>
+          <tr><td>MQL</td><td>320</td><td>32%</td><td class="src">Fit &ge; 30 and engagement &ge; 15, total &ge; 55</td><td><span class="own mk">Marketing</span></td><td>Routed within 1 hour</td></tr>
+          <tr><td>SQL</td><td>128</td><td>40%</td><td class="src">Need, decision role, timeline and quantity confirmed</td><td><span class="own sl">Sales</span></td><td>First contact in 24 hours</td></tr>
+          <tr><td>Opportunity</td><td>51</td><td>40%</td><td class="src">Scoped project, budget range, decision process</td><td><span class="own sl">Sales</span></td><td>Proposal in 5 days</td></tr>
+          <tr class="tot"><td>Closed-won</td><td>18</td><td>35%</td><td class="src">First order placed, direct or through a distributor</td><td><span class="own sl">Sales</span></td><td>Handed to account management</td></tr>
+        </tbody></table></div>
+      <div class="defs"><span><b>MQL</b> marketing-qualified lead, fit and engagement meet the threshold</span><span><b>SQL</b> sales-qualified lead, a rep confirmed need, role, timeline and quantity</span><span><b>Speed to lead</b> hours from MQL to first human contact</span><span><b>Weighted pipeline</b> opportunity value times stage probability</span></div>
+      <div class="scope"><svg class="i"><use href="#pin"/></svg><span><b>Scope.</b> Volumes, rates and costs are Modeled from published B2B manufacturing benchmarks and my own operating ranges, so the method is visible end to end. In a live engagement each cell is replaced by CRM data in the first two weeks.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Where qualified pipeline comes from · Modeled</p><h2>Six channels, one cost-per-SQL line</h2><p class="lede">Paid search brings volume, owned and partner channels bring the cheapest SQLs. Budget moves toward the right-hand column every month.</p></div>
+    <div class="chart">
+      <div class="scroll" style="margin-top:0"><table class="chm" style="min-width:680px"><thead><tr><th>Channel</th><th>MQLs / month</th><th>MQL to SQL</th><th>Cost per SQL</th></tr></thead><tbody>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch ps" title="Paid search"><svg class="i"><use href="#gads"/></svg></span></span><div><b>Paid search</b><small>Google, Microsoft</small></div></div></td><td><div class="cell"><b>96</b><i>30%</i><span>of MQLs</span></div></td><td><div class="cell"><b>38%</b><i>accepted</i><span>36 SQLs</span></div></td><td><div class="cell"><b>$210</b><i>per SQL</i><span>$7.6K spend</span></div></td></tr>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch so" title="Paid social"><svg class="i"><use href="#meta"/></svg></span></span><div><b>Paid social</b><small>LinkedIn, Meta</small></div></div></td><td><div class="cell"><b>48</b><i>15%</i><span>of MQLs</span></div></td><td><div class="cell"><b>33%</b><i>accepted</i><span>16 SQLs</span></div></td><td><div class="cell"><b>$260</b><i>per SQL</i><span>$4.2K spend</span></div></td></tr>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch se" title="SEO and content"><svg class="i"><use href="#doc"/></svg></span></span><div><b>SEO and content</b><small>Guides, templates, product pages</small></div></div></td><td><div class="cell"><b>80</b><i>25%</i><span>of MQLs</span></div></td><td><div class="cell"><b>42%</b><i>accepted</i><span>34 SQLs</span></div></td><td><div class="cell"><b>$95</b><i>per SQL</i><span>$3.2K content cost</span></div></td></tr>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch em" title="Email nurture"><svg class="i"><use href="#spark"/></svg></span></span><div><b>Email nurture</b><small>Lifecycle and reactivation</small></div></div></td><td><div class="cell"><b>42</b><i>13%</i><span>of MQLs</span></div></td><td><div class="cell"><b>45%</b><i>accepted</i><span>19 SQLs</span></div></td><td><div class="cell"><b>$40</b><i>per SQL</i><span>Owned channel</span></div></td></tr>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch di" title="Distributor referrals"><svg class="i"><use href="#route"/></svg></span></span><div><b>Distributor referrals</b><small>Shared leads from partners</small></div></div></td><td><div class="cell"><b>35</b><i>11%</i><span>of MQLs</span></div></td><td><div class="cell"><b>51%</b><i>accepted</i><span>18 SQLs</span></div></td><td><div class="cell"><b>$70</b><i>per SQL</i><span>Co-op and sell sheets</span></div></td></tr>
+        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch ev" title="Events and trade shows"><svg class="i"><use href="#cal"/></svg></span></span><div><b>Events and trade shows</b><small>Booths, webinars</small></div></div></td><td><div class="cell"><b>19</b><i>6%</i><span>of MQLs</span></div></td><td><div class="cell"><b>26%</b><i>accepted</i><span>5 SQLs</span></div></td><td><div class="cell"><b>$320</b><i>per SQL</i><span>Seasonal</span></div></td></tr>
+      </tbody></table></div>
+      <div class="scope"><svg class="i"><use href="#pin"/></svg><span><b>Reading it.</b> Paid search and social produce 52 of 128 SQLs but cost two to three times the owned channels. The playbook shifts 10% of paid budget per quarter into content and distributor programs while volume holds.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Seasonality · Modeled</p><h2>Budget resets and trade-show season set the rhythm</h2><p class="lede">January brings new budgets, September to November brings uniform refreshes, events and holiday merchandise orders. July and December are the troughs.</p></div>
+    <div class="chart"><div class="vb" role="img" aria-label="MQLs and SQLs by month"><div class="col"><div class="pair"><i class="a" style="height:90.0%" title="Jan: 360 MQLs"><u>360</u></i><i class="b sql" style="height:35.0%" title="Jan: 140 SQLs"></i></div><span>Jan</span></div><div class="col"><div class="pair"><i class="a" style="height:75.0%" title="Feb: 300 MQLs"><u>300</u></i><i class="b sql" style="height:29.5%" title="Feb: 118 SQLs"></i></div><span>Feb</span></div><div class="col"><div class="pair"><i class="a" style="height:80.0%" title="Mar: 320 MQLs"><u>320</u></i><i class="b sql" style="height:32.0%" title="Mar: 128 SQLs"></i></div><span>Mar</span></div><div class="col"><div class="pair"><i class="a" style="height:77.5%" title="Apr: 310 MQLs"><u>310</u></i><i class="b sql" style="height:31.0%" title="Apr: 124 SQLs"></i></div><span>Apr</span></div><div class="col"><div class="pair"><i class="a" style="height:75.0%" title="May: 300 MQLs"><u>300</u></i><i class="b sql" style="height:30.5%" title="May: 122 SQLs"></i></div><span>May</span></div><div class="col"><div class="pair"><i class="a" style="height:70.0%" title="Jun: 280 MQLs"><u>280</u></i><i class="b sql" style="height:27.5%" title="Jun: 110 SQLs"></i></div><span>Jun</span></div><div class="col"><div class="pair"><i class="a" style="height:62.5%" title="Jul: 250 MQLs"><u>250</u></i><i class="b sql" style="height:24.0%" title="Jul: 96 SQLs"></i></div><span>Jul</span></div><div class="col"><div class="pair"><i class="a" style="height:77.5%" title="Aug: 310 MQLs"><u>310</u></i><i class="b sql" style="height:31.5%" title="Aug: 126 SQLs"></i></div><span>Aug</span></div><div class="col"><div class="pair"><i class="a" style="height:95.0%" title="Sep: 380 MQLs"><u>380</u></i><i class="b sql" style="height:39.0%" title="Sep: 156 SQLs"></i></div><span>Sep</span></div><div class="col"><div class="pair"><i class="a" style="height:100.0%" title="Oct: 400 MQLs"><u>400</u></i><i class="b sql" style="height:41.5%" title="Oct: 166 SQLs"></i></div><span>Oct</span></div><div class="col"><div class="pair"><i class="a" style="height:92.5%" title="Nov: 370 MQLs"><u>370</u></i><i class="b sql" style="height:37.5%" title="Nov: 150 SQLs"></i></div><span>Nov</span></div><div class="col"><div class="pair"><i class="a" style="height:65.0%" title="Dec: 260 MQLs"><u>260</u></i><i class="b sql" style="height:25.5%" title="Dec: 102 SQLs"></i></div><span>Dec</span></div></div><div class="key2"><span><i style="background:var(--lime)"></i>MQLs per month</span><span><i style="background:var(--green)"></i>SQLs per month</span></div><p class="note">Spend follows the curve. Paid budgets lift 25% in September and October, nurture does the work in July and December when buyers are away.</p></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Routing · Modeled</p><h2>Four segments, four motions</h2><p class="lede">Every SQL is routed by segment, so an enterprise facilities manager and a small-business owner never get the same pitch.</p></div>
+    <div class="fcard">
+      <div class="route" style="--c:#C8F135"><div class="rt"><span class="ch se" title="Enterprise"><svg class="i"><use href="#team"/></svg></span><div><b>Enterprise corporate</b><small>Facilities, HR, brand</small></div></div><dl><div><dt>Share of SQLs</dt><dd class="hi">38%</dd></div><div><dt>Routed to</dt><dd style="font-size:.9rem">Direct AE</dd></div><div><dt>Motion</dt><dd style="font-size:.9rem">Account plan, samples, pilot</dd></div><div><dt>Avg first order</dt><dd>$9.5K</dd></div></dl></div>
+      <div class="route" style="--c:#25F4EE"><div class="rt"><span class="ch ev" title="Teams and events"><svg class="i"><use href="#cal"/></svg></span><div><b>Sports, teams and events</b><small>Event and team managers</small></div></div><dl><div><dt>Share of SQLs</dt><dd>22%</dd></div><div><dt>Routed to</dt><dd style="font-size:.9rem">Inside sales</dd></div><div><dt>Motion</dt><dd style="font-size:.9rem">Event calendar, rush capacity</dd></div><div><dt>Avg first order</dt><dd>$3.2K</dd></div></dl></div>
+      <div class="route" style="--c:#6f5bd6"><div class="rt"><span class="ch di" title="Distributors"><svg class="i"><use href="#route"/></svg></span><div><b>Distributors and dealers</b><small>Partner sales reps</small></div></div><dl><div><dt>Share of SQLs</dt><dd>25%</dd></div><div><dt>Routed to</dt><dd style="font-size:.9rem">Partner team</dd></div><div><dt>Motion</dt><dd style="font-size:.9rem">Shared leads, co-branded sheets</dd></div><div><dt>Avg first order</dt><dd class="hi">$6.8K</dd></div></dl></div>
+      <div class="route" style="--c:#F2B84B"><div class="rt"><span class="ch em" title="Small business"><svg class="i"><use href="#cart"/></svg></span><div><b>Small business and online</b><small>Owners, office managers</small></div></div><dl><div><dt>Share of SQLs</dt><dd>15%</dd></div><div><dt>Routed to</dt><dd style="font-size:.9rem">Self-serve + nurture</dd></div><div><dt>Motion</dt><dd style="font-size:.9rem">Configurator, reorder flows</dd></div><div><dt>Avg first order</dt><dd>$1.1K</dd></div></dl></div>
+    </div>
+    <div class="callout2"><svg viewBox="0 0 24 24"><use href="#route"/></svg><p><b>Distributor territory rule.</b> A lead inside a distributor's territory goes to that distributor first, and their response is logged on the same CRM record. Attribution stays clean and the partner stays motivated.</p></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Model it yourself · Modeled</p><h2>Move the rates, watch the pipeline</h2><p class="lede">The same arithmetic the dashboard runs. Drag the sliders to see how acceptance rate and speed change what sales receives.</p></div>
+    <div class="model"><div class="calc">
+      <div>
+        <div class="sl"><label>Engaged leads per month <output id="o-leads">1,000</output></label><input type="range" id="i-leads" min="200" max="5000" step="50" value="1000"><small>Everyone who gave an email or opened gated content</small></div>
+        <div class="sl"><label>MQL rate <output id="o-mql">32%</output></label><input type="range" id="i-mql" min="10" max="60" step="1" value="32"><small>Share of engaged leads that clear the score threshold</small></div>
+        <div class="sl"><label>SQL acceptance <output id="o-sql">40%</output></label><input type="range" id="i-sql" min="15" max="75" step="1" value="40"><small>Share of MQLs sales confirms after the qualification call</small></div>
+        <div class="sl"><label>Win rate from opportunity <output id="o-win">35%</output></label><input type="range" id="i-win" min="10" max="60" step="1" value="35"><small>40% of SQLs become opportunities in this model</small></div>
+        <div class="sl"><label>Monthly program spend <output id="o-spend">$24K</output></label><input type="range" id="i-spend" min="5" max="100" step="1" value="24"><small>Paid media, content and partner programs</small></div>
+      </div>
+      <div>
+        <div class="cal">
+          <div><b id="c-mql">320</b><span>MQLs per month</span></div>
+          <div><b id="c-sql">128</b><span>SQLs per month</span></div>
+          <div><b id="c-opp">51</b><span>Opportunities</span></div>
+          <div class="hot"><b id="c-deal">18</b><span>New customers per month</span></div>
+          <div><b id="c-cps">$188</b><span>Cost per SQL</span></div>
+          <div><b id="c-cpd">$1,339</b><span>Cost per new customer</span></div>
+        </div>
+        <p class="note" id="c-note">At a $4,800 average first order, that is about $86K in new revenue per month and $245K of weighted pipeline.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">What the model is built on</p><h2>Four rules that keep marketing and sales on one page</h2></div>
+    <div class="flow" style="grid-template-columns:repeat(4,1fr)">
+      <div class="step"><span class="n">01</span><svg class="i"><use href="#chart"/></svg><h3>Score in the open</h3><p>Every weight is visible. A rep can challenge an account's rank and see exactly why it sits there.</p></div>
+      <div class="step"><span class="n">02</span><svg class="i"><use href="#doc"/></svg><h3>One definition, signed</h3><p>Marketing and sales sign the MQL and SQL criteria together. Changes are versioned in the CRM.</p></div>
+      <div class="step"><span class="n">03</span><svg class="i"><use href="#route"/></svg><h3>Route by segment</h3><p>Buyer, channel and order size decide who follows up and with what.</p></div>
+      <div class="step"><span class="n">04</span><svg class="i"><use href="#eye"/></svg><h3>Treat scores as directional</h3><p>Contacts are verified before outreach. The model prioritises, people qualify.</p></div>
+    </div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><span></span><a class="all" href="/cases#b2b" data-ga="back_to_cases">All case studies</a><a class="nx" href="#scoring"><span><small>Next</small><b>Scoring model</b></span><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<main class="view" id="v-scoring" hidden>
+  <section class="first">
+    <div class="hero">
+      <div>
+        <p class="tag">Scoring model · Modeled</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Fit says <span class="lime">who</span>. Engagement says <span class="lime">when</span>.</h1>
+        <p class="lede">A lead becomes an MQL when both halves clear their bar: fit of at least 30 out of 60, engagement of at least 15 out of 40, and a total of 55 or more. One half alone is never enough. A perfect-fit account that has never visited pricing stays in nurture; an eager contact at the wrong company gets a polite self-serve path.</p>
+      </div>
+      <div class="stats" style="margin-top:0;grid-template-columns:1fr 1fr">
+        <div class="stat hot"><b>55</b><span>MQL threshold out of 100</span></div>
+        <div class="stat"><b>30 / 60</b><span>Minimum fit score</span></div>
+        <div class="stat"><b>15 / 40</b><span>Minimum engagement score</span></div>
+        <div class="stat"><b>30 days</b><span>Engagement points decay to zero</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">The two halves</p><h2>How 100 points are earned</h2></div>
+    <div class="score">
+      <div class="panel"><h3>Fit <em>max 60</em></h3><p class="sub" style="margin-bottom:12px">Is this an account we want? Firmographic, mostly static, refreshed quarterly.</p><div class="row"><div class="t"><div>Target industry<span>Corporate, healthcare, hospitality, sports, education</span></div></div><div class="meter"><i style="--w:100%"></i></div><output>15</output></div><div class="row"><div class="t"><div>Company size in band<span>100 to 5,000 staff</span></div></div><div class="meter"><i style="--w:67%"></i></div><output>10</output></div><div class="row"><div class="t"><div>Buying role present<span>Purchasing, facilities, HR, events, brand</span></div></div><div class="meter"><i style="--w:100%"></i></div><output>15</output></div><div class="row"><div class="t"><div>Distributor territory match<span>Partner already covers the account</span></div></div><div class="meter"><i style="--w:67%"></i></div><output>10</output></div><div class="row"><div class="t"><div>Trigger event<span>New contract, rebrand, new location, event</span></div></div><div class="meter"><i style="--w:67%"></i></div><output>10</output></div></div>
+      <div class="panel"><h3>Engagement <em>max 40</em></h3><p class="sub" style="margin-bottom:12px">Is this contact showing buying behaviour now? Behavioural, decays over 30 days.</p><div class="row"><div class="t"><div>Quote or sample requested<span>Strongest buying signal</span></div></div><div class="meter tt"><i style="--w:100%"></i></div><output>15</output></div><div class="row"><div class="t"><div>Pricing or MOQ pages, 2+ visits<span>Within 30 days</span></div></div><div class="meter tt"><i style="--w:67%"></i></div><output>10</output></div><div class="row"><div class="t"><div>Technical guide or template downloaded<span>Artwork specs, sizing, materials</span></div></div><div class="meter tt"><i style="--w:53%"></i></div><output>8</output></div><div class="row"><div class="t"><div>Three or more nurture emails opened<span>Across the sequence</span></div></div><div class="meter tt"><i style="--w:33%"></i></div><output>5</output></div><div class="row"><div class="t"><div>Webinar or trade-show session<span>Attended, not just registered</span></div></div><div class="meter tt"><i style="--w:13%"></i></div><output>2</output></div></div>
+    </div>
+    <div class="callout2"><svg viewBox="0 0 24 24"><use href="#spark"/></svg><p><b>Why a quote request is worth 15 and a webinar 2.</b> The weights follow what converted to SQL in the last quarter, not what feels important. Engagement weights are re-fitted monthly from accepted and rejected MQLs; fit weights change quarterly.</p></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Worked examples · Modeled</p><h2>Three leads, three outcomes</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>Facilities manager, 800 staff</h3><span class="pill p-live">MQL</span></div><p>Target industry, right size, buying role, no distributor overlap, new location announced: fit 50. Requested a sample and visited pricing twice: engagement 25. <b>Total 75.</b> Routed to a direct AE within the hour.</p></div>
+      <div class="card"><div class="top"><h3>Procurement lead, 12,000 staff</h3><span class="pill p-when">Nurture</span></div><p>Great industry and role but above the size band and inside a distributor's territory: fit 40. Opened three emails, nothing else: engagement 5. <b>Total 45.</b> Shared with the distributor, stays in nurture.</p></div>
+      <div class="card"><div class="top"><h3>Owner, 9-person studio</h3><span class="pill p-ramp">Self-serve</span></div><p>Outside the size band, no trigger: fit 20. Requested a quote: engagement 15. <b>Total 35.</b> Gets the online configurator and a reorder flow, not a rep's afternoon.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Account layer</p><h2>Leads score contacts. Accounts rank companies.</h2><p class="lede">On top of lead scoring sits a ranked account universe: every target company gets a weighted demand score, and the top tier receives named outreach whether or not anyone there has filled in a form yet.</p></div>
+    <div class="two">
+      <div class="panel"><h3>Account demand score</h3><ul><li><b>Fit, 40%.</b> Industry, size, number of buying roles on LinkedIn.</li><li><b>Channel coverage, 20%.</b> Direct territory, distributor territory, or white space.</li><li><b>Trigger events, 20%.</b> Contracts, rebrands, expansions, event calendar.</li><li><b>Recurring demand, 20%.</b> Uniform cycles, seasonal programs, reorder history.</li></ul></div>
+      <div class="panel"><h3>What the tiers get</h3><ul><li><b>Tier 1, top 10%.</b> Named outreach from an AE, samples, a pilot order offer.</li><li><b>Tier 2, next 30%.</b> Segment-specific nurture and retargeting until engagement lifts them.</li><li><b>Tier 3, the rest.</b> General campaigns and the self-serve path.</li><li>Tiers are recomputed monthly; a trigger event can promote an account overnight.</li></ul></div>
+    </div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#overview"><svg><use href="#chev"/></svg><span><small>Previous</small><b>Dashboard</b></span></a><a class="all" href="/cases#b2b" data-ga="back_to_cases">All case studies</a><a class="nx" href="#playbook"><span><small>Next</small><b>90-day playbook</b></span><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<main class="view" id="v-playbook" hidden>
+  <section class="first">
+    <div class="hero">
+      <div>
+        <p class="tag">Playbook · First 90 days</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Definitions first, <span class="lime">dashboard by week ten</span></h1>
+        <p class="lede">The order matters. Scoring built before sales agrees on the definitions gets ignored. A dashboard built before the CRM fields are clean reports noise. So the first two weeks are audit and agreement, and nothing automated ships until week three.</p>
+      </div>
+      <div class="stats" style="margin-top:0;grid-template-columns:1fr 1fr">
+        <div class="stat hot"><b>Week 2</b><span>MQL and SQL definitions signed by both teams</span></div>
+        <div class="stat"><b>Week 4</b><span>Scoring live on every new lead</span></div>
+        <div class="stat"><b>Week 6</b><span>First MQL cohort routed with SLA alerts</span></div>
+        <div class="stat"><b>Week 10</b><span>Executive dashboard in the Monday meeting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">The handoff</p><h2>Five steps between an MQL and a sales conversation</h2></div>
+    <div class="flow f5">
+      <div class="step"><span class="n">01</span><svg class="i"><use href="#spark"/></svg><h3>Threshold cleared</h3><p>Fit and engagement both pass. The CRM stamps the MQL date and the segment.</p></div>
+      <div class="step"><span class="n">02</span><svg class="i"><use href="#route"/></svg><h3>Routed in an hour</h3><p>Segment and territory rules assign an owner: AE, inside sales, partner team or self-serve.</p></div>
+      <div class="step"><span class="n">03</span><svg class="i"><use href="#users"/></svg><h3>Contact inside 24 hours</h3><p>The SLA clock is visible to both teams. Misses are reviewed weekly, not punished, until the pattern is understood.</p></div>
+      <div class="step"><span class="n">04</span><svg class="i"><use href="#doc"/></svg><h3>Qualify or recycle</h3><p>Need, decision role, timeline, quantity. All four confirmed means SQL. Otherwise a rejection reason is required.</p></div>
+      <div class="step"><span class="n">05</span><svg class="i"><use href="#chart"/></svg><h3>Feed the weights</h3><p>Rejected MQLs go back to nurture with a review date. Monthly, the reasons reshape the scoring weights.</p></div>
+    </div>
+    <div class="callout2"><svg viewBox="0 0 24 24"><use href="#tag"/></svg><p><b>Rejection reasons are the product.</b> "Wrong fit", "no need now", "competitor in place" and "bad data" each trigger a different fix: a weight change, a nurture track, a battlecard, or an enrichment rule.</p></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">90-day rollout</p><h2>Six fortnights</h2></div>
+    <div class="wk">
+      <div class="card"><span class="n">Weeks 1 to 2</span><h3>Audit and agree</h3><p>CRM fields, UTM tagging, lead sources, current conversion. Sign MQL and SQL definitions.</p><div class="out">Output: signed definitions, data-gap list</div></div>
+      <div class="card"><span class="n">Weeks 3 to 4</span><h3>Build scoring</h3><p>Fit and engagement scores in the CRM. Routing rules and SLA alerts configured.</p><div class="out">Output: live scoring on new leads</div></div>
+      <div class="card"><span class="n">Weeks 5 to 6</span><h3>Launch motions</h3><p>Segment nurture tracks, named outreach to Tier 1 accounts, distributor lead sharing.</p><div class="out">Output: first MQL cohort, partner pilot</div></div>
+      <div class="card"><span class="n">Weeks 7 to 8</span><h3>Tune</h3><p>Review rejection reasons, adjust weights, add quote-request and configurator tracking.</p><div class="out">Output: scoring v2</div></div>
+      <div class="card"><span class="n">Weeks 9 to 10</span><h3>Dashboard</h3><p>Weekly executive view: volume, acceptance, speed to lead, cost per SQL by channel.</p><div class="out">Output: Monday dashboard in use</div></div>
+      <div class="card"><span class="n">Weeks 11 to 12</span><h3>Plan the quarter</h3><p>Targets by channel and segment. Automation shortlist: enrichment, routing, reporting, personalisation.</p><div class="out">Output: quarterly plan with budget</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Metrics</p><h2>What gets reviewed, and how often</h2><p class="lede">Targets are starting points from the model. Real baselines replace them after the first full month of clean data.</p></div>
+    <div class="chart"><div class="scroll" style="margin-top:0"><table style="min-width:680px">
+      <thead><tr><th>Metric</th><th>Definition</th><th>Cadence</th><th>Starting target</th></tr></thead>
+      <tbody>
+        <tr><td>MQL volume by channel</td><td class="src">New MQLs by source and segment</td><td>Weekly</td><td>320 / month</td></tr>
+        <tr><td>MQL to SQL acceptance</td><td class="src">SQLs divided by MQLs accepted by sales</td><td>Weekly</td><td>40%</td></tr>
+        <tr><td>Speed to lead</td><td class="src">Median hours from MQL to first human contact</td><td>Weekly</td><td>Under 4h, SLA 24h</td></tr>
+        <tr><td>SQL to opportunity</td><td class="src">Opportunities created divided by SQLs</td><td>Monthly</td><td>40%</td></tr>
+        <tr><td>Weighted pipeline</td><td class="src">Opportunity value times stage probability</td><td>Monthly</td><td>$245K / month</td></tr>
+        <tr><td>Cost per SQL by channel</td><td class="src">Channel spend divided by channel SQLs</td><td>Monthly</td><td>$188 blended</td></tr>
+        <tr><td>Distributor-sourced pipeline</td><td class="src">Pipeline created or influenced by partners</td><td>Monthly</td><td>25% of SQLs</td></tr>
+        <tr class="tot"><td>Online conversion</td><td class="src">Visit to quote request, visit to order, by page</td><td>Weekly</td><td>Baseline first</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">What I own in this model</span>
+      <h3>Head of demand generation, end to end</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#chart"/></svg><b>Scoring</b><p>Design the weights, set the thresholds, re-fit them from accepted and rejected MQLs.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Routing and SLAs</b><p>Segment rules, distributor territory rule, the 24-hour clock both teams can see.</p></div>
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Paid, content and partner spend allocated by cost per SQL, moved quarterly toward owned channels.</p></div>
+        <div><svg class="i"><use href="#doc"/></svg><b>Executive reporting</b><p>The Monday dashboard, the monthly weight review, and the quarterly plan by channel and segment.</p></div>
+      </div>
+      <p class="fine">Built on the same tools I run elsewhere on this site: CRM scoring and routing, GA4 with a shared UTM convention, lifecycle email, attribution split by direct, distributor and online.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">How to read the numbers</p><h2>Modeled, then replaced</h2></div>
+    <div class="two">
+      <div class="panel"><h3>Modeled on this page</h3><ul><li>Funnel volumes and conversion rates sit inside published B2B manufacturing ranges and my own operating experience.</li><li>Channel mix and cost per SQL follow the usual order: owned and partner channels cheapest, events most expensive per SQL.</li><li>Seasonality assumes January budget resets and a September to November peak.</li></ul></div>
+      <div class="panel"><h3>Replaced in a live engagement</h3><ul><li>Every volume and rate comes from the CRM after the week-two audit.</li><li>Scoring weights are re-fitted from the client's own accepted and rejected MQLs.</li><li>Targets are set from the first clean month, not from this page.</li></ul></div>
+    </div>
+    <p class="note">Benchmark context: B2B lead-to-MQL and MQL-to-SQL ranges from <a href="https://www.gartner.com/en/sales/topics/sales-pipeline" target="_blank" rel="noopener" style="color:var(--lime)">Gartner</a> and <a href="https://www.hubspot.com/marketing-statistics" target="_blank" rel="noopener" style="color:var(--lime)">HubSpot</a>; speed-to-lead research from <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener" style="color:var(--lime)">Harvard Business Review</a>.</p>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#scoring"><svg><use href="#chev"/></svg><span><small>Previous</small><b>Scoring model</b></span></a><a class="all" href="/cases#b2b" data-ga="back_to_cases">All case studies</a><span></span></nav>
+</main>
+<section class="srcnote"><h3>Data sources</h3><p>This case study is an illustrative model of how I build B2B demand generation. All volumes, rates, costs and targets are Modeled from published benchmarks and my operating ranges; none come from a named client's CRM. The structure, the scoring logic, the handoff rules and the 90-day sequence are the ones I run.</p></section>
+
+</div>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand"><a href="/" class="flogo" aria-label="Wendel Freitas home" data-logo></a><p>AI-first agency specializing in paid media, e-commerce growth, and data-driven marketing.</p></div>
+      <div><h3>Quick Links</h3><nav class="fl"><a href="/services">Services</a><a href="/cases">Cases</a><a href="/about">About</a><a href="https://app.wendelfreitas.com/" target="_blank" rel="noopener">Client Portal</a></nav></div>
+      <div><h3>Locations</h3><div class="loc"><b>Miami, Florida</b><span>United States</span><a href="tel:+17867954915">+1 786 795-4915</a></div><div class="loc"><b>São Paulo</b><span>Brazil</span><a href="tel:+5511985915231">+55 11 98591-5231</a></div></div>
+    </div>
+    <div class="fb">
+      <span class="copy">2026 WRGB Communication by Wendel. All rights reserved.</span>
+      <div class="soc" aria-label="Social links"><a href="https://www.linkedin.com/in/wendel-de-freitas/" target="_blank" rel="noopener" aria-label="LinkedIn" data-ga="footer_linkedin"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/channel/UCreD4r3ygKeqxrqv80uhhdw" target="_blank" rel="noopener" aria-label="YouTube" data-ga="footer_youtube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/wendelfreitas_official/" target="_blank" rel="noopener" aria-label="Instagram" data-ga="footer_instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/1447712761760223" target="_blank" rel="noopener" aria-label="Facebook" data-ga="footer_facebook"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://x.com/wendelfreitas0" target="_blank" rel="noopener" aria-label="X" data-ga="footer_x"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.tiktok.com/@wendel.de.freitas1" target="_blank" rel="noopener" aria-label="TikTok" data-ga="footer_tiktok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://github.com/wendel-de-freitas" target="_blank" rel="noopener" aria-label="GitHub" data-ga="footer_github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+      <div class="langbar" translate="no"><span>Language</span><div class="wf-lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="pt" lang="pt">PT</button></div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tpl=document.getElementById('wflogo');
+  document.querySelectorAll('[data-logo]').forEach(function(el){el.appendChild(tpl.content.cloneNode(true));});
+  var views=['overview','scoring','playbook'];
+  function show(){
+    var h=(location.hash||'#overview').slice(1);if(views.indexOf(h)<0)h='overview';
+    views.forEach(function(v){document.getElementById('v-'+v).hidden=(v!==h)});
+    var upA=document.querySelector('.bar a.up');if(upA){var upS=upA.querySelector('span');if(h==='overview'){upA.setAttribute('href','/cases#b2b');upA.classList.remove('sub');upA.setAttribute('aria-label','Back to all cases');if(upS.getAttribute('data-k')!=='c'){upS.textContent='Cases'}upS.setAttribute('data-k','c')}else{upA.setAttribute('href','#overview');upA.classList.add('sub');upA.setAttribute('aria-label','Back to overview');if(upS.getAttribute('data-k')!=='s'){upS.textContent='B2B'}upS.setAttribute('data-k','s')}}
+    document.querySelectorAll('#nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    window.scrollTo(0,0);
+    var cur=document.querySelector('#nav a[aria-current="page"]');
+    var cc=document.getElementById('crumb-cur');if(cc&&cur)cc.textContent=cur.getAttribute('data-label');
+    var swn=document.getElementById('sw-name'),swl=document.getElementById('sw-logo');if(swn&&cur){swn.textContent=cur.getAttribute('data-label');swl.innerHTML=''}
+    document.querySelectorAll('.cgrid .ct').forEach(function(t){if(t.getAttribute('href')==='#'+h)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+    var sh=document.getElementById('csheet'),sb=document.querySelector('.switch');if(sh&&!sh.hidden){sh.hidden=true;sb.setAttribute('aria-expanded','false')}
+  }
+  window.addEventListener('hashchange',show);show();
+  window.addEventListener('load',function(){setTimeout(function(){try{var u=new URLSearchParams(location.search);[...u.keys()].forEach(function(k){if(k.indexOf('utm_')===0)u.delete(k)});var q=u.toString();if(q!==location.search.slice(1))history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}},2500)});
+  var jump=document.querySelector('[data-jump="results"]');
+  if(jump)jump.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('b2b-results');if(t)t.scrollIntoView({behavior:'smooth'})});
+  var mb=document.querySelector('.mbtn'),mm=document.getElementById('mmenu');if(mb)mb.addEventListener('click',function(){var o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',o?'true':'false')});
+  var sb=document.querySelector('.switch'),sh=document.getElementById('csheet');if(sb)sb.addEventListener('click',function(){var o=sh.hidden;sh.hidden=!o;sb.setAttribute('aria-expanded',o?'true':'false')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sh&&!sh.hidden){sh.hidden=true;sb.setAttribute('aria-expanded','false')}if(mm&&!mm.hidden){mm.hidden=true;mb.setAttribute('aria-expanded','false')}}});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ga]');if(a&&typeof gtag==='function')gtag('event','select_content',{content_type:'b2b_case',item_id:a.getAttribute('data-ga')})});
+  var bar=document.querySelector('.bar'),last=window.scrollY||0,mq=matchMedia('(max-width:900px)');
+  window.addEventListener('scroll',function(){var y=window.scrollY||0;var busy=(sh&&!sh.hidden)||(mm&&!mm.hidden);if(!mq.matches||busy||y<140){bar.classList.remove('hide')}else if(y>last+6){bar.classList.add('hide')}else if(y<last-6){bar.classList.remove('hide')}last=y},{passive:true});
+
+  /* funnel calculator */
+  var $=function(id){return document.getElementById(id)};
+  var ids=['leads','mql','sql','win','spend'];
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  function money(n){return '$'+fmt(n)}
+  function k(n){return n>=1000?'$'+(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'K':'$'+fmt(n)}
+  function calc(){
+    var L=+$('i-leads').value,m=+$('i-mql').value/100,s=+$('i-sql').value/100,w=+$('i-win').value/100,S=+$('i-spend').value*1000;
+    $('o-leads').textContent=fmt(L);$('o-mql').textContent=Math.round(m*100)+'%';$('o-sql').textContent=Math.round(s*100)+'%';$('o-win').textContent=Math.round(w*100)+'%';$('o-spend').textContent=k(S);
+    var M=L*m,Q=M*s,O=Q*0.4,D=O*w;
+    $('c-mql').textContent=fmt(M);$('c-sql').textContent=fmt(Q);$('c-opp').textContent=fmt(O);$('c-deal').textContent=fmt(D);
+    $('c-cps').textContent=Q?money(S/Q):'–';$('c-cpd').textContent=D?money(S/D):'–';
+    var rev=D*4800,pipe=O*4800*(w+0.65);
+    $('c-note').textContent='At a $4,800 average first order, that is about '+k(rev)+' in new revenue per month and '+k(pipe)+' of weighted pipeline.';
+    if(typeof gtag==='function'&&calc.t){clearTimeout(calc.t)}calc.t=setTimeout(function(){if(typeof gtag==='function')gtag('event','b2b_model_adjust',{leads:L,mql_rate:m,sql_rate:s,win_rate:w,spend:S})},1200);
+  }
+  ids.forEach(function(i){var el=$('i-'+i);if(el)el.addEventListener('input',calc)});
+  if($('i-leads'))calc();
+})();
+</script>
+<script src="/b2b/wf-b2b-i18n.v1.js" defer></script>
+</body><script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl504873'},{'dcenter':'p3'},{'cp_id':'11071897'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
