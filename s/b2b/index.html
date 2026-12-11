@@ -706,6 +706,30 @@ a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
 .regions .rg2 b{font-family:var(--mono);font-size:.82rem}
 .regions .rg2 em{font-style:normal;font:600 .64rem var(--mono);color:var(--lime)}
 .regions .rg2[aria-pressed="true"]{border-color:var(--lime)}
+
+/* mobile-first tables: rows become cards under 720px */
+@media(max-width:720px){
+  .scroll{overflow:visible}
+  .scroll table.mtbl{min-width:0!important}
+  .mtbl,.mtbl tbody,.mtbl tr,.mtbl td{display:block}
+  .mtbl thead{display:none}
+  .mtbl tr{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .mtbl tr.tot{border-color:rgba(200,241,53,.45)}
+  .mtbl td{padding:7px 0;border:0;display:flex;justify-content:space-between;gap:14px;align-items:baseline;text-align:right;font-size:.9rem}
+  .mtbl td::before{content:attr(data-label);font:500 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;flex:none}
+  .mtbl td:first-child{display:block;text-align:left;font-weight:800;font-size:1.02rem;padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .mtbl td:first-child::before{display:none}
+  .mtbl td.src{flex-direction:column;align-items:flex-start;text-align:left;gap:3px}
+  .mtbl td:empty{display:none}
+  /* channel table: name on top, three metric cells side by side */
+  .mtbl.chm tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+  .mtbl.chm td:first-child{grid-column:1/-1}
+  .mtbl.chm td{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:4px 0}
+  .mtbl.chm td .cell{display:flex;flex-direction:column;gap:1px}
+  .mtbl.chm td .cell b{font-size:1.15rem}
+  .mtbl.chm td .cell span{font-size:.64rem}
+  .mtbl.chm .cnw{align-items:center}
+}
 </style>
 <link rel="preload" as="style" href="/wf-hero/wf-hero.v2.css">
 <script src="/wf-hero/wf-hero.v3.js" defer></script>
@@ -803,14 +827,14 @@ a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
     <div class="gkey"><span><i style="background:var(--lime)"></i>Current, Modeled</span><span><i style="background:rgba(255,255,255,.2)"></i>Target band</span><span>Gauges read left to right; each one has its own scale</span></div>
     <div class="chart" style="margin-top:14px">
       <h3>Funnel by stage</h3><p class="sub">Who owns each stage, the exit rule, and the service level attached to it.</p>
-      <div class="scroll" style="margin-top:0"><table class="stage-tbl" style="min-width:720px">
+      <div class="scroll" style="margin-top:0"><table class="mtbl stage-tbl" style="min-width:720px">
         <thead><tr><th>Stage</th><th>Per month</th><th>Conversion</th><th>Exit rule</th><th>Owner</th><th>SLA</th></tr></thead>
         <tbody>
-          <tr><td>Engaged lead</td><td>1,000</td><td>&mdash;</td><td class="src">Email known or gated content opened</td><td><span class="own mk">Marketing</span></td><td>Nurture starts same day</td></tr>
-          <tr><td>MQL</td><td>320</td><td>32%</td><td class="src">Fit &ge; 30 and engagement &ge; 15, total &ge; 55</td><td><span class="own mk">Marketing</span></td><td>Routed within 1 hour</td></tr>
-          <tr><td>SQL</td><td>128</td><td>40%</td><td class="src">Need, decision role, timeline and quantity confirmed</td><td><span class="own sl">Sales</span></td><td>First contact in 24 hours</td></tr>
-          <tr><td>Opportunity</td><td>51</td><td>40%</td><td class="src">Scoped project, budget range, decision process</td><td><span class="own sl">Sales</span></td><td>Proposal in 5 days</td></tr>
-          <tr class="tot"><td>Closed-won</td><td>18</td><td>35%</td><td class="src">First order placed, direct or through a distributor</td><td><span class="own sl">Sales</span></td><td>Handed to account management</td></tr>
+          <tr><td data-label="Stage">Engaged lead</td><td data-label="Per month">1,000</td><td data-label="Conversion">&mdash;</td><td data-label="Exit rule" class="src">Email known or gated content opened</td><td data-label="Owner"><span class="own mk">Marketing</span></td><td data-label="SLA">Nurture starts same day</td></tr>
+          <tr><td data-label="Stage">MQL</td><td data-label="Per month">320</td><td data-label="Conversion">32%</td><td data-label="Exit rule" class="src">Fit &ge; 30 and engagement &ge; 15, total &ge; 55</td><td data-label="Owner"><span class="own mk">Marketing</span></td><td data-label="SLA">Routed within 1 hour</td></tr>
+          <tr><td data-label="Stage">SQL</td><td data-label="Per month">128</td><td data-label="Conversion">40%</td><td data-label="Exit rule" class="src">Need, decision role, timeline and quantity confirmed</td><td data-label="Owner"><span class="own sl">Sales</span></td><td data-label="SLA">First contact in 24 hours</td></tr>
+          <tr><td data-label="Stage">Opportunity</td><td data-label="Per month">51</td><td data-label="Conversion">40%</td><td data-label="Exit rule" class="src">Scoped project, budget range, decision process</td><td data-label="Owner"><span class="own sl">Sales</span></td><td data-label="SLA">Proposal in 5 days</td></tr>
+          <tr class="tot"><td data-label="Stage">Closed-won</td><td data-label="Per month">18</td><td data-label="Conversion">35%</td><td data-label="Exit rule" class="src">First order placed, direct or through a distributor</td><td data-label="Owner"><span class="own sl">Sales</span></td><td data-label="SLA">Handed to account management</td></tr>
         </tbody></table></div>
       <div class="defs"><span><b>MQL</b> marketing-qualified lead, fit and engagement meet the threshold</span><span><b>SQL</b> sales-qualified lead, a rep confirmed need, role, timeline and quantity</span><span><b>Speed to lead</b> hours from MQL to first human contact</span><span><b>Weighted pipeline</b> opportunity value times stage probability</span></div>
       <div class="scope"><svg class="i"><use href="#pin"/></svg><span><b>Scope.</b> Volumes, rates and costs are Modeled from published B2B manufacturing benchmarks and my own operating ranges, so the method is visible end to end. In a live engagement each cell is replaced by CRM data in the first two weeks.</span></div>
@@ -820,13 +844,13 @@ a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
   <section>
     <div class="head"><p class="eyebrow">Where qualified pipeline comes from · Modeled</p><h2>Six channels, one cost-per-SQL line</h2><p class="lede">Paid search brings volume, owned and partner channels bring the cheapest SQLs. Budget moves toward the right-hand column every month.</p></div>
     <div class="chart">
-      <div class="scroll" style="margin-top:0"><table class="chm" style="min-width:680px"><thead><tr><th>Channel</th><th>MQLs / month</th><th>MQL to SQL</th><th>Cost per SQL</th></tr></thead><tbody>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch ps" title="Paid search"><svg class="i"><use href="#gads"/></svg></span></span><div><b>Paid search</b><small>Google, Microsoft</small></div></div></td><td><div class="cell"><b>96</b><i>30%</i><span>of MQLs</span></div></td><td><div class="cell"><b>38%</b><i>accepted</i><span>36 SQLs</span></div></td><td><div class="cell"><b>$210</b><i>per SQL</i><span>$7.6K spend</span></div></td></tr>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch so" title="Paid social"><svg class="i"><use href="#meta"/></svg></span></span><div><b>Paid social</b><small>LinkedIn, Meta</small></div></div></td><td><div class="cell"><b>48</b><i>15%</i><span>of MQLs</span></div></td><td><div class="cell"><b>33%</b><i>accepted</i><span>16 SQLs</span></div></td><td><div class="cell"><b>$260</b><i>per SQL</i><span>$4.2K spend</span></div></td></tr>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch se" title="SEO and content"><svg class="i"><use href="#doc"/></svg></span></span><div><b>SEO and content</b><small>Guides, templates, product pages</small></div></div></td><td><div class="cell"><b>80</b><i>25%</i><span>of MQLs</span></div></td><td><div class="cell"><b>42%</b><i>accepted</i><span>34 SQLs</span></div></td><td><div class="cell"><b>$95</b><i>per SQL</i><span>$3.2K content cost</span></div></td></tr>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch em" title="Email nurture"><svg class="i"><use href="#spark"/></svg></span></span><div><b>Email nurture</b><small>Lifecycle and reactivation</small></div></div></td><td><div class="cell"><b>42</b><i>13%</i><span>of MQLs</span></div></td><td><div class="cell"><b>45%</b><i>accepted</i><span>19 SQLs</span></div></td><td><div class="cell"><b>$40</b><i>per SQL</i><span>Owned channel</span></div></td></tr>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch di" title="Distributor referrals"><svg class="i"><use href="#route"/></svg></span></span><div><b>Distributor referrals</b><small>Shared leads from partners</small></div></div></td><td><div class="cell"><b>35</b><i>11%</i><span>of MQLs</span></div></td><td><div class="cell"><b>51%</b><i>accepted</i><span>18 SQLs</span></div></td><td><div class="cell"><b>$70</b><i>per SQL</i><span>Co-op and sell sheets</span></div></td></tr>
-        <tr><td class="cn"><div class="cnw"><span class="chs"><span class="ch ev" title="Events and trade shows"><svg class="i"><use href="#cal"/></svg></span></span><div><b>Events and trade shows</b><small>Booths, webinars</small></div></div></td><td><div class="cell"><b>19</b><i>6%</i><span>of MQLs</span></div></td><td><div class="cell"><b>26%</b><i>accepted</i><span>5 SQLs</span></div></td><td><div class="cell"><b>$320</b><i>per SQL</i><span>Seasonal</span></div></td></tr>
+      <div class="scroll" style="margin-top:0"><table class="mtbl chm" style="min-width:680px"><thead><tr><th>Channel</th><th>MQLs / month</th><th>MQL to SQL</th><th>Cost per SQL</th></tr></thead><tbody>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch ps" title="Paid search"><svg class="i"><use href="#gads"/></svg></span></span><div><b>Paid search</b><small>Google, Microsoft</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>96</b><i>30%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>38%</b><i>accepted</i><span>36 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$210</b><i>per SQL</i><span>$7.6K spend</span></div></td></tr>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch so" title="Paid social"><svg class="i"><use href="#meta"/></svg></span></span><div><b>Paid social</b><small>LinkedIn, Meta</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>48</b><i>15%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>33%</b><i>accepted</i><span>16 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$260</b><i>per SQL</i><span>$4.2K spend</span></div></td></tr>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch se" title="SEO and content"><svg class="i"><use href="#doc"/></svg></span></span><div><b>SEO and content</b><small>Guides, templates, product pages</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>80</b><i>25%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>42%</b><i>accepted</i><span>34 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$95</b><i>per SQL</i><span>$3.2K content cost</span></div></td></tr>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch em" title="Email nurture"><svg class="i"><use href="#spark"/></svg></span></span><div><b>Email nurture</b><small>Lifecycle and reactivation</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>42</b><i>13%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>45%</b><i>accepted</i><span>19 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$40</b><i>per SQL</i><span>Owned channel</span></div></td></tr>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch di" title="Distributor referrals"><svg class="i"><use href="#route"/></svg></span></span><div><b>Distributor referrals</b><small>Shared leads from partners</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>35</b><i>11%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>51%</b><i>accepted</i><span>18 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$70</b><i>per SQL</i><span>Co-op and sell sheets</span></div></td></tr>
+        <tr><td data-label="Channel" class="cn"><div class="cnw"><span class="chs"><span class="ch ev" title="Events and trade shows"><svg class="i"><use href="#cal"/></svg></span></span><div><b>Events and trade shows</b><small>Booths, webinars</small></div></div></td><td data-label="MQLs / month"><div class="cell"><b>19</b><i>6%</i><span>of MQLs</span></div></td><td data-label="MQL to SQL"><div class="cell"><b>26%</b><i>accepted</i><span>5 SQLs</span></div></td><td data-label="Cost per SQL"><div class="cell"><b>$320</b><i>per SQL</i><span>Seasonal</span></div></td></tr>
       </tbody></table></div>
       <div class="scope"><svg class="i"><use href="#pin"/></svg><span><b>Reading it.</b> Paid search and social produce 52 of 128 SQLs but cost two to three times the owned channels. The playbook shifts 10% of paid budget per quarter into content and distributor programs while volume holds.</span></div>
     </div>
@@ -999,17 +1023,17 @@ a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
 
   <section>
     <div class="head"><p class="eyebrow">Metrics</p><h2>What gets reviewed, and how often</h2><p class="lede">Targets are starting points from the model. Real baselines replace them after the first full month of clean data.</p></div>
-    <div class="chart"><div class="scroll" style="margin-top:0"><table style="min-width:680px">
+    <div class="chart"><div class="scroll" style="margin-top:0"><table class="mtbl" style="min-width:680px">
       <thead><tr><th>Metric</th><th>Definition</th><th>Cadence</th><th>Starting target</th></tr></thead>
       <tbody>
-        <tr><td>MQL volume by channel</td><td class="src">New MQLs by source and segment</td><td>Weekly</td><td>320 / month</td></tr>
-        <tr><td>MQL to SQL acceptance</td><td class="src">SQLs divided by MQLs accepted by sales</td><td>Weekly</td><td>40%</td></tr>
-        <tr><td>Speed to lead</td><td class="src">Median hours from MQL to first human contact</td><td>Weekly</td><td>Under 4h, SLA 24h</td></tr>
-        <tr><td>SQL to opportunity</td><td class="src">Opportunities created divided by SQLs</td><td>Monthly</td><td>40%</td></tr>
-        <tr><td>Weighted pipeline</td><td class="src">Opportunity value times stage probability</td><td>Monthly</td><td>$245K / month</td></tr>
-        <tr><td>Cost per SQL by channel</td><td class="src">Channel spend divided by channel SQLs</td><td>Monthly</td><td>$188 blended</td></tr>
-        <tr><td>Distributor-sourced pipeline</td><td class="src">Pipeline created or influenced by partners</td><td>Monthly</td><td>25% of SQLs</td></tr>
-        <tr class="tot"><td>Online conversion</td><td class="src">Visit to quote request, visit to order, by page</td><td>Weekly</td><td>Baseline first</td></tr>
+        <tr><td data-label="Metric">MQL volume by channel</td><td data-label="Definition" class="src">New MQLs by source and segment</td><td data-label="Cadence">Weekly</td><td data-label="Starting target">320 / month</td></tr>
+        <tr><td data-label="Metric">MQL to SQL acceptance</td><td data-label="Definition" class="src">SQLs divided by MQLs accepted by sales</td><td data-label="Cadence">Weekly</td><td data-label="Starting target">40%</td></tr>
+        <tr><td data-label="Metric">Speed to lead</td><td data-label="Definition" class="src">Median hours from MQL to first human contact</td><td data-label="Cadence">Weekly</td><td data-label="Starting target">Under 4h, SLA 24h</td></tr>
+        <tr><td data-label="Metric">SQL to opportunity</td><td data-label="Definition" class="src">Opportunities created divided by SQLs</td><td data-label="Cadence">Monthly</td><td data-label="Starting target">40%</td></tr>
+        <tr><td data-label="Metric">Weighted pipeline</td><td data-label="Definition" class="src">Opportunity value times stage probability</td><td data-label="Cadence">Monthly</td><td data-label="Starting target">$245K / month</td></tr>
+        <tr><td data-label="Metric">Cost per SQL by channel</td><td data-label="Definition" class="src">Channel spend divided by channel SQLs</td><td data-label="Cadence">Monthly</td><td data-label="Starting target">$188 blended</td></tr>
+        <tr><td data-label="Metric">Distributor-sourced pipeline</td><td data-label="Definition" class="src">Pipeline created or influenced by partners</td><td data-label="Cadence">Monthly</td><td data-label="Starting target">25% of SQLs</td></tr>
+        <tr class="tot"><td data-label="Metric">Online conversion</td><td data-label="Definition" class="src">Visit to quote request, visit to order, by page</td><td data-label="Cadence">Weekly</td><td data-label="Starting target">Baseline first</td></tr>
       </tbody></table></div></div>
   </section>
 

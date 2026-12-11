@@ -113,6 +113,30 @@ extra_css = '''
 .regions .rg2 b{font-family:var(--mono);font-size:.82rem}
 .regions .rg2 em{font-style:normal;font:600 .64rem var(--mono);color:var(--lime)}
 .regions .rg2[aria-pressed="true"]{border-color:var(--lime)}
+
+/* mobile-first tables: rows become cards under 720px */
+@media(max-width:720px){
+  .scroll{overflow:visible}
+  .scroll table.mtbl{min-width:0!important}
+  .mtbl,.mtbl tbody,.mtbl tr,.mtbl td{display:block}
+  .mtbl thead{display:none}
+  .mtbl tr{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .mtbl tr.tot{border-color:rgba(200,241,53,.45)}
+  .mtbl td{padding:7px 0;border:0;display:flex;justify-content:space-between;gap:14px;align-items:baseline;text-align:right;font-size:.9rem}
+  .mtbl td::before{content:attr(data-label);font:500 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;flex:none}
+  .mtbl td:first-child{display:block;text-align:left;font-weight:800;font-size:1.02rem;padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .mtbl td:first-child::before{display:none}
+  .mtbl td.src{flex-direction:column;align-items:flex-start;text-align:left;gap:3px}
+  .mtbl td:empty{display:none}
+  /* channel table: name on top, three metric cells side by side */
+  .mtbl.chm tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+  .mtbl.chm td:first-child{grid-column:1/-1}
+  .mtbl.chm td{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:4px 0}
+  .mtbl.chm td .cell{display:flex;flex-direction:column;gap:1px}
+  .mtbl.chm td .cell b{font-size:1.15rem}
+  .mtbl.chm td .cell span{font-size:.64rem}
+  .mtbl.chm .cnw{align-items:center}
+}
 </style>'''
 head = head.replace('</style>', extra_css, 1) if head.count('</style>') == 1 else head[:head.rfind('</style>')] + extra_css + head[head.rfind('</style>') + 8:]
 
@@ -188,6 +212,23 @@ def tilemap():
         out += '<g class="st" data-r="%s"><rect x="%d" y="%d" width="%d" height="%d" rx="5" fill="%s" fill-opacity="%.2f"><title>%s · %s · demand index %d</title></rect><text x="%d" y="%d"%s>%s</text></g>' % (
             reg, c*(T+G), r*(T+G), T, T, col, op, st, reg, idx, c*(T+G)+T/2, r*(T+G)+T/2+4, ' fill="#F5F5F0"' if idx<50 else '', st)
     return '<svg viewBox="-2 -2 %d %d" class="usmap" role="img" aria-label="US demand heat map by state, Modeled">%s</svg>' % (12*(T+G)+2, 8*(T+G)+2, out)
+
+
+def label_tables(html):
+    import re
+    def fix(m):
+        t = m.group(0)
+        ths = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th[^>]*>(.*?)</th>', t, re.S)]
+        if not ths: return t
+        def rowfix(rm):
+            row = rm.group(0); i = [0]
+            def tdfix(tm):
+                lab = ths[i[0]] if i[0] < len(ths) else ''; i[0] += 1
+                return tm.group(1) + ' data-label="' + lab.replace('"', '') + '"' + tm.group(2)
+            return re.sub(r'(<td)([^>]*>)', tdfix, row)
+        t = re.sub(r'<tr[^>]*>.*?</tr>', rowfix, t, flags=re.S)
+        return t.replace('<table', '<table class="mtbl"', 1) if 'class="' not in t[:40] else t.replace('<table class="', '<table class="mtbl ', 1)
+    return re.sub(r'<table[^>]*>.*?</table>', fix, html, flags=re.S)
 
 # ---------- views ----------
 nav = '''<div class="bar"><div class="wrap ctx">
@@ -559,6 +600,7 @@ script = '''
 <script src="/b2b/wf-b2b-i18n.v2.js" defer></script>
 '''
 
+overview, scoring, playbook = label_tables(overview), label_tables(scoring), label_tables(playbook)
 page = head + '<body>\n' + sprite + '\n\n' + logo_tpl + '\n\n' + header + '\n' + nav + overview + scoring + playbook + footer + '\n' + script + tail
 open('b2b/index.html', 'w').write(page)
 print(len(page))
