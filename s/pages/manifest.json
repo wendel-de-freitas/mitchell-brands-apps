@@ -1,0 +1,87 @@
+{
+ "index.html": {
+  "sha": "d85e0e4199e639e7df93fc2a6c558ddf39339108a45e94716244c04c45301442",
+  "size": 41622,
+  "tccl_removed": 2
+ },
+ "services/index.html": {
+  "sha": "b4209c3ba082a06c3785b0b8042a4988a107ee74cabdff5d11ff59ea0cc4f6f6",
+  "size": 42067,
+  "tccl_removed": 1
+ },
+ "affiliate-creator/index.html": {
+  "sha": "4b0d36fa887e121291caa769412067c494277b6e69cb6b81d11e58706a54bd57",
+  "size": 146786,
+  "tccl_removed": 1
+ },
+ "marketplace/index.html": {
+  "sha": "ab1a1735e3d774c5321596c65d061f33791cf1cf2b9c213e7e13cc1b83047f25",
+  "size": 115036,
+  "tccl_removed": 1
+ },
+ "fuel-and-labs/index.html": {
+  "sha": "c3a99c0e79fdcbddee0cc952bba440842881a6870bf05715eb20ed0c98c40f4b",
+  "size": 47666,
+  "tccl_removed": 1
+ },
+ "mitchell-brands-apps/index.html": {
+  "sha": "999b5761b3478e26c267a415574740dd886990cb4f00f261fee003a7c9854831",
+  "size": 34482,
+  "tccl_removed": 1
+ },
+ "portal-panama-brasil/index.html": {
+  "sha": "0aa69ec6a3fc1252d8bee613d027aee26a088ccd733550498c63eec7558aef73",
+  "size": 31651,
+  "tccl_removed": 1
+ },
+ "eugene-marathon-hq/index.html": {
+  "sha": "36e286b2b4c916ebb2943dddca31d10e075821666b10c05fec02b133c6378602",
+  "size": 11132,
+  "tccl_removed": 0
+ },
+ "parkingo/index.html": {
+  "sha": "d33e2239932f52df08fd0d257b6c14db34b036f2e4546703e893f216bf0a246a",
+  "size": 7217,
+  "tccl_removed": 0
+ },
+ "wanderlust/index.html": {
+  "sha": "cf6c2c7fc97860d939791f1591034ba0990f541a2293c8c4d3f98b1a4b48ac9a",
+  "size": 20459,
+  "tccl_removed": 1
+ },
+ "money-rescue/index.html": {
+  "sha": "07b7af195bce4eca8bfcc2a85cd3e029645a0bbd773718a949ccb2d876775000",
+  "size": 47944,
+  "tccl_removed": 1
+ },
+ "fair-and-white-ux/index.html": {
+  "sha": "16532919f6b8a5e576d4f9fdf8539ce84e8f65c5f094d7242681958641d70386",
+  "size": 30104,
+  "tccl_removed": 1
+ },
+ "technotan-ux/index.html": {
+  "sha": "28cea551d49a0253a97060f47ecf209b1fbcd5d5c125d044b0d275984d1896a6",
+  "size": 34688,
+  "tccl_removed": 1
+ },
+ "al-socio/case.html": {
+  "sha": "f829b3338f4d697bdb6fc6b737fe167dd16b82474ab1c3ac39e28001fbd2f013",
+  "size": 44096,
+  "tccl_removed": 1
+ },
+ "rundate/case.html": {
+  "sha": "a5687642ff80b39d76a524ddcb0c782c885e62a4ad45cb2c4c7a31ba67adc363",
+  "size": 46525,
+  "tccl_removed": 1
+ },
+ "wf-totop.v1.js": {
+  "sha": "efa9e9a5719c8628dfd0337fc94a57b3f7c1f8311e6ce5d82ef7e357259a65de",
+  "size": 2767,
+  "src": "wf-totop.v1.js"
+ },
+ "b2b/index.html": {
+  "sha": "dcd6e0afc147b1e3c3a6c46c7e59c9ab3d4b26c7a1dda9435b34e3867a505486",
+  "size": 137890,
+  "src": "b2b-index.html"
+ }
+}

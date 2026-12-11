@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Affiliate and Creator Marketing | Wendel Freitas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Creator, affiliate, TikTok Shop and Instagram shop programs across Mitchell Brands, Mitchell MEA, Fair &amp; White, Omic Skincare and Marie Birdie.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V8C7DKJK8P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V8C7DKJK8P");</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: wendelfreitas.com look. Near-black ground, lime accent, Inter 700 headlines. Sticky tab bar, one view per tab. */
+:root{
+  --bg:#0a0a0a; --panel:#111311; --panel2:#171a16; --line:#252a23; --ink:#F5F5F0; --muted:#98a191;
+  --lime:#C8F135; --lime-ink:#0a0a0a; --green:#3cb54e; --deep:#2e7b3e; --amber:#F2B84B; --red:#FF6B5E;
+  --tt:#25F4EE; --ttp:#FE2C55; --ig:#E1306C;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 1px 1px,rgba(200,241,53,.07) 1px,transparent 0);background-size:26px 26px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--sans);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,6.6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lime{color:var(--lime)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.lede{max-width:64ch;color:var(--muted);font-size:1.05rem;margin-top:14px}
+.muted{color:var(--muted)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{width:20px;height:20px;fill:currentColor;flex:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding-block:10px}
+.wf{height:30px;width:auto;flex:none;display:block}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--muted);padding:8px 13px;border-radius:99px;border:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--lime-ink);background:var(--lime);font-weight:700}
+nav a.cta{border-color:var(--line)}
+nav a.cta[aria-current="page"]{border-color:var(--lime)}
+
+/* generic */
+.view{padding-bottom:40px}
+section{padding-block:52px;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:44px}
+.head{display:flex;flex-direction:column;gap:6px;margin-bottom:26px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);width:fit-content}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.pill{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;align-self:flex-start;display:inline-block}
+.p-live{color:var(--lime)} .p-built{color:var(--amber)} .p-ramp{color:var(--muted)} .p-est{color:var(--tt)} .p-rep{color:var(--lime)} .p-when{color:var(--amber)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:6px;background:var(--lime);color:var(--lime-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.logos .lg{background:var(--panel);border:1px solid var(--line);border-radius:8px;height:96px;display:grid;place-items:center;padding:14px;position:relative}
+.logos .lg.wide{grid-column:1/-1}
+.logos img{max-width:100%;max-height:64px;width:auto;height:auto;display:block}
+.lg .cap{position:absolute;right:10px;bottom:6px;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.stat b{display:block;font-size:clamp(1.5rem,4.4vw,2.2rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.stat.hot{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.stat.hot span{color:#2b3a08}
+.stat .pill{margin-top:8px}
+
+/* brand header on tab pages */
+.bhead{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media(max-width:620px){.bhead{grid-template-columns:1fr}}
+.bhead .lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:220px;height:130px;display:grid;place-items:center;padding:20px;position:relative}
+.bhead .lg img{max-width:100%;max-height:84px;width:auto;height:auto}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.soc{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;min-width:0}
+.soc .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}
+.soc .ic.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4);color:#fff}
+.soc .ic.tt{background:#000;color:#fff;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.soc .ic.wa{background:#1f9d55;color:#fff}
+.soc b{display:block;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.soc small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--muted);overflow-wrap:anywhere}
+
+/* role panel */
+.role{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:22px}
+.role h3{font-size:1.35rem;margin-top:6px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.rg div{min-width:0}
+.rg svg{color:var(--lime);margin-bottom:6px}
+.rg b{display:block;font-size:.95rem;margin-bottom:4px}
+.rg p{font-size:.86rem;color:var(--muted)}
+.role .fine{font-size:.76rem;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card p{font-size:.92rem;color:var(--muted)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .top svg{color:var(--lime)}
+.card.link{text-decoration:none;transition:border-color .15s}
+.card.link:hover{border-color:var(--lime)}
+.card .lgs{height:70px;display:grid;place-items:center;background:var(--bg);border-radius:8px;padding:12px}
+.card .lgs img{max-height:46px;max-width:80%;width:auto;height:auto}
+.mini{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.mini div{font-size:.74rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.mini b{font-size:1.2rem;color:var(--ink);display:flex;align-items:center;gap:6px}
+.mini b svg{width:15px;height:15px;color:var(--muted)}
+.go{margin-top:auto;font-size:.86rem;font-weight:600;color:var(--lime)}
+
+/* chart */
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.chart h3{margin-bottom:4px}
+.chart .sub{font-size:.84rem;color:var(--muted);margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(130px,200px) 1fr 66px;gap:10px;align-items:center;padding-block:6px;font-size:.88rem}
+.row .t{display:flex;align-items:center;gap:8px;min-width:0}
+.row .t svg{width:16px;height:16px;color:var(--muted)}
+.row .t span{display:block;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+.meter{height:14px;background:var(--panel2);border-radius:3px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:var(--w);background:var(--lime)}
+.meter.tt i{background:var(--tt)}
+.meter b{position:absolute;top:0;bottom:0;left:var(--m);width:2px;background:var(--amber)}
+.row output{font-family:var(--mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:1fr 60px}.row .meter{grid-column:1/-1;order:3}}
+.vb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:200px;align-items:end;padding-top:22px}
+.vb .pair i.a{position:relative}
+.vb .pair i.a u{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:600 .56rem var(--mono);color:var(--fg);text-decoration:none;white-space:nowrap}
+.vb .col{display:flex;flex-direction:column;height:100%;justify-content:flex-end;gap:6px;min-width:0}
+.vb .pair{display:flex;gap:3px;align-items:flex-end;flex:1;min-height:0}
+.vb .pair i{flex:1;border-radius:2px 2px 0 0;min-height:2px}
+.vb .a{background:var(--lime)} .vb .b{background:var(--tt)}
+.vb .col span{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-align:center;white-space:nowrap}
+.key2{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.key2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step svg{color:var(--lime)}
+.step p{font-size:.85rem;color:var(--muted)}
+.step .n{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+
+/* kpi tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.kpi b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-top:6px}
+.kpi.key b{color:var(--lime)}
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.model .mh{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.seg button{font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:none;border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.84rem;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);font-weight:400}
+tr.tot td{border-top:1px solid var(--lime);font-weight:700;color:var(--lime)}
+td.z{color:#4d5548}
+td.src,th.src{text-align:left;color:var(--muted);font-size:.74rem}
+.note{font-size:.78rem;color:var(--muted);margin-top:14px;max-width:80ch}
+.note a{color:var(--lime)}
+
+.wf-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:18px;background:var(--panel2)}
+.wf-bar i{display:block;height:100%;width:var(--w);min-width:2px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 18px;margin-top:16px;font-size:.84rem}
+.legend div{display:flex;align-items:center;gap:8px;min-width:0}
+.legend i{width:11px;height:11px;border-radius:2px;flex:none}
+.legend output{margin-left:auto;font-family:var(--mono);font-size:.78rem}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin-top:20px}
+.sliders label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted)}
+.sliders label span{display:flex;justify-content:space-between}
+.sliders output{color:var(--ink);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--lime)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.panel ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.panel li{margin-bottom:6px}
+.panel.lime{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.panel.lime ul{color:#2b3a08}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.day{border-left:3px solid var(--lime);padding:2px 0 2px 18px}
+.day ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.day li{margin-bottom:5px}
+.twologo{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.twologo .x{font-family:var(--mono);color:var(--muted)}
+.twologo .lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;height:84px;padding:14px 20px;display:grid;place-items:center}
+.twologo img{max-height:50px;max-width:200px;width:auto;height:auto}
+.twologo svg{height:44px;width:auto}
+
+/* strategy cards */
+.strat{counter-reset:s}
+.strat .card{position:relative;padding-top:44px}
+.strat .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:16px;left:20px;font-family:var(--mono);font-size:.72rem;color:var(--lime);letter-spacing:.1em}
+.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.box div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.84rem;color:var(--muted)}
+.box svg{color:var(--lime);margin-bottom:6px}
+.box b{display:block;color:var(--ink);font-size:.9rem;margin-bottom:2px}
+
+
+/* scorecard */
+.bigrow{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:12px}
+@media(max-width:760px){.bigrow{grid-template-columns:1fr 1fr 1fr}.bigrow .big{grid-column:1/-1}}
+.big{background:var(--lime);color:var(--lime-ink);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.big span{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.big b{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:.84rem;color:#2b3a08}
+.bigk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.bigk span{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bigk b{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bigk small{font-size:.74rem;color:var(--muted)}
+.defs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.76rem;color:var(--muted)}
+.defs b{color:var(--lime);font-family:var(--mono);font-weight:500;margin-right:4px}
+
+.scope{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;font-size:.82rem;color:var(--muted)}
+.scope svg{width:18px;height:18px;color:var(--lime);margin-top:2px}
+.scope b{color:var(--ink)}
+.co{display:flex;align-items:center;gap:10px}
+.co img{width:44px;height:26px;object-fit:contain;flex:none;background:#0a0a0a;border-radius:4px}
+.chs{display:inline-flex;gap:5px;vertical-align:middle;margin-right:8px}
+.ch{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font:700 12px/1 var(--sans);flex:none}
+.ch svg{width:14px;height:14px}
+.ch.g{background:#fff;color:#4285F4}
+.ch.m{background:#0866FF;color:#fff}
+.ch.s{background:#FFFC00;color:#000}
+.ch.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4);color:#fff}
+.ch.tt{background:#000;color:#fff;box-shadow:inset -1.5px -1.5px 0 var(--ttp),inset 1.5px 1.5px 0 var(--tt)}
+td.chan{white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding-block:36px 56px;font-size:.84rem;color:var(--muted)}
+footer .row2{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--ink);font-family:var(--mono);font-size:.82rem}
+footer .row2 svg.wf{height:26px}
+
+/* v3: navigation */
+.bar{padding-block:0}
+.bar .b1{display:flex;align-items:center;gap:14px;padding-block:10px 6px}
+.bar .b1 .home .wf{height:28px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.85rem;color:var(--lime-ink);background:var(--lime);padding:8px 14px 8px 10px;border-radius:99px;white-space:nowrap}
+.back svg{width:16px;height:16px}
+.crumb{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb b{color:var(--ink);font-weight:500}
+.bar .b2{padding-block:4px 10px;position:relative}
+.bar .b2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:36px;background:linear-gradient(90deg,transparent,rgba(10,10,10,.95));pointer-events:none}
+#nav{gap:8px;scroll-snap-type:x proximity;padding-right:30px}
+#nav a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);scroll-snap-align:start}
+#nav a img{height:18px;width:auto;max-width:54px;background:#fff;border-radius:4px;padding:2px 4px;object-fit:contain}
+#nav a .ov{width:18px;height:18px;border-radius:4px;background:var(--lime);display:inline-block}
+#nav a[aria-current="page"] .ov{background:var(--lime-ink)}
+#nav a .mea{font:700 .58rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:3px;padding:1px 4px}
+#nav a[aria-current="page"] .mea{background:var(--lime-ink);color:var(--lime)}
+@media(max-width:560px){.crumb{display:none}.back{font-size:.8rem}}
+.casenav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.casenav a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.casenav a:hover{border-color:var(--lime)}
+.casenav a.nx{justify-content:flex-end;text-align:right}
+.casenav a.all{background:var(--lime);color:var(--lime-ink);font-weight:800;justify-content:center;border-color:var(--lime)}
+.casenav img{height:26px;width:auto;max-width:90px;background:#fff;border-radius:5px;padding:3px 6px}
+.casenav small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.casenav b{font-size:.95rem}
+.casenav svg{width:18px;height:18px;flex:none}
+@media(max-width:700px){.casenav{grid-template-columns:1fr 1fr}.casenav a.all{grid-column:1/-1;order:-1}}
+
+#nav a[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);font-weight:700}
+.cover + .bhead{grid-template-columns:1fr}.cover + .bhead > .lg{display:none}
+/* v3: hero covers */
+.cover{position:relative;margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/8;min-height:240px;max-width:100%;background:#111}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.45) 45%,rgba(10,10,10,.05) 100%),linear-gradient(0deg,rgba(10,10,10,.75),transparent 55%)}
+.cover .cv{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cover .cvlogo{background:#fff;border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:8px}
+.cover .cvlogo img{height:clamp(26px,4vw,40px);width:auto;max-width:200px}
+.cover .cvlogo .mea{font:800 .7rem var(--mono);background:#0a0a0a;color:var(--lime);border-radius:4px;padding:3px 6px}
+.cover .cvch{display:flex;gap:8px;flex-wrap:wrap}
+.chl{display:inline-flex;align-items:center;gap:7px;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 12px 4px 4px;font-size:.78rem;font-weight:600;color:#fff}
+.chl .ch{width:26px;height:26px;border-radius:99px}
+.chl .ch svg{width:16px;height:16px}
+.cover figcaption{position:absolute;right:10px;top:10px;font:500 .6rem var(--mono);color:rgba(255,255,255,.65);background:rgba(0,0,0,.4);border-radius:4px;padding:3px 6px}
+.cover.mosaic{aspect-ratio:auto;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:4px;background:var(--bg)}
+.cover.mosaic .tile{position:relative;overflow:hidden}
+.cover.mosaic .tile:first-child{grid-row:1/3}
+.cover.mosaic .tile img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.mosaic .tile .lb{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:7px;padding:5px 9px;display:flex;align-items:center;gap:6px}
+.cover.mosaic .tile .lb img{height:20px;width:auto;max-width:110px}
+.cover.mosaic .tile .lb .mea{font:800 .6rem var(--mono);background:#0a0a0a;color:var(--lime);border-radius:3px;padding:2px 4px}
+.cover.mosaic .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.55),transparent 50%);pointer-events:none}
+.cover.mosaic .tile .lb{z-index:2}
+@media(max-width:700px){.cover{aspect-ratio:4/3}.cover.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px 120px}.cover.mosaic .tile:first-child{grid-row:auto;grid-column:1/-1}}
+
+/* v3: profile cards */
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
+a.pcard:hover{border-color:var(--lime);transform:translateY(-2px)}
+.pcard .pimg{height:120px;background-size:cover;background-position:center top;position:relative}
+.pcard .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 70%)}
+.pcard .pbadge{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;z-index:2;color:#fff}
+.pcard .pbadge svg{width:19px;height:19px}
+.pcard .pbadge.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4)}
+.pcard .pbadge.tt{background:#000;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.pcard .pbadge.wa{background:#1f9d55}
+.pcard .pbody{padding:0 14px 14px;margin-top:-26px;position:relative;z-index:2;display:flex;flex-direction:column;gap:4px}
+.pcard .plogo{height:30px;width:auto;max-width:120px;background:#fff;border-radius:6px;padding:4px 8px;align-self:flex-start;margin-bottom:6px}
+.pcard b{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pcard small{font-size:.74rem;color:var(--muted)}
+.pcard em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--ink);overflow-wrap:anywhere}
+.pcard .pgo{margin-top:6px;font-size:.78rem;font-weight:700;color:var(--lime);display:inline-flex;align-items:center;gap:5px}
+.pcard .pgo svg{width:13px;height:13px}
+
+/* v3: channel tables */
+.chm{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
+.chm th{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:10px 8px;border-bottom:1px solid var(--line)}
+.chm th:first-child{text-align:left}
+.chm td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.chm td.cn{text-align:left}
+.cnw{display:flex;align-items:center;gap:10px}
+.cnw .chs{margin:0}
+.cnw .ch{width:30px;height:30px;border-radius:9px}
+.cnw .ch svg{width:18px;height:18px}
+.cnw b{display:block;font-size:.95rem}
+.cnw small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cell b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
+.cell b.n{color:var(--ink)}
+.cell i{font-style:normal;font:600 .6rem var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.cell span{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
+.cell.z{color:#3a3a3a;font-size:1.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.legend .chl{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.bt{width:100%;border-collapse:collapse;min-width:680px}
+.bt th{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line)}
+.bt td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bt tr{cursor:pointer}
+.bt tr:hover td{background:rgba(200,241,53,.04)}
+.blogo{display:flex;align-items:center;gap:10px}
+.blogo img{height:34px;width:auto;max-width:120px;background:#fff;border-radius:7px;padding:4px 8px}
+.blogo .mea{font:800 .62rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:4px;padding:2px 5px}
+.bt .big1{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:var(--lime)}
+.bt small{display:block;font-size:.72rem;color:var(--muted)}
+.bt .bc{display:flex;align-items:center;gap:8px}
+.bt .bc .ch{width:28px;height:28px;border-radius:8px}
+.bt .bc .ch svg{width:17px;height:17px}
+.bt .go{font-weight:700;color:var(--lime);white-space:nowrap}
+.cov{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cov img{height:22px;width:auto;max-width:76px;background:#fff;border-radius:4px;padding:2px 5px}
+.cov .mea{font:800 .55rem var(--mono);background:var(--lime);color:var(--lime-ink);border-radius:3px;padding:1px 4px}
+.ch.g{background:#fff}
+
+/* v4: site header + 3-level nav */
+.sitehdr{border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.sitehdr .sh1{display:flex;align-items:center;gap:22px;padding-block:14px}
+.sitehdr .home .wf{height:30px}
+.mainnav{display:flex;gap:26px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mainnav a:hover,.mainnav a.on{color:var(--ink)}
+.mainnav a.on{box-shadow:0 2px 0 var(--lime)}
+.audit{text-decoration:none;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:6px;white-space:nowrap}
+@media(max-width:760px){.audit{display:none}.mainnav{gap:16px}.mainnav a{font-size:.72rem}}
+.bar .lv2{display:flex;align-items:center;gap:12px;padding-block:10px 6px}
+.lvl{font:500 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none}
+.cats{display:flex;gap:4px;background:#121212;border:1px solid var(--line);border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.cats::-webkit-scrollbar{display:none}
+.cats a{font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.cats a:hover{color:var(--ink)}
+.cats a.on{background:var(--lime);color:var(--lime-ink)}
+.bar .lv3{display:flex;align-items:center;gap:10px;padding-block:4px 12px;position:relative}
+.lv3 .tree{flex:none;display:flex;align-items:center;gap:6px;font:600 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);white-space:nowrap}
+.lv3 .tree svg{width:16px;height:16px}
+.lv3 #nav{flex:1}
+.lv3::after{content:"";position:absolute;right:0;top:0;bottom:8px;width:36px;background:linear-gradient(90deg,transparent,rgba(10,10,10,.95));pointer-events:none}
+.crumb2{font:500 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 0 0}
+.crumb2 a{color:var(--muted);text-decoration:none}.crumb2 a:hover{color:var(--lime)}
+.crumb2 b{color:var(--ink);font-weight:500}
+@media(max-width:560px){.lv3 .tree span{display:none}.bar .lv2 .lvl{display:none}}
+/* v4: store link on hero */
+.cover .store{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0a0a0a;font-weight:700;font-size:.78rem;text-decoration:none;border-radius:99px;padding:7px 12px}
+.cover .store svg{width:13px;height:13px}
+/* v4: live feeds */
+.feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:12px;align-items:start}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.fhd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fhd .pb{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.fhd .pb svg{width:18px;height:18px}
+.fhd .pb.ig{background:linear-gradient(135deg,#F9A03F,#E1306C 55%,#833AB4)}
+.fhd .pb.tt{background:#000;box-shadow:inset -2px -2px 0 var(--ttp),inset 2px 2px 0 var(--tt)}
+.fhd .pb.wa{background:#1f9d55}
+.fhd .pl{height:26px;width:auto;max-width:90px;background:#fff;border-radius:5px;padding:3px 7px}
+.fhd .fn{min-width:0}
+.fhd .fn b{display:block;font-size:1.1rem;font-weight:800;line-height:1}
+.fhd .fn small{display:block;font-size:.68rem;color:var(--muted)}
+.fhd .fgo{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.76rem;color:var(--lime);text-decoration:none;white-space:nowrap}
+.fhd .fgo svg{width:13px;height:13px}
+.fbody{background:#fff;line-height:0}
+.fbody iframe{width:100%;border:0;display:block}
+.fbody.tk iframe{height:300px}
+.fbody.img{position:relative;height:260px;background-size:cover;background-position:center}
+.fbody.img .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.85),transparent 60%)}
+.fbody.img .st{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;line-height:1.2}
+.fbody.img .st span{background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 10px;font-size:.72rem}
+.fbody.img .st b{display:block;font-size:1.1rem;color:var(--lime)}
+.fbody.wa{background:var(--panel);padding:16px 14px;line-height:1.4;font-size:.85rem;color:var(--muted)}
+.feedcap{font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-top:26px;display:flex;align-items:center;gap:8px}
+.feedcap i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 4px rgba(255,59,48,.2)}
+
+/* v5 nav: one calm sticky context bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,10,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .ctx{display:flex;align-items:center;gap:14px;min-height:60px;padding-block:8px}
+.up{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.85rem;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:99px;flex:none}
+.up:hover{border-color:var(--lime);color:var(--lime)}
+.up svg{width:16px;height:16px}
+.here{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none}
+.here .sep{margin:0 8px;color:#444}
+.here b{color:var(--ink);font-weight:600}
+.here .cur-sep,.here b{display:none}
+.pills{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:4px 2px;min-width:0}
+.pills::-webkit-scrollbar{display:none}
+.pills a{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#fff;border-radius:99px;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.pills a img{height:22px;width:auto;max-width:92px;display:block}
+.pills a em{font:800 .58rem var(--mono);font-style:normal;letter-spacing:.06em;background:#0a0a0a;color:#fff;border-radius:4px;padding:3px 5px}
+.pills a.pall{background:transparent;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.82rem}
+.pills a.pall svg{width:15px;height:15px}
+.pills a:hover{transform:translateY(-1px)}
+.pills a[aria-current="page"]{border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,241,53,.28)}
+.pills a.pall[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.pills a[aria-current="page"] em{background:var(--lime);color:var(--lime-ink)}
+.switch{display:none;margin-left:auto;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;background:#fff;color:#0a0a0a;border:0;border-radius:99px;font:700 .85rem var(--sans);cursor:pointer;max-width:62vw}
+.switch .swl{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 6px}
+.switch .swl img{height:20px;width:auto;max-width:70px}
+.switch .swl em{font:800 .55rem var(--mono);font-style:normal;background:#0a0a0a;color:#fff;border-radius:3px;padding:2px 4px}
+.switch .caret{width:18px;height:18px;transition:transform .2s;flex:none}
+.switch[aria-expanded="true"] .caret{transform:rotate(180deg)}
+#sw-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csheet{border-top:1px solid var(--line);background:#0d0d0d;padding-block:16px 20px;max-height:calc(100vh - 140px);overflow:auto}
+.csh{font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct{position:relative;display:block;height:120px;border-radius:14px;overflow:hidden;text-decoration:none;background:#1a1a1a;border:2px solid transparent}
+.ct[aria-current="page"]{border-color:var(--lime)}
+.cti{position:absolute;inset:0;background-size:cover;background-position:center 22%}
+.ct .ctl{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:5px 10px}
+.ct .ctl img{height:18px;width:auto;max-width:90px}
+.ct .ctl em{font:800 .55rem var(--mono);font-style:normal;background:#0a0a0a;color:#fff;border-radius:3px;padding:2px 4px}
+.ct .ctl.all{position:static;display:flex;height:100%;border-radius:0;background:var(--lime);color:var(--lime-ink);font-weight:800;justify-content:center}
+.ct:first-child{grid-column:1/-1;height:52px}
+/* main menu on mobile */
+.mbtn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mbtn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mbtn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mbtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mbtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{border-top:1px solid var(--line);padding-block:8px 16px}
+.mmenu .wrap{display:flex;flex-direction:column}
+.mmenu a{padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:1rem}
+.mmenu a.on{color:var(--lime)}
+.mmenu a.audit{margin-top:14px;border:0;text-align:center;border-radius:10px;padding:14px}
+@media(max-width:900px){.here{display:none}}
+@media(max-width:760px){
+  .mainnav,.sitehdr .sh1 > .audit{display:none}
+  .mbtn{display:flex}
+  .sitehdr .sh1{padding-block:10px}
+  .pills{display:none}
+  .switch{display:inline-flex}
+  .bar .ctx{min-height:62px}
+}
+@media(min-width:761px){.csheet{display:none!important}}
+/* v5 overview mosaic: five equal model tiles */
+.cover.mosaic.m5{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:360px;gap:6px;aspect-ratio:auto;background:transparent;border:0}
+.cover.mosaic.m5 .tile{border-radius:14px}
+.cover.mosaic.m5 .tile:first-child{grid-row:auto;grid-column:auto}
+.cover.mosaic.m5 .tile img.ph{object-position:center 22%;transition:transform .4s}
+.cover.mosaic.m5 .tile:hover img.ph{transform:scale(1.04)}
+@media(max-width:900px){.cover.mosaic.m5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-rows:none;scrollbar-width:none}.cover.mosaic.m5::-webkit-scrollbar{display:none}.cover.mosaic.m5 .tile{flex:0 0 62%;height:320px;scroll-snap-align:start}}
+
+[hidden]{display:none!important}
+.csheet .wrap{display:block}
+#nav.pills{gap:8px;padding:4px 2px;scroll-snap-type:none}
+#nav.pills a{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#fff;color:#0a0a0a;border-radius:99px;border:2px solid #fff;font-size:.82rem}
+#nav.pills a.pall{background:transparent;border-color:var(--line);color:var(--ink);font-weight:700}
+#nav.pills a[aria-current="page"]{background:#fff;color:#0a0a0a;border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,241,53,.35)}
+#nav.pills a.pall[aria-current="page"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.mmenu a{border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line)}
+/* v5 equal feed heights */
+.feeds{align-items:stretch}
+.feed{display:flex;flex-direction:column}
+.fbody{flex:1;height:var(--fh,440px);overflow:hidden}
+.fbody iframe,.fbody.tk iframe{height:100%!important}
+.fbody.img{height:var(--fh,440px)}
+.fbody.wa{height:auto;flex:1}
+
+/* v6: square profile cards with a scrollable peek of the feed */
+.feeds{align-items:start}
+.fbody{flex:none;height:auto;aspect-ratio:1/1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#c9c9c9 transparent;-webkit-overflow-scrolling:touch}
+.fbody iframe.igf{height:var(--igh,640px)}
+.fbody.tk iframe{height:var(--tkh,700px)}
+.fbody.img{height:auto;overflow:hidden}
+.fbody.wa{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+/* v6: sticky bar hides while scrolling down on phones, returns on scroll up */
+.bar{transition:transform .28s ease}
+@media(max-width:900px){.bar.hide{transform:translateY(calc(-100% - 2px))}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+
+.pills a em,.switch .swl em,.ct .ctl em{display:none!important}
+</style>
+<style>
+/* site footer on case pages */
+.srcnote{border-top:1px solid var(--line);margin-top:40px;padding-top:22px}
+.srcnote h3{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.srcnote p{color:var(--muted);font-size:.78rem;line-height:1.6;max-width:110ch;margin:0}
+.sitefoot{background:#0a0a0a;border-top:1px solid var(--line);margin-top:56px;padding-block:56px calc(28px + env(safe-area-inset-bottom,0px))}
+.sitefoot .wrap{display:block}
+.sitefoot .fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:760px){.sitefoot .fg{grid-template-columns:1fr 1fr;gap:28px}.sitefoot .fbrand{grid-column:1/-1}}
+.sitefoot .flogo{display:inline-block}.sitefoot .flogo .wf{height:34px;width:auto}
+.sitefoot .fbrand p{color:var(--muted);font-size:.85rem;line-height:1.6;max-width:36ch;margin:14px 0 0}
+.sitefoot h3{font-size:.9rem;font-weight:700;margin:0 0 14px;color:var(--fg)}
+.sitefoot .fl{display:flex;flex-direction:column;gap:10px}
+.sitefoot .fl a,.sitefoot .loc a{color:var(--muted);text-decoration:none;font-size:.85rem}
+.sitefoot .fl a:hover,.sitefoot .loc a:hover{color:var(--lime)}
+.sitefoot .loc{display:flex;flex-direction:column;gap:3px;margin-bottom:16px;font-size:.85rem}
+.sitefoot .loc span{color:var(--muted);font-size:.75rem}
+.sitefoot .fb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.sitefoot .copy{color:var(--muted);font-size:.78rem}
+.sitefoot .soc{display:flex;gap:8px;flex-wrap:wrap;border:0;background:none;padding:0;margin:0;box-shadow:none}
+.sitefoot .soc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line)}
+.sitefoot .soc a:hover{color:var(--lime);border-color:var(--lime)}
+.sitefoot .soc svg{width:15px;height:15px;fill:currentColor}
+.sitefoot .langbar{display:flex;align-items:center;gap:10px}
+.sitefoot .langbar>span{font:500 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wf-lang{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.wf-lang button{background:none;border:0;color:var(--muted);font:600 .7rem var(--mono);letter-spacing:.08em;padding:6px 11px;border-radius:99px;cursor:pointer}
+.wf-lang button.on{background:var(--lime);color:#0a0a0a}
+</style>
+<style>
+/* model heroes: full model, centered, blurred fill behind */
+.cover:not(.mosaic)>.cbg{position:absolute;inset:-40px;background-size:cover;background-position:center 30%;filter:blur(30px) brightness(.5) saturate(1.15)}
+.cover:not(.mosaic)>img{object-fit:contain!important;object-position:center!important}
+.cover:not(.mosaic) .shade{background:linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,0) 38%),linear-gradient(0deg,rgba(10,10,10,.65),transparent 45%)!important}
+.here a.crumb-up{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.25)}
+.here a.crumb-up:hover{color:var(--lime);border-color:var(--lime)}
+.bar a.up.sub{border-color:var(--lime);color:var(--lime)}
+</style>
+<style>
+/* fitted mosaic */
+.cover.mosaic.mfit .tile{position:relative;overflow:hidden;background:#111}
+.cover.mosaic.mfit .tile>.cbg{position:absolute;inset:-30px;background-size:cover;background-position:center 30%;filter:blur(22px) brightness(.5) saturate(1.15)}
+.cover.mosaic.mfit .tile img.ph{object-fit:contain!important;object-position:center!important;z-index:1}
+.cover.mosaic.mfit .tile::after{z-index:1}
+.cover.mosaic.m5.n3{grid-template-columns:repeat(3,1fr)}
+.cover.mosaic.m5.n2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){
+ .cover.mosaic.m5.mfit{display:grid!important;overflow:visible;grid-template-columns:repeat(6,1fr)!important;grid-template-rows:190px 190px!important;gap:6px}
+ .cover.mosaic.m5.mfit .tile{flex:none;height:auto;grid-column:span 2}
+ .cover.mosaic.m5.mfit .tile:nth-child(n+4){grid-column:span 3}
+ .cover.mosaic.m5.mfit.n3{grid-template-rows:230px 190px!important}
+ .cover.mosaic.m5.mfit.n3 .tile:first-child{grid-column:1/-1}
+ .cover.mosaic.m5.mfit.n3 .tile:nth-child(n+2){grid-column:span 3}
+ .cover.mosaic.m5.mfit.n2{grid-template-rows:260px!important}
+ .cover.mosaic.m5.mfit.n2 .tile{grid-column:span 3}
+ .cover.mosaic.mfit .tile .lb{left:6px;bottom:6px;padding:4px 7px}
+ .cover.mosaic.mfit .tile .lb img{height:15px;max-width:80px}
+}
+</style>
+<link rel="preload" as="style" href="/wf-hero/wf-hero.v2.css">
+<script src="/wf-hero/wf-hero.v3.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.19-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 18.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3 3 2.600 5.500 6 6.500l1.200-1.400-2-1-.9.8c-1-.4-1.900-1.300-2.300-2.300l.8-.9-1-2z" fill="currentColor"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><circle cx="17" cy="9" r="2.400"/><path d="M17 13.800c2.300 0 4 1.500 4 4"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.400"/><circle cx="17" cy="20" r="1.400"/><path d="M3 4h3l2.400 11h9.200L20 8H7"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M14.500 9.200c-.5-.8-1.400-1.200-2.500-1.200-1.400 0-2.400.7-2.400 1.800 0 2.700 5 1.300 5 4 0 1.100-1.100 1.900-2.600 1.900-1.200 0-2.200-.5-2.700-1.400M12 6.500V8M12 16v1.500"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.500" r="3.500"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.500"/><circle cx="5.500" cy="17" r="2.500"/><circle cx="18.500" cy="17" r="2.500"/><path d="M12 8.500v3M12 11.500 6.500 14.800M12 11.500l5.500 3.300"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.500A7 7 0 0 0 5 9.500C5 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.200"/><circle cx="18" cy="6" r="2.200"/><path d="M8 17.500c6 0 2-11 8-11"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M12 9v11M3.500 13h17M12 9c-3-4-6-3-5 0M12 9c3-4 6-3 5 0"/></symbol>
+  <symbol id="meta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 12c-1.800-2.800-3.200-4.500-5-4.500a4.500 4.500 0 0 0 0 9c1.800 0 3.200-1.700 5-4.500zm0 0c1.800 2.800 3.200 4.500 5 4.500a4.500 4.500 0 0 0 0-9c-1.800 0-3.200 1.700-5 4.500z"/></symbol>
+  <symbol id="snap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.500c-2.600 0-4.100 1.900-4.100 4.300v2.200c-.8.100-1.500.5-1.500 1 .2.700 1.100.9 1.600 1.100-.4 1.200-1.400 2.100-2.600 2.500.3.700 1.700.8 2.300.9.300.4.500 1 .9 1.200.9.300 1.800-.4 3.400-.4s2.500.7 3.400.4c.4-.2.600-.8.900-1.200.6-.1 2-.2 2.300-.9-1.200-.4-2.200-1.300-2.600-2.500.5-.2 1.400-.4 1.600-1.100 0-.5-.7-.9-1.500-1V7.800c0-2.400-1.500-4.300-4.100-4.300z"/></symbol>
+  <symbol id="gads" viewBox="0 0 24 24"><line x1="12" y1="5" x2="6" y2="15.6" stroke="#FBBC04" stroke-width="5.2" stroke-linecap="round"/><line x1="12" y1="5" x2="18.4" y2="16.2" stroke="#4285F4" stroke-width="5.2" stroke-linecap="round"/><circle cx="5.9" cy="16.6" r="2.9" fill="#34A853"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<template id="wflogo"><svg class="wf" viewBox="-3 -3 588 315" role="img" aria-label="Wendel Freitas logo"><path fill="#3cb54e" d="M225 281C214 263 173 192 154 159C112 87 115 94 122 81C127 70 153 26 154 27C154 27 156 30 158 33C160 37 178 67 197 100C224 146 233 160 234 159C235 157 279 82 293 57C308 30 311 26 324 24C326 24 385 24 455 24L582 24L570 45C548 86 546 88 537 90C533 91 507 91 445 91C360 92 359 92 355 94C348 97 343 102 334 119C313 157 243 276 236 287L232 293L225 281ZM110 288C105 279 25 143 9 114L2 102L2 92C2 83 2 82 5 75C10 65 33 27 34 27C35 27 116 166 129 189C147 222 148 233 138 254C133 262 114 291 113 291C113 291 112 290 110 288Z"/><path fill="#2e7b3e" d="M341 298C327 277 308 249 307 246C306 239 310 230 346 171C371 130 371 129 376 126L380 122L453 122C493 122 526 122 526 123C526 123 499 171 494 178C488 189 488 189 458 189C409 190 412 187 369 267C358 288 348 306 348 306C348 307 345 303 341 298Z"/></svg></template>
+
+<header class="sitehdr"><div class="wrap sh1">
+  <a class="home" href="/" aria-label="Wendel Freitas home" data-logo></a>
+  <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/services">Services</a><a href="/cases" class="on">Cases</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  <a class="audit" href="/contact">Get Free Audit &rarr;</a>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div id="mmenu" class="mmenu" role="navigation" aria-label="Main" hidden><div class="wrap"><a href="/">Home</a><a href="/services">Services</a><a href="/cases" class="on">Cases</a><a href="/about">About</a><a href="/contact">Contact</a><a class="audit" href="/contact">Get Free Audit &rarr;</a></div></div>
+</header>
+<div class="bar"><div class="wrap ctx">
+  <a class="up" href="/cases#affiliate" data-ga="back_to_cases" aria-label="Back to all cases"><svg viewBox="0 0 24 24"><use href="#chev"/></svg><span>Cases</span></a>
+  <span class="here"><span class="sep">/</span><a class="crumb-up" href="#overview">Affiliate &amp; Creator</a><span class="sep cur-sep">/</span><b id="crumb-cur">Overview</b></span>
+  <nav id="nav" class="pills" aria-label="Affiliate and creator cases"><a href="#overview" data-label="Overview" class="pall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</a><a href="#mitchell" data-label="MB USA" title="Mitchell Brands USA"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands USA"><em>USA</em></a><a href="#mea" data-label="MB MEA" title="Mitchell Brands MEA"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA"><em>MEA</em></a><a href="#fw" data-label="Fair &amp; White" title="Fair &amp; White"><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White"></a><a href="#omic" data-label="Omic" title="Omic Skincare"><img src="/wf-assets/client-omic.png" alt="Omic Skincare"></a><a href="#birdie" data-label="Marie Birdie" title="Marie Birdie"><img src="/wf-assets/client-marie-birdie.png" alt="Marie Birdie"></a></nav>
+  <button class="switch" type="button" aria-expanded="false" aria-controls="csheet"><span id="sw-logo" class="swl"></span><span id="sw-name">Overview</span><svg viewBox="0 0 24 24" class="caret"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</div>
+<div id="csheet" class="csheet" hidden><div class="wrap"><p class="csh">Affiliate &amp; Creator cases</p><div class="cgrid"><a class="ct" href="#overview" data-label="Overview"><span class="ctl all">All five brands</span></a><a class="ct" href="#mitchell" data-label="MB USA"><span class="cti" style="background-image:url('https://www.mitchellbrands.com/cdn/shop/files/0C7A2933.jpg?width=1000')"></span><span class="ctl"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands USA"><em>USA</em></span></a><a class="ct" href="#mea" data-label="MB MEA"><span class="cti" style="background-image:url('https://mitchellbrandsmea.com/cdn/shop/files/7I7A4797.jpg?width=1200')"></span><span class="ctl"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA"><em>MEA</em></span></a><a class="ct" href="#fw" data-label="Fair &amp; White"><span class="cti" style="background-image:url('https://fairandwhite.com/cdn/shop/files/278553743_4921298571281578_5134104657720779728_n_1.jpg?width=1000')"></span><span class="ctl"><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White"></span></a><a class="ct" href="#omic" data-label="Omic"><span class="cti" style="background-image:url('https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1200')"></span><span class="ctl"><img src="/wf-assets/client-omic.png" alt="Omic Skincare"></span></a><a class="ct" href="#birdie" data-label="Marie Birdie"><span class="cti" style="background-image:url('https://mariebirdie.com/cdn/shop/files/daisy-in-bloom-ARI4277.jpg?width=1200')"></span><span class="ctl"><img src="/wf-assets/client-marie-birdie.png" alt="Marie Birdie"></span></a></div></div></div>
+</div>
+
+<div class="wrap">
+
+<!-- OVERVIEW -->
+<main class="view" id="v-overview">
+  <section class="first">
+    <figure class="cover mosaic m5 mfit n5"><a class="tile" href="#mitchell"><div class="cbg" style="background-image:url('https://www.mitchellbrands.com/cdn/shop/files/0C7A2933.jpg?width=1000')"></div><img class="ph" src="https://www.mitchellbrands.com/cdn/shop/files/0C7A2933.jpg?width=1000" alt="Mitchell Brands USA model"><span class="lb"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands USA logo"></span></a><a class="tile" href="#mea"><div class="cbg" style="background-image:url('https://mitchellbrandsmea.com/cdn/shop/files/7I7A4797.jpg?width=1200')"></div><img class="ph" src="https://mitchellbrandsmea.com/cdn/shop/files/7I7A4797.jpg?width=1200" alt="Mitchell Brands MEA model"><span class="lb"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA logo"><span class=mea>MEA</span></span></a><a class="tile" href="#fw"><div class="cbg" style="background-image:url('https://fairandwhite.com/cdn/shop/files/278553743_4921298571281578_5134104657720779728_n_1.jpg?width=1000')"></div><img class="ph" src="https://fairandwhite.com/cdn/shop/files/278553743_4921298571281578_5134104657720779728_n_1.jpg?width=1000" alt="Fair &amp; White model"><span class="lb"><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White logo"></span></a><a class="tile" href="#omic"><div class="cbg" style="background-image:url('https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1200')"></div><img class="ph" src="https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1200" alt="Omic Skincare model"><span class="lb"><img src="/wf-assets/client-omic.png" alt="Omic Skincare logo"></span></a><a class="tile" href="#birdie"><div class="cbg" style="background-image:url('https://mariebirdie.com/cdn/shop/files/daisy-in-bloom-ARI4277.jpg?width=1200')"></div><img class="ph" src="https://mariebirdie.com/cdn/shop/files/daisy-in-bloom-ARI4277.jpg?width=1200" alt="Marie Birdie model"><span class="lb"><img src="/wf-assets/client-marie-birdie.png" alt="Marie Birdie logo"></span></a></figure>
+    <div class="hero">
+      <div>
+        <p class="tag">Case study · Affiliate and creator marketing</p>
+        <h1 style="margin-top:18px">Creator and affiliate programs that <span class="lime">sell on TikTok Shop</span> and Instagram</h1>
+        <p class="lede">Five brands, one playbook. I led them as Director: budget, discounts, sales and strategy were my calls. Reported numbers come from my exports. Everything else is tagged Modeled.</p>
+        <div class="btnrow">
+          <a class="btn" href="#overview-results" data-jump="results">See results by year</a>
+          <a class="btn ghost" href="#omic">Omic TikTok Shop</a>
+          <a class="btn ghost" href="#birdie">Marie Birdie strategy</a>
+        </div>
+      </div>
+      <div class="logos" aria-label="Brand logos">
+        <div class="lg"><img src="logos/mitchell.png" alt="Mitchell Brands logo"></div>
+        <div class="lg"><img src="logos/mitchell.png" alt="Mitchell Brands MEA logo"><span class="cap">MEA</span></div>
+        <div class="lg"><img src="logos/fair-white.png" alt="Fair and White Paris logo"></div>
+        <div class="lg"><img src="logos/omic.png" alt="Omic Skincare logo"></div>
+        <div class="lg wide"><img src="logos/marie-birdie.png" alt="Marie Birdie logo"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat hot"><b>$1.16M</b><span>Total ad spend managed, 2023 to Feb 2026</span></div>
+      <div class="stat"><b>4.3x</b><span>ROAS, 2025 at its midpoint</span></div>
+      <div class="stat"><b>331%</b><span>ROI on ad spend, (revenue - spend) / spend</span></div>
+      <div class="stat"><b>$39.57</b><span>CAC, Mitchell Brands US, 2023</span></div>
+    </div>
+  </section>
+
+    <section id="overview-results">
+    <div class="head"><p class="eyebrow">Executive scorecard</p><h2>Total ad spend first, then the return</h2><p class="lede">Reported results from my ad exports. Spend first, then the return.</p></div>
+    <div class="bigrow">
+      <div class="big"><span>Total ad spend managed</span><b>$1.16M</b><small>2023 to Feb 2026, all brands. $804K from exports, ~$360K 2025 run-rate</small></div>
+      <div class="bigk"><span>ROAS</span><b>4.3x</b><small>4.6x on exported years</small></div>
+      <div class="bigk"><span>ROI</span><b>331%</b><small>359% on exported years</small></div>
+      <div class="bigk"><span>Best channel ROAS</span><b>6.5x</b><small>Meta, MEA 2023</small></div>
+    </div>
+    <div class="chart" style="margin-top:14px">
+      <h3>By year</h3><p class="sub">All brands combined. 2025 comes from my stated run-rate and Google weekly reports, so it shows as a range.</p>
+      <div class="scroll" style="margin-top:0"><table style="min-width:640px">
+        <thead><tr><th>Year</th><th>Total ad spend</th><th>ROAS</th><th>ROI</th><th>CAC</th><th class="src">Covers</th></tr></thead>
+        <tbody>
+          <tr><td>2023</td><td>$588K</td><td>4.5x</td><td>355%</td><td>$39.57</td><td class="src"><span class="cov"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA"><span class="mea">MEA</span><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White"></span></td></tr>
+          <tr><td>2024</td><td>$210K</td><td>4.8x</td><td>379%</td><td class="z">·</td><td class="src"><span class="cov"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA"><span class="mea">MEA</span><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White"></span></td></tr>
+          <tr><td>2025</td><td>~$360K<small style="display:block;color:var(--muted);font-size:.7rem">run-rate, ~$30K a month</small></td><td>3.5x to 4x</td><td>250% to 300%</td><td>$11 to $24<small style="display:block;color:var(--muted);font-size:.7rem">Google cost per conversion</small></td><td class="src"><span class="cov"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands"><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White"></span></td></tr>
+          <tr><td>Jan to Feb 2026</td><td>$5.5K</td><td>1.2x</td><td>23%</td><td>$40.59</td><td class="src"><span class="cov"><img src="/wf-assets/client-omic.png" alt="Omic Skincare"></span></td></tr>
+          <tr class="tot"><td>Total</td><td>~$1.16M</td><td>4.3x</td><td>331%</td><td></td><td class="src">$804K from exports at 4.6x, plus 2025 at the 3.75x midpoint</td></tr>
+        </tbody></table></div>
+      <div class="defs"><span><b>ROAS</b> revenue attributed to ads / ad spend</span><span><b>MER</b> store sales / all ad spend</span><span><b>ROI</b> (revenue - ad spend) / ad spend</span><span><b>CAC</b> ad spend / new customers (Omic: purchases)</span></div>
+      <div class="scope"><svg class="i"><use href="#pin"/></svg><span><b>Scope.</b> Spend is each brand's paid media from my exports. Sales totals are left out on purpose: the ratios carry the result. Shop and creator program figures are modeled.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">By company</p><h2>Five brands at a glance</h2><p class="lede">Tap a brand to open its case.</p></div>
+    <div class="chart">
+      <div data-brands></div>
+      <p class="note">Mitchell MEA is converted from dirhams at 3.67 to the dollar. Return is ROAS for a single channel and MER for the whole store. A dot means that metric was not in the export. Marie Birdie is a strategy case, so it carries no ad results here. Modeled TikTok Shop and Instagram ad-budget estimates sit in each company tab.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>I was the Director on every case in this study</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Set the paid media budget and channel split.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Approved every promotion, coupon and commission rule.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Owned the sales target and the weekly P&amp;L view.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>Chose the channel mix and the creator approach.</p></div>
+      </div>
+      <p class="fine">Formal title: Global E-commerce and Growth Lead at Mitchell Group (2022 to Feb 2026). Mitchell Group cases cover 2023 to Feb 2026. Marie Birdie is a 2026 engagement.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Industry thresholds</p><h2>What a normal return looks like</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>1.54x</h3><svg class="i"><use href="#chart"/></svg></div><p>Median Meta ROAS, beauty. All ecommerce: 1.88x. <a href="https://www.triplewhale.com/blog/facebook-ads-benchmarks" target="_blank" rel="noopener" style="color:var(--lime)">Triple Whale</a></p></div>
+      <div class="card"><div class="top"><h3>1.09x</h3><svg class="i"><use href="#chart"/></svg></div><p>Median Meta ROAS, 12 skincare DTC brands. <a href="https://mhigrowthengine.com/blog/meta-ads-beauty-skincare-benchmarks-2026/" target="_blank" rel="noopener" style="color:var(--lime)">MHI Growth Engine</a></p></div>
+      <div class="card"><div class="top"><h3>4.1x to 6.5x</h3><svg class="i"><use href="#spark"/></svg></div><p>My Meta ROAS at Mitchell MEA, 2024 and 2023.</p></div>
+    </div>
+    <p class="note">These medians are the yardstick for the modeled ad-budget estimates in each company tab: 1.54x for beauty, 1.88x for Marie Birdie apparel. That is an assumption: both channels buy audiences comparable to Meta's.</p>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Choose a case</p><h2>One tab per company</h2></div>
+    <div class="grid g3">
+      <a class="card link" href="#mitchell"><div class="lgs"><img src="logos/mitchell.png" alt="Mitchell Brands logo"></div>
+        <div class="mini"><div><b><svg class="f"><use href="#ig"/></svg>18.3K</b>Instagram</div><div><b><svg class="f"><use href="#tt"/></svg>1,295</b>TikTok</div></div>
+        <p>The 2023 store: ad spend, return, CAC, repeat rate.</p><span class="go">Open case →</span></a>
+      <a class="card link" href="#mea"><div class="lgs"><img src="logos/mitchell.png" alt="Mitchell Brands MEA logo"></div>
+        <div class="mini"><div><b><svg class="f"><use href="#ig"/></svg>33.3K</b>Instagram</div><div><b><svg class="f"><use href="#tt"/></svg>9.8K</b>TikTok</div></div>
+        <p>Gulf store: budget by channel and month, creator roster.</p><span class="go">Open case →</span></a>
+      <a class="card link" href="#fw"><div class="lgs"><img src="logos/fair-white.png" alt="Fair and White Paris logo"></div>
+        <div class="mini"><div><b><svg class="f"><use href="#ig"/></svg>11.5K</b>Instagram</div><div><b>100K</b>Orders</div></div>
+        <p>Google return 2022 to 2024, 100,000 orders.</p><span class="go">Open case →</span></a>
+      <a class="card link" href="#omic"><div class="lgs"><img src="logos/omic.png" alt="Omic Skincare logo"></div>
+        <div class="mini"><div><b><svg class="f"><use href="#tt"/></svg>7,801</b>Sold</div><div><b><svg class="f"><use href="#ig"/></svg>1.3K</b>Instagram</div></div>
+        <p>TikTok Shop case, plus Meta results for Jan to Feb 2026.</p><span class="go">Open case →</span></a>
+      <a class="card link" href="#birdie"><div class="lgs"><img src="logos/marie-birdie.png" alt="Marie Birdie logo"></div>
+        <div class="mini"><div><b><svg class="f"><use href="#ig"/></svg>8.0K</b>Instagram</div><div><b><svg class="f"><use href="#tt"/></svg>236</b>TikTok</div></div>
+        <p>Creator army strategy, welcome box, 2027 runway.</p><span class="go">Open case →</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">The system</p><h2>One creator loop, five steps</h2></div>
+    <div class="flow">
+      <div class="step"><span class="n">01</span><svg class="i"><use href="#users"/></svg><h3>Recruit</h3><p>Source creators by category fit and sales history, not follower count.</p></div>
+      <div class="step"><span class="n">02</span><svg class="i"><use href="#box"/></svg><h3>Sample and brief</h3><p>Ship product with a one-page brief: claims we can make, claims we cannot, hooks to test.</p></div>
+      <div class="step"><span class="n">03</span><svg class="i"><use href="#film"/></svg><h3>Activate</h3><p>Creators post. The best clips get boosted as Spark Ads or whitelisted into Meta.</p></div>
+      <div class="step"><span class="n">04</span><svg class="i"><use href="#bag"/></svg><h3>Sell</h3><p>Listings, commission settings, coupons and live shows tuned per launch.</p></div>
+      <div class="step"><span class="n">05</span><svg class="i"><use href="#chart"/></svg><h3>Measure</h3><p>Cost per sale, video-attributed revenue and margin per creator, weekly.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Audience</p><h2>Followers by account</h2></div>
+    <div class="chart" role="img" aria-label="Bar chart of followers by account">
+      <p class="sub">Public follower counts read on 7 Dec 2026. Omic uses its TikTok Shop count.</p>
+      <div class="row"><div class="t"><svg class="f"><use href="#ig"/></svg><div>Mitchell Brands MEA<span>INSTAGRAM</span></div></div><div class="meter"><i style="--w:100%"></i></div><output>33,300</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#ig"/></svg><div>Mitchell Brands<span>INSTAGRAM</span></div></div><div class="meter"><i style="--w:55%"></i></div><output>18,300</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#ig"/></svg><div>Fair &amp; White<span>INSTAGRAM</span></div></div><div class="meter"><i style="--w:34.5%"></i></div><output>11,500</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#tt"/></svg><div>Mitchell Brands MEA<span>TIKTOK</span></div></div><div class="meter tt"><i style="--w:29.5%"></i></div><output>9,822</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#tt"/></svg><div>Omic Skincare shop<span>TIKTOK SHOP</span></div></div><div class="meter tt"><i style="--w:25.2%"></i></div><output>8,400</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#ig"/></svg><div>Marie Birdie<span>INSTAGRAM</span></div></div><div class="meter"><i style="--w:24.2%"></i></div><output>8,043</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#ig"/></svg><div>Omic Skincare<span>INSTAGRAM</span></div></div><div class="meter"><i style="--w:4%"></i></div><output>1,347</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#tt"/></svg><div>Mitchell Brands USA<span>TIKTOK</span></div></div><div class="meter tt"><i style="--w:3.9%"></i></div><output>1,295</output></div>
+      <div class="row"><div class="t"><svg class="f"><use href="#tt"/></svg><div>Marie Birdie<span>TIKTOK</span></div></div><div class="meter tt"><i style="--w:.7%"></i></div><output>236</output></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">How to read the numbers</p><h2>Reported, then modeled</h2></div>
+    <div class="two">
+      <div class="panel"><h3>Reported</h3><ul><li>Ad spend, ROAS, MER, orders and CAC from my marketing reports, ad exports and monthly reviews.</li><li>Followers, likes, posts and TikTok Shop units sold, read from the public profiles on 7 Dec 2026.</li><li>Program tiers and rules from my Marie Birdie planning documents.</li></ul></div>
+      <div class="panel"><h3>Modeled</h3><ul><li>The ad budget TikTok Shop and Instagram would have needed at industry returns, and every creator program model.</li><li>Creator program models are early-2026 plans with stated assumptions. They are not results.</li><li>Each modeled figure carries a Modeled tag and can be changed on its page.</li></ul></div>
+    </div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><span></span><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><a class="nx" href="#mitchell"><span><small>Next</small><b>MB USA</b></span><img src="/wf-assets/client-mitchell-brands.png" alt=""><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<!-- MITCHELL -->
+<main class="view" id="v-mitchell" hidden>
+  <section class="first">
+    <figure class="cover"><div class="cbg" style="background-image:url('https://www.mitchellbrands.com/cdn/shop/files/0C7A2933.jpg?width=1200')"></div><img src="https://www.mitchellbrands.com/cdn/shop/files/0C7A2933.jpg?width=1200" alt="Mitchell Brands case study cover" fetchpriority="high"><div class="shade"></div><div class="cv"><div class="cvlogo"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands logo"></div><div class="cvch"><span class="chl"><span class="ch g" title="Google Ads"><svg><use href="#gads"/></svg></span><span>Google Ads</span></span><span class="chl"><span class="ch m" title="Meta"><svg><use href="#meta"/></svg></span><span>Meta</span></span><span class="chl"><span class="ch tt" title="TikTok"><svg><use href="#tt"/></svg></span><span>TikTok</span></span><span class="chl"><span class="ch ig" title="Instagram"><svg><use href="#ig"/></svg></span><span>Instagram</span></span></div></div><figcaption>mitchellbrands.com homepage</figcaption><a class="store" href="https://www.mitchellbrands.com" target="_blank" rel="noopener" data-ga="store_mitchell">Visit store<svg><use href="#ext"/></svg></a></figure>
+        <div class="bhead">
+      <div class="lg"><img src="logos/mitchell.png" alt="Mitchell Brands logo"></div>
+      <div>
+        <p class="tag">Case 1 · Store, US and Canada</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Mitchell Brands: a US and Canada beauty store built for creators</h1>
+        <p class="lede">2023: $298K of ads, 3.9x return, 63% repeat orders.</p>
+      </div>
+    </div>
+    <p class="feedcap"><i></i>Live feeds · updated by Instagram and TikTok</p><div class="feeds"><div class="feed"><div class="fhd"><span class="pb ig"><svg class="f"><use href="#ig"/></svg></span><img class="pl" src="/wf-assets/client-mitchell-brands.png" alt=""><div class="fn"><b>18.3K</b><small>Instagram followers</small></div><a class="fgo" href="https://www.instagram.com/mitchellbrands/" target="_blank" rel="noopener" data-ga="profile_mitchell_ig">@mitchellbrands<svg><use href="#ext"/></svg></a></div><div class="fbody ig"><iframe class="igf" src="https://www.instagram.com/mitchellbrands/embed/" loading="lazy" scrolling="no" title="Live Instagram feed of @mitchellbrands"></iframe></div></div><div class="feed"><div class="fhd"><span class="pb tt"><svg class="f"><use href="#tt"/></svg></span><img class="pl" src="/wf-assets/client-mitchell-brands.png" alt=""><div class="fn"><b>1,295</b><small>TikTok followers</small></div><a class="fgo" href="https://www.tiktok.com/@mitchell.brands" target="_blank" rel="noopener" data-ga="profile_mitchell_tt">@mitchell.brands<svg><use href="#ext"/></svg></a></div><div class="fbody tk"><iframe src="https://www.tiktok.com/embed/@mitchell.brands" loading="lazy" title="Live TikTok feed of @mitchell.brands" allow="encrypted-media"></iframe></div></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>Director: I made the budget, discount, sales and strategy calls</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>About $25K a month of paid media in 2023.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Approved promotions, bundles, coupons.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Owned the monthly sales target.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>First-time buyer cost held near $40.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Reported · 2023</p><h2>$298K of ads, 3.9x back</h2><p class="lede">Return on ad spend by month. It stayed between 3x and 4.5x.</p></div>
+    <div class="chart">
+      <h3>Return on ad spend by month, 2023</h3><p class="sub">Store revenue divided by ad spend, from my 2023 marketing report.</p>
+      <div id="ch-mb" role="img" aria-label="Monthly return on ad spend, 2023"></div>
+      <div class="key2"><span><i style="background:var(--lime)"></i>Return on ad spend (x)</span></div>
+      <div class="kpis">
+        <div class="kpi"><b>$297.6K</b><span>Ad spend</span></div>
+        <div class="kpi key"><b>3.9x</b><span>Blended return on ad spend</span></div>
+        <div class="kpi"><b>20,297</b><span>Orders</span></div>
+        <div class="kpi"><b>$57.64</b><span>Average order value</span></div>
+        <div class="kpi"><b>$39.57</b><span>Ad spend per first-time buyer</span></div>
+        <div class="kpi key"><b>63%</b><span>Of orders from returning customers</span></div>
+      </div>
+      <p class="note">Source: Mitchell Brands marketing report, 2023 reference tab. Cost per first-time buyer is ad spend divided by first-time customers (7,521).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Reported · by channel and year</p><h2>Every channel, every year</h2></div>
+    <div class="chart"><div data-chm="mitchell"></div></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator-led channels</p><h2>Instagram and TikTok, ad budget by year</h2><p class="lede">Modeled from audience and funnel rates. The TikTok account has no shop.</p></div>
+    <div class="model" data-est="mitchell"></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator program · modeled · early 2026 plan</p><h2>Two hundred creators in three tiers</h2><p class="lede">Planned in early 2026. Switch scenario to see the range.</p></div>
+    <div class="model" data-model="mitchell"></div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#overview"><svg><use href="#chev"/></svg><span><small>Previous</small><b>Overview</b></span></a><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><a class="nx" href="#mea"><span><small>Next</small><b>MB MEA</b></span><img src="/wf-assets/client-mitchell-brands.png" alt=""><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<!-- MEA -->
+<main class="view" id="v-mea" hidden>
+  <section class="first">
+    <figure class="cover"><div class="cbg" style="background-image:url('https://mitchellbrandsmea.com/cdn/shop/files/7I7A4797.jpg?width=1200')"></div><img src="https://mitchellbrandsmea.com/cdn/shop/files/7I7A4797.jpg?width=1200" alt="Mitchell Brands MEA case study cover" fetchpriority="high"><div class="shade"></div><div class="cv"><div class="cvlogo"><img src="/wf-assets/client-mitchell-brands.png" alt="Mitchell Brands MEA logo"><span class="mea">MEA</span></div><div class="cvch"><span class="chl"><span class="ch s" title="Snapchat"><svg><use href="#snap"/></svg></span><span>Snapchat</span></span><span class="chl"><span class="ch m" title="Meta"><svg><use href="#meta"/></svg></span><span>Meta</span></span><span class="chl"><span class="ch g" title="Google Ads"><svg><use href="#gads"/></svg></span><span>Google Ads</span></span><span class="chl"><span class="ch tt" title="TikTok"><svg><use href="#tt"/></svg></span><span>TikTok</span></span><span class="chl"><span class="ch ig" title="Instagram"><svg><use href="#ig"/></svg></span><span>Instagram</span></span></div></div><figcaption>mitchellbrandsmea.com homepage</figcaption><a class="store" href="https://mitchellbrandsmea.com" target="_blank" rel="noopener" data-ga="store_mea">Visit store<svg><use href="#ext"/></svg></a></figure>
+        <div class="bhead">
+      <div class="lg"><img src="logos/mitchell.png" alt="Mitchell Brands MEA logo"><span class="cap">MEA</span></div>
+      <div>
+        <p class="tag">Case 2 · Middle East and Africa</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Mitchell Brands MEA: Arabic-first, creator-led and run on WhatsApp</h1>
+        <p class="lede">$185K of ads, 5.3x return in ten months of 2023. Instagram is the storefront, WhatsApp is the checkout help.</p>
+      </div>
+    </div>
+    <p class="feedcap"><i></i>Live feeds · updated by Instagram and TikTok</p><div class="feeds"><div class="feed"><div class="fhd"><span class="pb ig"><svg class="f"><use href="#ig"/></svg></span><img class="pl" src="/wf-assets/client-mitchell-brands.png" alt=""><div class="fn"><b>33.3K</b><small>Instagram followers</small></div><a class="fgo" href="https://www.instagram.com/mitchellbrandsmea/" target="_blank" rel="noopener" data-ga="profile_mea_ig">@mitchellbrandsmea<svg><use href="#ext"/></svg></a></div><div class="fbody ig"><iframe class="igf" src="https://www.instagram.com/mitchellbrandsmea/embed/" loading="lazy" scrolling="no" title="Live Instagram feed of @mitchellbrandsmea"></iframe></div></div><div class="feed"><div class="fhd"><span class="pb tt"><svg class="f"><use href="#tt"/></svg></span><img class="pl" src="/wf-assets/client-mitchell-brands.png" alt=""><div class="fn"><b>9,822</b><small>TikTok followers</small></div><a class="fgo" href="https://www.tiktok.com/@mitchellbrandsmea1" target="_blank" rel="noopener" data-ga="profile_mea_tt">@mitchellbrandsmea1<svg><use href="#ext"/></svg></a></div><div class="fbody tk"><iframe src="https://www.tiktok.com/embed/@mitchellbrandsmea1" loading="lazy" title="Live TikTok feed of @mitchellbrandsmea1" allow="encrypted-media"></iframe></div></div><div class="feed"><div class="fhd"><span class="pb wa"><svg class="f"><use href="#wa"/></svg></span><img class="pl" src="/wf-assets/client-mitchell-brands.png" alt=""><div class="fn"><b>Live</b><small>WhatsApp support</small></div></div><div class="fbody wa">Every product page and Instagram bio sends shoppers to WhatsApp for help in Arabic and English. Creators link to it too.</div></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>Director: I made the budget, discount, sales and strategy calls</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Split spend across Google, Meta and Snapchat each month.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Approved seasonal offers and bundles.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Tracked monthly store sales against target.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>Built the Arabic and English creator roster.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Reported · 2023</p><h2>Where the ad budget went, month by month</h2><p class="lede">Snapchat 44%, Meta 42%, Google 14% of spend. Monthly return ran from 3.3x to 9.4x.</p></div>
+    <div class="chart">
+      <h3>Return on ad spend by month, Jan to Oct 2023</h3><p class="sub">Store revenue divided by ad spend, from the 2023 MEA marketing report.</p>
+      <div id="ch-mea" role="img" aria-label="Monthly return on ad spend, MEA 2023"></div>
+      <div class="key2"><span><i style="background:var(--lime)"></i>Return on ad spend (x), all channels</span></div>
+      <div class="kpis">
+        <div class="kpi"><b>$184.6K</b><span>Ad spend, all channels</span></div>
+        <div class="kpi key"><b>5.3x</b><span>Blended return on ad spend</span></div>
+        <div class="kpi"><b>$81.9K</b><span>Snapchat (44%)</span></div>
+        <div class="kpi"><b>$77.6K</b><span>Meta (42%)</span></div>
+        <div class="kpi"><b>$25.0K</b><span>Google (14%)</span></div>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:14px"><div data-chm="mea"></div>
+      <p class="note">Meta full-year figures are from the Meta Ads export in dirhams, converted at 3.67. Meta reports revenue with its own attribution, so it runs higher than store-level attribution.</p></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator roster</p><h2>Fifteen highlight reels, eleven named for creators</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>Creator reviews</h3><svg class="i"><use href="#users"/></svg></div><div class="mini"><div><b>11</b>Creator reels</div><div><b>15</b>Highlights</div></div><p>Gulf bloggers, artists and doctors, one pinned reel each.</p></div>
+      <div class="card"><div class="top"><h3>PR boxes</h3><svg class="i"><use href="#gift"/></svg></div><p>Unboxing reels sit next to the reviews.</p></div>
+      <div class="card"><div class="top"><h3>Offers and bundles</h3><svg class="i"><use href="#tag"/></svg></div><p>Discounts live in Instagram highlights.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator-led channels</p><h2>Instagram, ad budget by year</h2><p class="lede">Modeled from audience and funnel rates. TikTok has no shop here.</p></div>
+    <div class="model" data-est="mea"></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator program · modeled · early 2026 plan</p><h2>A Gulf creator program in three tiers</h2><p class="lede">Planned in early 2026, built on Gulf creators who already post reviews.</p></div>
+    <div class="model" data-model="mea"></div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#mitchell"><svg><use href="#chev"/></svg><img src="/wf-assets/client-mitchell-brands.png" alt=""><span><small>Previous</small><b>MB USA</b></span></a><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><a class="nx" href="#fw"><span><small>Next</small><b>Fair &amp; White</b></span><img src="/wf-assets/client-fair-and-white.png" alt=""><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<!-- F&W -->
+<main class="view" id="v-fw" hidden>
+  <section class="first">
+    <figure class="cover"><div class="cbg" style="background-image:url('https://fairandwhite.com/cdn/shop/files/278553743_4921298571281578_5134104657720779728_n_1.jpg?width=1200')"></div><img src="https://fairandwhite.com/cdn/shop/files/278553743_4921298571281578_5134104657720779728_n_1.jpg?width=1200" alt="Fair &amp; White case study cover" fetchpriority="high"><div class="shade"></div><div class="cv"><div class="cvlogo"><img src="/wf-assets/client-fair-and-white.png" alt="Fair &amp; White logo"></div><div class="cvch"><span class="chl"><span class="ch g" title="Google Ads"><svg><use href="#gads"/></svg></span><span>Google Ads</span></span><span class="chl"><span class="ch m" title="Meta"><svg><use href="#meta"/></svg></span><span>Meta</span></span><span class="chl"><span class="ch ig" title="Instagram"><svg><use href="#ig"/></svg></span><span>Instagram</span></span></div></div><figcaption>fairandwhite.com homepage</figcaption><a class="store" href="https://fairandwhite.com" target="_blank" rel="noopener" data-ga="store_fw">Visit store<svg><use href="#ext"/></svg></a></figure>
+        <div class="bhead">
+      <div class="lg"><img src="logos/fair-white.png" alt="Fair and White Paris logo"></div>
+      <div>
+        <p class="tag">Case 3 · Fair &amp; White</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Fair &amp; White: five times back on Google, and 100,000 orders</h1>
+        <p class="lede">Google at 4.9x to 6.0x for three years. 100,000 Shopify orders on 10 Dec 2025.</p>
+      </div>
+    </div>
+    <p class="feedcap"><i></i>Live feeds · updated by Instagram and TikTok</p><div class="feeds"><div class="feed"><div class="fhd"><span class="pb ig"><svg class="f"><use href="#ig"/></svg></span><img class="pl" src="/wf-assets/client-fair-and-white.png" alt=""><div class="fn"><b>11.5K</b><small>Instagram followers</small></div><a class="fgo" href="https://www.instagram.com/fairandwhite/" target="_blank" rel="noopener" data-ga="profile_fw_ig">@fairandwhite<svg><use href="#ext"/></svg></a></div><div class="fbody ig"><iframe class="igf" src="https://www.instagram.com/fairandwhite/embed/" loading="lazy" scrolling="no" title="Live Instagram feed of @fairandwhite"></iframe></div></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>Director: I made the budget, discount, sales and strategy calls</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Google spend $82K to $146K, return near 5x.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Approved bundle and routine offers.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Reviewed monthly revenue against spend.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>Chose Google as the lead paid channel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Reported</p><h2>Google Ads, 2022 to 2024</h2><p class="lede">Spend up 79% in two years. Return stayed above 4.9x.</p></div>
+    <div class="chart">
+      <h3>Google Ads return by year, F&amp;W US</h3><p class="sub">Google revenue divided by Google spend, from my Google Ads reports.</p>
+      <div id="ch-fw-g" role="img" aria-label="Google Ads return on ad spend by year"></div>
+      <div class="key2"><span><i style="background:var(--lime)"></i>Return on ad spend (x)</span></div>
+      <div class="kpis">
+        <div class="kpi key"><b>6.0x</b><span>ROAS 2022</span></div>
+        <div class="kpi"><b>4.9x</b><span>ROAS 2023</span></div>
+        <div class="kpi key"><b>5.1x</b><span>ROAS 2024</span></div>
+        <div class="kpi"><b>$146.4K</b><span>Google spend, 2024</span></div>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:14px">
+      <h3>All paid channels, Jan to Sep 2024, US store</h3><p class="sub">Revenue divided by ad spend, from my 2024 monthly performance reviews.</p>
+      <div id="ch-fw-m" role="img" aria-label="Monthly return on ad spend, F&W US, Jan to Sep 2024"></div>
+      <div class="key2"><span><i style="background:var(--lime)"></i>Return on ad spend (x)</span></div>
+      <div class="kpis">
+        <div class="kpi"><b>$232.6K</b><span>Ad spend</span></div>
+        <div class="kpi key"><b>5.2x</b><span>Blended return</span></div>
+        <div class="kpi"><b>100K</b><span>Shopify orders reached on 10 Dec 2025</span></div>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:14px"><div data-chm="fw"></div></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator-led channels</p><h2>Instagram, ad budget by year</h2><p class="lede">Modeled from audience and funnel rates. No TikTok shop.</p></div>
+    <div class="model" data-est="fw"></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator program · modeled · early 2026 plan</p><h2>Routine reviews at scale</h2><p class="lede">Planned in early 2026: creators who show a full routine.</p></div>
+    <div class="model" data-model="fw"></div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#mea"><svg><use href="#chev"/></svg><img src="/wf-assets/client-mitchell-brands.png" alt=""><span><small>Previous</small><b>MB MEA</b></span></a><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><a class="nx" href="#omic"><span><small>Next</small><b>Omic</b></span><img src="/wf-assets/client-omic.png" alt=""><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<!-- OMIC -->
+<main class="view" id="v-omic" hidden>
+  <section class="first">
+    <figure class="cover"><div class="cbg" style="background-image:url('https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1600')"></div><img src="https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1600" alt="Omic Skincare case study cover" fetchpriority="high"><div class="shade"></div><div class="cv"><div class="cvlogo"><img src="/wf-assets/client-omic.png" alt="Omic Skincare logo"></div><div class="cvch"><span class="chl"><span class="ch tt" title="TikTok"><svg><use href="#tt"/></svg></span><span>TikTok</span></span><span class="chl"><span class="ch m" title="Meta"><svg><use href="#meta"/></svg></span><span>Meta</span></span><span class="chl"><span class="ch ig" title="Instagram"><svg><use href="#ig"/></svg></span><span>Instagram</span></span></div></div><figcaption>omicskincare.com homepage</figcaption><a class="store" href="https://omicskincare.com" target="_blank" rel="noopener" data-ga="store_omic">Visit store<svg><use href="#ext"/></svg></a></figure>
+        <div class="bhead">
+      <div class="lg"><img src="logos/omic.png" alt="Omic Skincare logo"></div>
+      <div>
+        <p class="tag">Case 4 · TikTok Shop</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Omic Skincare: 7,801 sold on TikTok Shop</h1>
+        <p class="lede">TikTok Shop carries the sales. Instagram is small.</p>
+      </div>
+    </div>
+    <p class="feedcap"><i></i>Live feeds · updated by Instagram and TikTok</p><div class="feeds"><div class="feed"><div class="fhd"><span class="pb tt"><svg class="f"><use href="#tt"/></svg></span><img class="pl" src="/wf-assets/client-omic.png" alt=""><div class="fn"><b>8.4K+</b><small>TikTok Shop followers</small></div><a class="fgo" href="https://www.tiktok.com/t/ZT95xyQTsf2bS-VKoOr/" target="_blank" rel="noopener" data-ga="profile_omic_shop">Omic.Skincare shop<svg><use href="#ext"/></svg></a></div><div class="fbody img" style="background-image:url('https://omicskincare.com/cdn/shop/files/Frame_1171275297.png?width=1600')"><div class="sh"></div><div class="st"><span><b>7,801</b>units sold</span><span><b>1,755</b>shop videos</span><span><b>4.4</b>hero serum rating</span></div></div></div><div class="feed"><div class="fhd"><span class="pb ig"><svg class="f"><use href="#ig"/></svg></span><img class="pl" src="/wf-assets/client-omic.png" alt=""><div class="fn"><b>1,347</b><small>Instagram followers</small></div><a class="fgo" href="https://www.instagram.com/omic.skincare/" target="_blank" rel="noopener" data-ga="profile_omic_ig">@omic.skincare<svg><use href="#ext"/></svg></a></div><div class="fbody ig"><iframe class="igf" src="https://www.instagram.com/omic.skincare/embed/" loading="lazy" scrolling="no" title="Live Instagram feed of @omic.skincare"></iframe></div></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>Director: I made the budget, discount, sales and strategy calls</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Held Meta near $2.7K a month. Tested creative first.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Set the shop coupon and bundle thresholds.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Told leadership which creatives to scale.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>Made TikTok Shop the main channel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Reported · Jan to Feb 2026</p><h2>Meta at the industry median, with clear winners inside it</h2><p class="lede">Meta at 1.21x and 1.25x, near the beauty median. TikTok Shop carried the volume. Meta tested creative.</p></div>
+    <div class="chart">
+      <div class="kpis" style="margin-top:0">
+        <div class="kpi"><b>$2,792</b><span>Spend, Feb 2026</span></div>
+        <div class="kpi"><b>$40.59</b><span>CAC, Jan to Feb 2026</span></div>
+        <div class="kpi key"><b>1.25x</b><span>ROAS, up from 1.21x in Jan</span></div>
+        <div class="kpi"><b>60</b><span>Purchases, $46.54 each</span></div>
+        <div class="kpi"><b>6.97%</b><span>Click-through rate</span></div>
+        <div class="kpi"><b>206</b><span>Adds to cart from 2,577 clicks</span></div>
+      </div>
+      <h3 style="margin-top:26px">By channel</h3><div data-chm="omic" style="margin-top:10px"></div>
+      <p class="note">Source: Omic monthly performance report, February 2026, prepared by our agency partner and reviewed by me. January 2026: $2,729 spend, 1.21x, 76 purchases at $35.90.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator-led channels</p><h2>TikTok Shop and Instagram, ad budget by year</h2><p class="lede">Modeled: the paid media the same reach would have cost. Only the share inside my tenure.</p></div>
+    <div class="model" data-est="omic"></div>
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi key"><b>$62</b><span>Est. AOV at 1.15 units per order</span></div>
+      <div class="kpi"><b>~6,780</b><span>Est. lifetime orders</span></div>
+      <div class="kpi"><b>4.4</b><span>Units sold per video</span></div>
+    </div>
+    <p class="note">Method: 5,600 hero serum units at its listed price, plus 2,201 other units at an assumed blended price. 1.15 units per order is an assumption in line with a $60 coupon threshold. Public unit counts are lifetime and include all listings.</p>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Cost per sale</p><h2>What one $62 order costs and keeps</h2><p class="lede">Move the sliders.</p></div>
+    <div class="model" id="omic-model">
+      <div class="mh"><h3>Per-order economics</h3><div class="pills"><span class="pill p-est">Modeled</span><span class="pill p-when">Early 2026 plan</span></div></div>
+      <div class="wf-bar" id="ow-bar" role="img" aria-label="Where each order's revenue goes"></div>
+      <div class="legend" id="ow-legend"></div>
+      <div class="kpis" id="ow-kpis"></div>
+      <div class="sliders">
+        <label><span>Creator commission <output id="s-com"></output></span><input type="range" id="i-com" min="5" max="30" step="1" value="15"></label>
+        <label><span>Orders using the shop coupon <output id="s-cpn"></output></span><input type="range" id="i-cpn" min="0" max="100" step="5" value="35"></label>
+        <label><span>Product cost, % of AOV <output id="s-cogs"></output></span><input type="range" id="i-cogs" min="10" max="40" step="1" value="22"></label>
+        <label><span>TikTok platform fee <output id="s-fee"></output></span><input type="range" id="i-fee" min="2" max="12" step="1" value="6"></label>
+      </div>
+      <p class="note">Fixed in the model: $2.50 of samples per order, $6.50 fulfillment, free shipping and a $12 coupon. Fee and commission rates are assumptions to adjust, not Omic's actual terms.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">What I run on the shop</p><h2>TikTok Shop, day to day</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>Listings and bundles</h3><svg class="i"><use href="#box"/></svg></div><p>Hero serum, kits, 3-piece bundle.</p></div>
+      <div class="card"><div class="top"><h3>Promotions</h3><svg class="i"><use href="#tag"/></svg></div><p>Shop coupon, holiday event, flash sale.</p></div>
+      <div class="card"><div class="top"><h3>Shop health</h3><svg class="i"><use href="#chart"/></svg></div><p>Ratings and sold counts per SKU.</p></div>
+    </div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#fw"><svg><use href="#chev"/></svg><img src="/wf-assets/client-fair-and-white.png" alt=""><span><small>Previous</small><b>Fair &amp; White</b></span></a><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><a class="nx" href="#birdie"><span><small>Next</small><b>Marie Birdie</b></span><img src="/wf-assets/client-marie-birdie.png" alt=""><svg style="transform:rotate(180deg)"><use href="#chev"/></svg></a></nav>
+</main>
+
+<!-- BIRDIE -->
+<main class="view" id="v-birdie" hidden>
+  <section class="first">
+    <figure class="cover"><div class="cbg" style="background-image:url('https://mariebirdie.com/cdn/shop/files/daisy-in-bloom-ARI4277.jpg?width=1400')"></div><img src="https://mariebirdie.com/cdn/shop/files/daisy-in-bloom-ARI4277.jpg?width=1400" alt="Marie Birdie case study cover" fetchpriority="high"><div class="shade"></div><div class="cv"><div class="cvlogo"><img src="/wf-assets/client-marie-birdie.png" alt="Marie Birdie logo"></div><div class="cvch"><span class="chl"><span class="ch ig" title="Instagram"><svg><use href="#ig"/></svg></span><span>Instagram</span></span><span class="chl"><span class="ch tt" title="TikTok"><svg><use href="#tt"/></svg></span><span>TikTok</span></span></div></div><figcaption>mariebirdie.com homepage</figcaption><a class="store" href="https://mariebirdie.com" target="_blank" rel="noopener" data-ga="store_birdie">Visit store<svg><use href="#ext"/></svg></a></figure>
+        <div class="bhead">
+      <div class="lg"><img src="logos/marie-birdie.png" alt="Marie Birdie logo"></div>
+      <div>
+        <p class="tag">Case 5 · Ambassadors and live selling</p>
+        <h1 style="margin-top:14px;font-size:clamp(1.9rem,5vw,3rem)">Marie Birdie: an army of creators for a golf apparel brand</h1>
+        <p class="lede">Seed many small creators, keep the winners, then pay to scale them. Designed and handed over, not yet scaled.</p>
+      </div>
+    </div>
+    <p class="feedcap"><i></i>Live feeds · updated by Instagram and TikTok</p><div class="feeds"><div class="feed"><div class="fhd"><span class="pb ig"><svg class="f"><use href="#ig"/></svg></span><img class="pl" src="/wf-assets/client-marie-birdie.png" alt=""><div class="fn"><b>8,039</b><small>Instagram followers</small></div><a class="fgo" href="https://www.instagram.com/mariebirdiesport/" target="_blank" rel="noopener" data-ga="profile_birdie_ig">@mariebirdiesport<svg><use href="#ext"/></svg></a></div><div class="fbody ig"><iframe class="igf" src="https://www.instagram.com/mariebirdiesport/embed/" loading="lazy" scrolling="no" title="Live Instagram feed of @mariebirdiesport"></iframe></div></div><div class="feed"><div class="fhd"><span class="pb tt"><svg class="f"><use href="#tt"/></svg></span><img class="pl" src="/wf-assets/client-marie-birdie.png" alt=""><div class="fn"><b>236</b><small>TikTok followers</small></div><a class="fgo" href="https://www.tiktok.com/@mariebirdiesport" target="_blank" rel="noopener" data-ga="profile_birdie_tt">@mariebirdiesport<svg><use href="#ext"/></svg></a></div><div class="fbody tk"><iframe src="https://www.tiktok.com/embed/@mariebirdiesport" loading="lazy" title="Live TikTok feed of @mariebirdiesport" allow="encrypted-media"></iframe></div></div></div>
+  </section>
+
+  <section>
+    <div class="role">
+      <span class="eyebrow">My role</span>
+      <h3>Director: I made the budget, discount, sales and strategy calls</h3>
+      <div class="rg">
+        <div><svg class="i"><use href="#coin"/></svg><b>Budget</b><p>Set the 2026 media budget and the 2027 channel split.</p></div>
+        <div><svg class="i"><use href="#tag"/></svg><b>Discounts</b><p>Set commission and codes. Store credit, not cash, for minors.</p></div>
+        <div><svg class="i"><use href="#chart"/></svg><b>Sales</b><p>Owned the online sales target.</p></div>
+        <div><svg class="i"><use href="#route"/></svg><b>Strategy</b><p>Wrote the creator and live selling strategy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Executive strategy</p><h2>Six moves for the leadership team</h2><p class="lede">Many micro-creators on commission beat one big paid bet.</p></div>
+    <div class="grid g3 strat">
+      <div class="card"><h3>Seed many, keep the winners</h3><p>Dozens of micro-creators on a 10% to 15% commission, filtered on audience match, then sales, click rate and ROAS. The same logic that big beauty brands use, sized for a niche sport.</p></div>
+      <div class="card"><h3>Whitelist the winners into Meta</h3><p>Put paid reach behind the creators whose content already sells, at a scale that grows each week it holds. Demand then spills into search and retail.</p></div>
+      <div class="card"><h3>Five creator squads</h3><p>Junior golfers with parents, teen players, women's league players, coaches and club pros, and lifestyle creators. Each squad gets its own brief and hook bank.</p></div>
+      <div class="card"><h3>One ownable format</h3><p>"Matching Moments" leads a bank of about 20 hooks across six angles. A format only Marie Birdie can own beats chasing trends.</p></div>
+      <div class="card"><h3>Gates before scale</h3><p>No whitelisting until tracking works, no new squad pointed at a catalog that is not ready, and every sample ships as a tagged draft order with a cap and an approver.</p></div>
+      <div class="card"><h3>Shop later, on evidence</h3><p>TikTok Shop gets a go or no-go in Q1 2027 once the creator base exists. Copying a playbook wholesale is the expensive way to learn.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Welcome box</p><h2>The Birdie Bunch box, built to enroll before it spends</h2><p class="lede">The list held 245 emails and nothing else, so the box is the enrollment engine. Spend is capped until parents sign.</p></div>
+    <div class="box">
+      <div><svg class="i"><use href="#gift"/></svg><b>Outfit</b>Her drop-day look from that wave's collection.</div>
+      <div><svg class="i"><use href="#spark"/></svg><b>The cap</b>Birdie Bunch cap already in inventory.</div>
+      <div><svg class="i"><use href="#doc"/></svg><b>Welcome card</b>Personal note with her QR link.</div>
+      <div><svg class="i"><use href="#heart"/></svg><b>Extras</b>Stickers, ball marker and a friend card.</div>
+      <div><svg class="i"><use href="#users"/></svg><b>Parent envelope</b>Terms and consent, by agreement template.</div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="panel"><h3>The link and the credit</h3><ul><li>A personal link and code give followers 10% off.</li><li>The ambassador earns store credit after each three tracked orders, never cash, because they are minors.</li><li>First 45 parent-signed applications get Wave 1, which caps cost at a fraction of blind inventory.</li></ul></div>
+      <div class="panel"><h3>Three scripts, as beat sheets</h3><ul><li>The Unboxing, where the cap goes on first, every time.</li><li>First Round in the Fit, built on the #OOTR tag.</li><li>The Matching Moment, the best whitelist candidate.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">2027 runway</p><h2>Seventeen collections, four box waves</h2><p class="lede">Finding: the fourth quarter is nearly empty of launches.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>Plot the drops</h3><svg class="i"><use href="#cal"/></svg></div><p>All 17 collections on their drop dates, with holds shown and four box waves placed against them.</p></div>
+      <div class="card"><div class="top"><h3>Move one red-white-and-blue drop</h3><svg class="i"><use href="#route"/></svg></div><p>Hold it until two weeks ahead of July 4 instead of fighting four other spring drops. It costs nothing.</p></div>
+      <div class="card"><div class="top"><h3>Fill the fourth quarter</h3><svg class="i"><use href="#spark"/></svg></div><p>Re-time a few launches into the peak window so paid and creator spend lands on fresh product.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator-led channels</p><h2>Instagram estimated for 2026</h2><p class="lede">Modeled for 2026. TikTok has no shop yet.</p></div>
+    <div class="model" data-est="birdie"></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Tiered ambassadors</p><h2>Gold, Silver and Bronze</h2><p class="lede">Pay in proportion to what each tier sells.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="top"><h3>Gold</h3><svg class="i" style="color:#C9A227"><use href="#spark"/></svg></div><div class="mini"><div><b>5 to 10</b>Ambassadors</div></div><p>Custom outfit, a lifetime discount and co-hosted launch shows for collab capsules.</p></div>
+      <div class="card"><div class="top"><h3>Silver</h3><svg class="i" style="color:#9AA0A6"><use href="#spark"/></svg></div><div class="mini"><div><b>20 to 30</b>Ambassadors</div></div><p>Store credit, a discount and regular briefs for each drop.</p></div>
+      <div class="card"><div class="top"><h3>Bronze</h3><svg class="i" style="color:#B0713A"><use href="#spark"/></svg></div><div class="mini"><div><b>100+</b>Ambassadors</div><div><b>$0</b>Upfront</div></div><p>A discount code. Margin is captured only when a code sells.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Creator program · modeled · 2026 plan</p><h2>What the program costs and returns</h2><p class="lede">The tiers, modeled over a quarter.</p></div>
+    <div class="model" data-model="birdie"></div>
+  </section>
+
+  <section>
+    <div class="head"><p class="eyebrow">Live selling</p><h2>Rules for TikTok Shop and live shows</h2></div>
+    <div class="two">
+      <div class="panel lime"><h3>The rules</h3><ul><li>TikTok Shop carries full-price launches and affiliate reach.</li><li>A second live platform handles scarcity, auctions and prior-season clearance only.</li><li>Current-season stock is never discounted live, which protects full-price integrity.</li></ul></div>
+      <div class="panel"><h3>The plan</h3><ul><li>A 17-capsule 2027 calendar sets media pacing for each drop.</li><li>A 30-day launch plan, with four weeks of practice shows before Black Friday.</li><li>The affiliate network extends from ambassadors to customers and pro shop managers.</li><li>TikTok Shop scaling with Spark Ads is planned for the first half of 2027.</li></ul></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="top"><h3>Recruitment</h3><svg class="i"><use href="#pin"/></svg></div><p>Pinehurst activation at the U.S. Kids Golf World Championship, eight target nations in two tiers, ranked priority states and a regional coordinator list.</p></div>
+      <div class="card"><div class="top"><h3>Outreach pack</h3><svg class="i"><use href="#doc"/></svg></div><p>Three subject lines, a main pitch with personalization fields and a ten-day follow-up.</p></div>
+      <div class="card"><div class="top"><h3>Content pipeline</h3><svg class="i"><use href="#team"/></svg></div><p>Source and brief, shoot on-brand, approve and schedule, publish in sync, then a weekly performance loop.</p></div>
+    </div>
+  </section>
+
+  <nav class="casenav" aria-label="More cases"><a class="pv" href="#omic"><svg><use href="#chev"/></svg><img src="/wf-assets/client-omic.png" alt=""><span><small>Previous</small><b>Omic</b></span></a><a class="all" href="/cases#affiliate" data-ga="back_to_cases">All case studies</a><span></span></nav>
+</main>
+
+
+
+<section class="srcnote"><h3>Data sources</h3><p>Ad spend, ROAS, MER, orders and order value come from my marketing reports, ad exports and monthly reviews. Followers, likes, posts and TikTok Shop units sold were read from public profile and shop pages on 7 Dec 2026. Items tagged Modeled, including every creator program, are estimates built on the stated assumptions, not reported company results. Mitchell Group cases cover 2023 to Feb 2026. Items marked Designed were built and handed over, and I do not claim their results.</p></section>
+
+</div>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand"><a href="/" class="flogo" aria-label="Wendel Freitas home" data-logo></a><p>AI-first agency specializing in paid media, e-commerce growth, and data-driven marketing.</p></div>
+      <div><h3>Quick Links</h3><nav class="fl"><a href="/services">Services</a><a href="/cases">Cases</a><a href="/about">About</a><a href="https://app.wendelfreitas.com/" target="_blank" rel="noopener">Client Portal</a></nav></div>
+      <div><h3>Locations</h3><div class="loc"><b>Miami, Florida</b><span>United States</span><a href="tel:+17867954915">+1 786 795-4915</a></div><div class="loc"><b>São Paulo</b><span>Brazil</span><a href="tel:+5511985915231">+55 11 98591-5231</a></div></div>
+    </div>
+    <div class="fb">
+      <span class="copy">2026 WRGB Communication by Wendel. All rights reserved.</span>
+      <div class="soc" aria-label="Social links"><a href="https://www.linkedin.com/in/wendel-de-freitas/" target="_blank" rel="noopener" aria-label="LinkedIn" data-ga="footer_linkedin"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/channel/UCreD4r3ygKeqxrqv80uhhdw" target="_blank" rel="noopener" aria-label="YouTube" data-ga="footer_youtube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/wendelfreitas_official/" target="_blank" rel="noopener" aria-label="Instagram" data-ga="footer_instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/1447712761760223" target="_blank" rel="noopener" aria-label="Facebook" data-ga="footer_facebook"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://x.com/wendelfreitas0" target="_blank" rel="noopener" aria-label="X" data-ga="footer_x"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.tiktok.com/@wendel.de.freitas1" target="_blank" rel="noopener" aria-label="TikTok" data-ga="footer_tiktok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://github.com/wendel-de-freitas" target="_blank" rel="noopener" aria-label="GitHub" data-ga="footer_github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+      <div class="langbar" translate="no"><span>Language</span><div class="wf-lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="pt" lang="pt">PT</button></div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tpl=document.getElementById('wflogo');
+  document.querySelectorAll('[data-logo]').forEach(function(el){el.appendChild(tpl.content.cloneNode(true));});
+  
+
+  var views=['overview','mitchell','mea','fw','omic','birdie'];
+  function show(){
+    var h=(location.hash||'#overview').slice(1);if(views.indexOf(h)<0)h='overview';
+    views.forEach(function(v){document.getElementById('v-'+v).hidden=(v!==h)});
+    var upA=document.querySelector('.bar a.up');if(upA){var upS=upA.querySelector('span');if(h==='overview'){upA.setAttribute('href','/cases#affiliate');upA.classList.remove('sub');upA.setAttribute('aria-label','Back to all cases');if(upS.textContent!=='Cases'&&upS.getAttribute('data-k')!=='c'){upS.textContent='Cases'}upS.setAttribute('data-k','c')}else{upA.setAttribute('href','#overview');upA.classList.add('sub');upA.setAttribute('aria-label','Back to overview');if(upS.getAttribute('data-k')!=='s'){upS.textContent='Affiliate'}upS.setAttribute('data-k','s')}}
+    document.querySelectorAll('#nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    var cur=document.querySelector('#nav a[aria-current="page"]');
+    var cc=document.getElementById('crumb-cur');if(cc&&cur)cc.textContent=cur.getAttribute('data-label')||cur.textContent;var swn=document.getElementById('sw-name'),swl=document.getElementById('sw-logo');if(swn&&cur){swn.textContent=cur.getAttribute('data-label');var im=cur.querySelector('img');swl.innerHTML=im?im.outerHTML+(cur.querySelector('em')?cur.querySelector('em').outerHTML:''):''}document.querySelectorAll('.cgrid .ct').forEach(function(t){if(t.getAttribute('href')==='#'+h)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});var sh=document.getElementById('csheet'),sb=document.querySelector('.switch');if(sh&&!sh.hidden){sh.hidden=true;sb.setAttribute('aria-expanded','false')}
+    if(cur&&cur.scrollIntoView){try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+  }
+  window.addEventListener('hashchange',show);show();
+  var jump=document.querySelector('[data-jump="results"]');
+  if(jump)jump.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('overview-results');if(t)t.scrollIntoView({behavior:'smooth'})});
+
+  function $(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function $2(n){return '$'+n.toFixed(2)}
+  function N(n){return Math.round(n).toLocaleString('en-US')}
+  function P(n){return (n*100).toFixed(1)+'%'}
+  function K(n){if(!n)return '·';if(n>=1e6)return '$'+(n/1e6).toFixed(2)+'M';if(n>=1e5)return '$'+Math.round(n/1e3)+'K';if(n>=1e3)return '$'+(n/1e3).toFixed(1)+'K';return '$'+Math.round(n)}
+
+  /* return-on-ad-spend bar chart (ratio only, no sales totals) */
+  function bars(id,labels,a){
+    var el=document.getElementById(id);if(!el)return;
+    var r=a;
+    var max=Math.max.apply(null,r);
+    el.className='vb';
+    el.innerHTML=labels.map(function(l,i){
+      return '<div class="col"><div class="pair"><i class="a" style="height:'+(r[i]/max*100)+'%" title="'+l+' return '+r[i].toFixed(2)+'x"><u>'+r[i].toFixed(1)+'x</u></i></div><span>'+l+'</span></div>';
+    }).join('');
+  }
+  bars('ch-mb',['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],[3.33, 4.24, 4.34, 4.39, 4.53, 4.34, 4.21, 4.2, 3.43, 3.27, 4.07, 3.07]);
+  bars('ch-mea',['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'],[9.44, 8.2, 6.3, 6.2, 3.27, 5.46, 5.3, 4.69, 3.93, 5.17]);
+  bars('ch-fw-g',['2022','2023','2024'],[5.98, 4.89, 5.1]);
+  bars('ch-fw-m',['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],[5.28, 5.0, 4.68, 4.56, 4.86, 5.87, 5.26, 6.1, 5.52]);
+
+  /* Omic ROAS by ad set */
+  (function(){
+    var el=document.getElementById('ch-omic-roas');if(!el)return;
+    var d=[['MD3-Test',7.34,'$74 SPEND · 2 PURCHASES'],['MD1-A5 Flex',5.10,'$43 SPEND · 2 PURCHASES'],['MD1-A4 Flex',3.06,'$44 SPEND · 2 PURCHASES'],['MD1-A3 Flex',1.99,'$127 SPEND · 3 PURCHASES'],['MD1-Test',1.27,'$1,225 SPEND · 32 PURCHASES'],['MD1-A1 Flex',1.10,'$152 SPEND · 4 PURCHASES'],['MD1-A1 (01.28)',0.78,'$806 SPEND · 15 PURCHASES']];
+    el.innerHTML=d.map(function(r){return '<div class="row"><div class="t"><div>'+r[0]+'<span>'+r[2]+'</span></div></div><div class="meter'+(r[1]>=3?'':' tt')+'" style="--m:'+(3/7.34*100)+'%"><i style="--w:'+(r[1]/7.34*100)+'%"></i><b></b></div><output>'+r[1].toFixed(2)+'x</output></div>'}).join('');
+  })();
+
+  /* reported tables */
+  var REP={
+    head:['Company','Period','Channel','Total ad spend','ROAS','MER','ROI','CAC','Source'],
+    mitchell:[
+      ['Mitchell Brands','2023','All paid, US store','$297.6K','·','3.93x','293%','$39.57','2023 marketing report'],
+      ['Mitchell Brands','2023','Google, US','$115.1K','3.14x','·','214%','·','Google Ads report'],
+      ['Mitchell Brands','2023','Google, Canada','$25.9K','3.85x','·','285%','·','Google Ads report'],
+      ['Mitchell Brands','Q1 to Q3 2024','All paid, Canada','CA$73.4K','4.63x','·','363%','·','2024 quarterly review'],
+      ['Mitchell Brands','Q1 to Q3 2024','All paid, US','·','3.40x','·','240%','·','2024 quarterly review'],
+      ['Mitchell Brands','2025','Google, top 5 US states','·','4.24x to 6.96x','·','324% to 596%','·','2025 regional ad report'],
+      ['Mitchell Brands','Sep 2025','Google, Mitchell skincare','·','·','·','·','$11.31 per conversion','Google Ads weekly report, 197 a week'],
+      ['Mitchell Group','2025','Google, Meta, Snapchat, TikTok','~$30K a month','3.5x to 4x','·','250% to 300%','·','Run-rate I stated in a Dec 2025 media call']
+    ],
+    mea:[
+      ['Mitchell MEA','Jan to Oct 2023','Google, Meta, Snapchat','$184.6K','·','5.34x','434%','·','2023 MEA marketing report'],
+      ['Mitchell MEA','2023','Meta','$97.1K','6.51x','·','551%','·','Meta Ads export'],
+      ['Mitchell MEA','2024','Meta','$63.7K','4.09x','·','309%','·','Meta Ads export']
+    ],
+    fw:[
+      ['Fair & White','2022','Google, US','$82.0K','5.98x','·','498%','·','Google Ads report'],
+      ['Fair & White','2023','Google, US','$105.8K','4.90x','·','390%','·','Google Ads report'],
+      ['Fair & White','2024','Google, US','$146.4K','5.10x','·','410%','·','Google Ads report'],
+      ['Fair & White','Q1 to Q3 2024','All paid, all stores','$256.5K','·','5.15x','415%','·','2024 quarterly review'],
+      ['Fair & White','2025','Google, US','·','·','·','·','$13.84 to $23.52 per conversion','21 Google Ads weekly reports, 388 conversions a week on average']
+    ],
+    omic:[
+      ['Omic Skincare','Jan 2026','Meta','$2.7K','1.21x','·','21%','$35.90','Monthly report'],
+      ['Omic Skincare','Feb 2026','Meta','$2.8K','1.25x','·','25%','$46.54','Monthly report']
+    ]
+  };
+  var LOGO={'Mitchell Brands':'mitchell','Mitchell Group':'mitchell','Mitchell MEA':'mitchell','Fair & White':'fair-white','Omic Skincare':'omic'};
+  function chans(t){
+    var o='';
+    if(/Google/.test(t))o+='<span class="ch g"><svg class="i"><use href="#gads"/></svg></span>';
+    if(/Meta|All paid/.test(t))o+='<span class="ch m"><svg class="i"><use href="#meta"/></svg></span>';
+    if(/Snapchat/.test(t))o+='<span class="ch s"><svg class="i"><use href="#snap"/></svg></span>';if(/TikTok/.test(t))o+='<span class="ch tt"><svg class="i"><use href="#tt"/></svg></span>';
+    return '<span class="chs">'+o+'</span>'+t;
+  }
+  function repTable(el,rows,withCo){
+    var h=REP.head.filter(function(x,i){return withCo||i>0});
+    el.innerHTML='<thead><tr>'+h.map(function(x,i){var last=i===h.length-1;return '<th'+(last?' class="src"':'')+'>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){
+      var c=r.slice(withCo?0:1);
+      return '<tr>'+c.map(function(x,i){
+        var last=i===c.length-1, ci=withCo?i:i+1;
+        if(ci===0)return '<td><span class="co"><img src="logos/'+LOGO[x]+'.png" alt="">'+x+'</span></td>';
+        if(ci===2)return '<td class="chan">'+chans(x)+'</td>';
+        return '<td'+(last?' class="src"':(x==='·'?' class="z"':''))+'>'+x+'</td>';
+      }).join('')+'</tr>';
+    }).join('')+'</tbody>';
+  }
+  /* v3: channel x year tables */
+  var LG={mitchell:'/wf-assets/client-mitchell-brands.png',mea:'/wf-assets/client-mitchell-brands.png',fw:'/wf-assets/client-fair-and-white.png',omic:'/wf-assets/client-omic.png',birdie:'/wf-assets/client-marie-birdie.png'};
+  var CHN={g:['g','#gads','Google Ads'],m:['m','#meta','Meta'],tt:['tt','#tt','TikTok'],s:['s','#snap','Snapchat'],ig:['ig','#ig','Instagram']};
+  function chip(k){var c=CHN[k];return '<span class="ch '+c[0]+'" title="'+c[2]+'"><svg class="i"><use href="'+c[1]+'"/></svg></span>'}
+  function chipL(k){return '<span class="chl">'+chip(k)+'<span>'+CHN[k][2]+'</span></span>'}
+  var CHM={
+    mitchell:{yrs:['2023','2024','2025'],rows:[
+      {ch:['g','m','tt'],n:'All channels',s:'US store',c:{'2023':['3.9x','MER','$298K spend · $39.57 CAC'],'2024':['3.4x','MER','Jan to Sep'],'2025':['3.5–4x','ROAS','~$30K a month, group']}},
+      {ch:['g'],n:'Google Ads',s:'US',c:{'2023':['3.1x','ROAS','$115K spend'],'2025':['4.2–7.0x','ROAS','Top 5 states · $11.31 per conversion']}},
+      {ch:['g'],n:'Google Ads',s:'Canada',c:{'2023':['3.9x','ROAS','$26K spend']}},
+      {ch:['g','m'],n:'All channels',s:'Canada',c:{'2024':['4.6x','ROAS','CA$73K, Jan to Sep']}}]},
+    mea:{yrs:['2023','2024'],rows:[
+      {ch:['s','m','g'],n:'All channels',s:'Middle East store',c:{'2023':['5.3x','MER','$185K spend, Jan to Oct']}},
+      {ch:['m'],n:'Meta',s:'Instagram + Facebook',c:{'2023':['6.5x','ROAS','$97K spend'],'2024':['4.1x','ROAS','$64K spend']}},
+      {ch:['s'],n:'Snapchat',s:'Share of budget',c:{'2023':['44%','of spend','$82K, Jan to Oct',1]}},
+      {ch:['g'],n:'Google Ads',s:'Share of budget',c:{'2023':['14%','of spend','$25K, Jan to Oct',1]}}]},
+    fw:{yrs:['2022','2023','2024','2025'],rows:[
+      {ch:['g'],n:'Google Ads',s:'US',c:{'2022':['6.0x','ROAS','$82K spend'],'2023':['4.9x','ROAS','$106K spend'],'2024':['5.1x','ROAS','$146K spend'],'2025':['388','a week','Conversions · $14–24 each',1]}},
+      {ch:['g','m'],n:'All channels',s:'All stores',c:{'2024':['5.2x','MER','$257K, Jan to Sep']}}]},
+    omic:{yrs:['2025','2026'],rows:[
+      {ch:['tt'],n:'TikTok Shop',s:'Affiliates + shop',c:{'2025':['7,801','units','Sold, shop lifetime',1]}},
+      {ch:['m'],n:'Meta',s:'Instagram + Facebook',c:{'2026':['1.2x','ROAS','$5.5K · $40.59 CAC, Jan to Feb']}}]}
+  };
+  document.querySelectorAll('[data-chm]').forEach(function(el){
+    var ck=el.getAttribute('data-chm');var d=CHM[ck];if(!d)return;
+    var used={};d.rows.forEach(function(r){r.ch.forEach(function(c){used[c]=1})});
+    var h='<div class="legend"><span class="chl" style="padding:4px 12px 4px 4px"><img src="'+LG[ck]+'" alt="" style="height:26px;width:auto;max-width:110px;background:#fff;border-radius:99px;padding:3px 10px">'+(ck==='mea'?'<b style="font:800 .6rem monospace;background:var(--lime);color:#0a0a0a;border-radius:3px;padding:2px 4px">MEA</b>':'')+'</span>'+Object.keys(used).map(chipL).join('')+'</div><div class="scroll" style="margin-top:0"><table class="chm"><thead><tr><th>Channel</th>'+d.yrs.map(function(y){return '<th>'+(y==='2026'?'Jan–Feb 2026':y)+'</th>'}).join('')+'</tr></thead><tbody>';
+    d.rows.forEach(function(r){
+      h+='<tr><td class="cn"><div class="cnw"><span class="chs">'+r.ch.map(chip).join('')+'</span><div><b>'+r.n+'</b><small>'+r.s+'</small></div></div></td>';
+      d.yrs.forEach(function(y){var c=r.c[y];h+=c?'<td><div class="cell"><b'+(c[3]?' class="n"':'')+'>'+c[0]+'</b><i>'+c[1]+'</i><span>'+c[2]+'</span></div></td>':'<td><div class="cell z">·</div></td>'});
+      h+='</tr>';
+    });
+    el.innerHTML=h+'</tbody></table></div>';
+  });
+  var BR=[
+    {k:'mitchell',n:'Mitchell Brands',m:'US and Canada',ch:['g','m','tt','ig'],sp:'$298K',sps:'2023 ad spend',r:'3.9x',rs:'MER, 2023',bc:'g',bv:'7.0x',bs:'Google, best state 2025'},
+    {k:'mea',n:'Mitchell Brands MEA',m:'Middle East',ch:['s','m','g','tt','ig'],sp:'$185K',sps:'Jan to Oct 2023',r:'5.3x',rs:'MER, 2023',bc:'m',bv:'6.5x',bs:'Meta ROAS, 2023'},
+    {k:'fw',n:'Fair & White',m:'US',ch:['g','m','ig'],sp:'$334K',sps:'Google, 2022 to 2024',r:'5.1x',rs:'Google ROAS, 2024',bc:'g',bv:'6.0x',bs:'Google ROAS, 2022'},
+    {k:'omic',n:'Omic Skincare',m:'US',ch:['tt','m','ig'],sp:'$5.5K',sps:'Meta, Jan to Feb 2026',r:'1.2x',rs:'Meta ROAS',bc:'tt',bv:'7,801',bs:'TikTok Shop units'},
+    {k:'birdie',n:'Marie Birdie',m:'US golf apparel',ch:['ig','tt'],sp:'Strategy',sps:'Creator program',r:'·',rs:'No ad results shown',bc:'ig',bv:'8.0K',bs:'Instagram followers'}];
+  document.querySelectorAll('[data-brands]').forEach(function(el){
+    var h='<div class="scroll" style="margin-top:0"><table class="bt"><thead><tr><th>Brand</th><th>Channels</th><th>Ad spend</th><th>Return</th><th>Best channel</th><th></th></tr></thead><tbody>';
+    BR.forEach(function(b){
+      h+='<tr data-go="#'+b.k+'"><td><div class="blogo"><img src="'+LG[b.k]+'" alt="'+b.n+' logo">'+(b.k==='mea'?'<span class="mea">MEA</span>':'')+'<div><b>'+b.n+'</b><small>'+b.m+'</small></div></div></td>'
+        +'<td><span class="chs">'+b.ch.map(chip).join('')+'</span></td>'
+        +'<td><span class="big1" style="color:var(--ink)">'+b.sp+'</span><small>'+b.sps+'</small></td>'
+        +'<td><span class="big1">'+b.r+'</span><small>'+b.rs+'</small></td>'
+        +'<td><div class="bc">'+chip(b.bc)+'<div><span class="big1">'+b.bv+'</span><small>'+b.bs+'</small></div></div></td>'
+        +'<td><a class="go" href="#'+b.k+'">Open →</a></td></tr>';
+    });
+    el.innerHTML=h+'</tbody></table></div>';
+    el.querySelectorAll('tr[data-go]').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('a'))return;location.hash=tr.getAttribute('data-go')})});
+  });
+  /* v4: size Instagram profile embeds to their width */
+  function sizeIG(){document.querySelectorAll('.feeds').forEach(function(fs){var w=0;fs.querySelectorAll('.fbody').forEach(function(b){w=Math.max(w,b.clientWidth)});if(!w)return;fs.style.setProperty('--igh',Math.round(w+250)+'px');fs.style.setProperty('--tkh',Math.round(Math.max(620,w*1.9))+'px')})}
+  (function(){var mb=document.querySelector('.mbtn'),mm=document.getElementById('mmenu');if(mb)mb.addEventListener('click',function(){var o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',o?'true':'false')});
+    var sb=document.querySelector('.switch'),sh=document.getElementById('csheet');if(sb)sb.addEventListener('click',function(){var o=sh.hidden;sh.hidden=!o;sb.setAttribute('aria-expanded',o?'true':'false')});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sh&&!sh.hidden){sh.hidden=true;sb.setAttribute('aria-expanded','false')}if(mm&&!mm.hidden){mm.hidden=true;mb.setAttribute('aria-expanded','false')}}});})();
+  window.addEventListener('resize',sizeIG);window.addEventListener('hashchange',function(){setTimeout(sizeIG,50)});setTimeout(sizeIG,60);
+  /* GA4: outbound profile and navigation clicks */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ga]');if(a&&typeof gtag==='function')gtag('event','select_content',{content_type:'affiliate_case',item_id:a.getAttribute('data-ga')})});
+
+  /* estimates: TikTok Shop and Instagram by year */
+  var BENCH={beauty:1.54,all:1.88,mine:4.09};
+  var YRS=[{k:'2023',fr:1,aud:.55},{k:'2024',fr:1,aud:.75},{k:'2025',fr:1,aud:.92},{k:'Jan-Feb 2026',fr:2/12,aud:1},{k:'Mar-Dec 2026',fr:10/12,aud:1}];
+  var FUN={Low:{reach:2,tap:.010,cvr:.020,life:356000},Base:{reach:4,tap:.015,cvr:.030,life:418000},High:{reach:6,tap:.020,cvr:.035,life:481000}};
+  var SHARE=[0,0,45/210,21/210,0];
+  var ROWS=[
+    {co:'omic',name:'Omic Skincare',pf:'TikTok Shop',ic:'tt',shop:true,bench:'beauty',on:[0,0,1,1,0]},
+    {co:'mea',name:'Mitchell Brands MEA',pf:'Instagram',ic:'ig',f:33300,aov:55,bench:'beauty',on:[1,1,1,1,0]},
+    {co:'mitchell',name:'Mitchell Brands',pf:'Instagram',ic:'ig',f:18300,aov:57.64,bench:'beauty',on:[1,1,1,1,0]},
+    {co:'fw',name:'Fair & White',pf:'Instagram',ic:'ig',f:11500,aov:50,bench:'beauty',on:[1,1,1,1,0]},
+    {co:'omic',name:'Omic Skincare',pf:'Instagram',ic:'ig',f:1347,aov:61.69,bench:'beauty',on:[0,0,1,1,0]},
+    {co:'birdie',name:'Marie Birdie',pf:'Instagram',ic:'ig',f:8043,aov:82,bench:'all',on:[0,0,0,0,1]}
+  ];
+  var SC='Base';
+  function sales(r,sc){
+    var F=FUN[sc];
+    return YRS.map(function(y,i){
+      if(!r.on[i])return 0;
+      if(r.shop)return F.life*SHARE[i];
+      return r.f*y.aud*F.reach*12*y.fr*F.tap*F.cvr*r.aov;
+    });
+  }
+  var ESTS=[];
+  function renderEst(el){
+    var co=el.getAttribute('data-est');
+    var rows=ROWS.filter(function(r){return co==='all'||r.co===co});
+    el.innerHTML='<div class="mh"><h3>Ad budget the same reach would need, by year</h3><div class="pills"><span class="pill p-est">Modeled</span><div class="seg" role="group" aria-label="Scenario"></div></div></div><div class="scroll"><table style="min-width:760px"></table></div><div class="kpis"></div><p class="note"></p>';
+    var seg=el.querySelector('.seg');
+    ['Low','Base','High'].forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-pressed',s===SC);b.addEventListener('click',function(){SC=s;ESTS.forEach(function(e){e()})});seg.appendChild(b)});
+    function draw(){
+      seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===SC)});
+      var tot=[0,0,0,0,0],eqM=0,eqI=0;
+      var showCols=YRS.map(function(y,i){return rows.some(function(r){return r.on[i]})});
+      var h='<thead><tr><th>Profile</th>'+YRS.map(function(y,i){return showCols[i]?'<th>'+y.k+'</th>':''}).join('')+'<th>Total at industry median</th><th>Total at my Meta ROAS</th></tr></thead><tbody>';
+      rows.forEach(function(r){
+        var s=sales(r,SC),t=s.reduce(function(a,b){return a+b},0);
+        var bm=BENCH[r.bench];
+        s.forEach(function(v,i){tot[i]+=v/bm});
+        var m=t/bm,i2=t/BENCH.mine;eqM+=m;eqI+=i2;
+        h+='<tr><td>'+r.name+'<small>'+(r.ic==='tt'?'TIKTOK SHOP':'INSTAGRAM')+'</small></td>'+s.map(function(v,i){return showCols[i]?'<td'+(v?'':' class="z"')+'>'+K(v/bm)+'</td>':''}).join('')+'<td><b>'+K(m)+'</b></td><td>'+K(i2)+'</td></tr>';
+      });
+      if(rows.length>1){h+='<tr class="tot"><td>Total</td>'+tot.map(function(v,i){return showCols[i]?'<td>'+K(v)+'</td>':''}).join('')+'<td>'+K(eqM)+'</td><td>'+K(eqI)+'</td></tr>'}
+      h+='</tbody>';
+      el.querySelector('table').innerHTML=h;
+      el.querySelector('.kpis').innerHTML='<div class="kpi key"><b>'+K(eqM)+'</b><span>Paid media for the same reach at the industry median (1.5x to 1.9x), '+SC.toLowerCase()+' case</span></div><div class="kpi"><b>'+K(eqI)+'</b><span>Paid media at my best Meta return (4.1x)</span></div>';
+      var hasShop=rows.some(function(r){return r.shop});
+      var notes='Instagram rows: accounts reached each month = '+FUN[SC].reach+'x followers, shop and link taps = '+(FUN[SC].tap*100).toFixed(1)+'% of reach, site conversion = '+(FUN[SC].cvr*100).toFixed(1)+'% (the median for beauty Meta traffic is 3.45%, per MHI Growth Engine). Audience is 55%, 75%, 92% and 100% of today\'s followers in 2023, 2024, 2025 and early 2026.';
+      if(hasShop)notes+=' TikTok Shop row: lifetime shop volume allocated to a shop that opened around April 2025 and grew steadily, so 21% falls in 2025 and 10% in Jan to Feb 2026. Later volume is outside my tenure.';
+      notes+=' Ad budget = modeled sales divided by the 1.54x beauty median (1.88x for apparel). Sales totals are not shown. TikTok accounts without a shop are content reach only and carry no modeled budget.';
+      el.querySelector('.note').textContent=notes;
+    }
+    ESTS.push(draw);draw();
+  }
+  document.querySelectorAll('[data-est]').forEach(renderEst);
+
+  /* creator program models */
+  var MODELS={
+    mitchell:{months:3,aov:48,cogs:.22,ful:6.5,when:'Early 2026 plan',
+      tiers:[{n:'Hero creators',c:10,p:8,v:9000,k:.010,r:.030,up:150,com:.15},
+             {n:'Core creators',c:40,p:4,v:3000,k:.008,r:.025,up:40,com:.12},
+             {n:'Long tail',c:150,p:2,v:1000,k:.006,r:.020,up:12,com:.10}],
+      note:'AOV of $48 is a modeled basket value. Upfront covers sample kits and fees. Product cost is 22% of sales and fulfillment is $6.50 per order.'},
+    mea:{months:3,aov:55,cogs:.22,ful:7,when:'Early 2026 plan',
+      tiers:[{n:'Hero creators',c:8,p:6,v:15000,k:.010,r:.030,up:200,com:.15},
+             {n:'Core creators',c:30,p:4,v:4000,k:.008,r:.025,up:50,com:.12},
+             {n:'Long tail',c:100,p:2,v:1200,k:.006,r:.020,up:15,com:.10}],
+      note:'AOV of $55 is a modeled basket value for the Gulf. Hero creators carry larger audiences in the region. Product cost is 22% of sales and fulfillment is $7 per order.'},
+    fw:{months:3,aov:50,cogs:.22,ful:6.5,when:'Early 2026 plan',
+      tiers:[{n:'Hero creators',c:6,p:6,v:7000,k:.010,r:.030,up:150,com:.15},
+             {n:'Core creators',c:25,p:4,v:2500,k:.008,r:.025,up:40,com:.12},
+             {n:'Long tail',c:80,p:2,v:900,k:.006,r:.020,up:12,com:.10}],
+      note:'AOV of $50 is a modeled basket value. Creators show a full routine, so baskets run above single-item orders. Product cost is 22% of sales and fulfillment is $6.50 per order.'},
+    birdie:{months:3,aov:82,cogs:.40,ful:9,when:'2026 plan',
+      tiers:[{n:'Gold',c:8,p:6,v:6000,k:.010,r:.030,up:500,com:.10},
+             {n:'Silver',c:25,p:4,v:2500,k:.008,r:.025,up:120,com:.10},
+             {n:'Bronze',c:100,p:2,v:800,k:.006,r:.020,up:0,com:.15}],
+      note:'AOV of $82 is a modeled basket value. Gold gets a custom outfit, Silver store credit plus samples, Bronze no upfront cost. Bronze commission is the discount code. Product cost is 40% of sales and fulfillment is $9 per order.'}
+  };
+  var SCEN=[{k:'Below plan',m:.7},{k:'On plan',m:1},{k:'Above plan',m:1.3}];
+
+  function run(cfg,m){
+    var orders=0,gmv=0,cost=0,up=0;
+    cfg.tiers.forEach(function(t){
+      var o=t.c*t.p*t.v*t.k*t.r*m*cfg.months, g=o*cfg.aov, u=t.c*t.up, cm=g*t.com;
+      orders+=o;gmv+=g;up+=u;cost+=cm;
+    });
+    cost+=up;
+    var contrib=gmv-gmv*cfg.cogs-orders*cfg.ful-cost;
+    return {orders:orders,gmv:gmv,cost:cost,cac:cost/orders,roas:gmv/cost,contrib:contrib,cm:contrib/gmv,up:up};
+  }
+  function renderModel(el){
+    var cfg=MODELS[el.getAttribute('data-model')];var idx=1;
+    el.innerHTML='<div class="mh"><h3>Creator program, 3-month view</h3><div class="pills"><span class="pill p-est">Modeled</span><span class="pill p-when">'+cfg.when+'</span><div class="seg" role="group" aria-label="Scenario"></div></div></div><div class="kpis"></div><div class="scroll"><table><thead><tr><th>Tier</th><th>Creators</th><th>Posts/mo</th><th>Views/post</th><th>Click rate</th><th>Order rate</th><th>Upfront</th><th>Commission</th></tr></thead><tbody></tbody></table></div><p class="note"></p>';
+    var seg=el.querySelector('.seg');
+    SCEN.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.k;b.setAttribute('aria-pressed',i===idx);b.addEventListener('click',function(){idx=i;seg.querySelectorAll('button').forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});draw()});seg.appendChild(b)});
+    var tb=el.querySelector('tbody');
+    cfg.tiers.forEach(function(t){var tr=document.createElement('tr');tr.innerHTML='<td>'+t.n+'</td><td>'+t.c+'</td><td>'+t.p+'</td><td>'+N(t.v)+'</td><td>'+P(t.k)+'</td><td>'+P(t.r)+'</td><td>'+$(t.up)+'</td><td>'+Math.round(t.com*100)+'%</td>';tb.appendChild(tr)});
+    el.querySelector('.note').textContent='Assumptions: '+cfg.note+' Tier sizes, click rates and order rates are planning assumptions for the program as planned in '+cfg.when.replace(' plan','').toLowerCase()+', not results. The scenario buttons scale orders to 70%, 100% or 130% of plan.';
+    function draw(){
+      var r=run(cfg,SCEN[idx].m);
+      el.querySelector('.kpis').innerHTML=
+        '<div class="kpi key"><b>'+N(r.orders)+'</b><span>Orders, 3 months</span></div>'+
+        '<div class="kpi"><b>'+$(cfg.aov)+'</b><span>AOV</span></div>'+
+        '<div class="kpi key"><b>'+$2(r.cac)+'</b><span>Cost per sale</span></div>'+
+        '<div class="kpi"><b>'+r.roas.toFixed(1)+'x</b><span>Return on program cost</span></div>'+
+        '<div class="kpi"><b>'+$(r.cost)+'</b><span>Program cost</span></div>'+
+        '<div class="kpi"><b>'+P(r.cm)+'</b><span>Contribution margin</span></div>';
+    }
+    draw();
+  }
+  document.querySelectorAll('[data-model]').forEach(renderModel);
+  var cps=document.querySelector('[data-cps="mitchell"]');if(cps)cps.textContent='$'+Math.round(run(MODELS.mitchell,1).cac);
+
+  /* Omic per-order economics */
+  (function(){
+    var AOV=61.69,SAMPLE=2.5,FUL=6.5,CPN=12;
+    var ids=['com','cpn','cogs','fee'];
+    function g(i){return parseFloat(document.getElementById('i-'+i).value)}
+    function draw(){
+      var com=g('com')/100,cpn=g('cpn')/100,cogs=g('cogs')/100,fee=g('fee')/100;
+      document.getElementById('s-com').textContent=Math.round(com*100)+'%';
+      document.getElementById('s-cpn').textContent=Math.round(cpn*100)+'%';
+      document.getElementById('s-cogs').textContent=Math.round(cogs*100)+'%';
+      document.getElementById('s-fee').textContent=Math.round(fee*100)+'%';
+      var parts=[
+        {k:'Product cost',v:AOV*cogs,c:'#4b5a44'},
+        {k:'Fulfillment',v:FUL,c:'#6b7a62'},
+        {k:'Platform fee',v:AOV*fee,c:'#8a9684'},
+        {k:'Creator commission',v:AOV*com,c:'#25F4EE'},
+        {k:'Samples and coupon',v:SAMPLE+cpn*CPN,c:'#FE2C55'}
+      ];
+      var spent=parts.reduce(function(a,p){return a+p.v},0);
+      var keep=AOV-spent;
+      var all=parts.concat([{k:'Contribution',v:keep,c:'#C8F135'}]);
+      document.getElementById('ow-bar').innerHTML=all.map(function(p){return '<i style="--w:'+Math.max(p.v/AOV*100,0)+'%;background:'+p.c+'" title="'+p.k+'"></i>'}).join('');
+      document.getElementById('ow-legend').innerHTML=all.map(function(p){return '<div><i style="background:'+p.c+'"></i>'+p.k+'<output>'+$2(p.v)+'</output></div>'}).join('');
+      var acq=parts[3].v+parts[4].v;
+      document.getElementById('ow-kpis').innerHTML=
+        '<div class="kpi"><b>'+$2(AOV)+'</b><span>AOV</span></div>'+
+        '<div class="kpi key"><b>'+$2(acq)+'</b><span>Cost per sale (commission, samples, coupon)</span></div>'+
+        '<div class="kpi"><b>'+P(acq/AOV)+'</b><span>Acquisition cost, % of AOV</span></div>'+
+        '<div class="kpi key"><b>'+$2(keep)+'</b><span>Contribution per order</span></div>'+
+        '<div class="kpi"><b>'+P(keep/AOV)+'</b><span>Contribution margin</span></div>';
+    }
+    ids.forEach(function(i){document.getElementById('i-'+i).addEventListener('input',draw)});
+    draw();
+  })();
+})();
+</script>
+
+<script>(function(){var bar=document.querySelector('.bar');if(!bar)return;var last=window.scrollY||0,mq=matchMedia('(max-width:900px)');
+function busy(){var s=document.getElementById('csheet'),m=document.getElementById('mmenu');return (s&&!s.hidden)||(m&&!m.hidden)}
+window.addEventListener('scroll',function(){var y=window.scrollY||0;if(!mq.matches||busy()||y<140){bar.classList.remove('hide')}else if(y>last+6){bar.classList.add('hide')}else if(y<last-6){bar.classList.remove('hide')}last=y},{passive:true});})();</script>
+<script src="/wf-case-i18n.v2.js" defer></script>
+<script src="/wf-totop.v1.js" defer></script>
+</body></html>

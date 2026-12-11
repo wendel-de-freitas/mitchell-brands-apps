@@ -63,6 +63,9 @@ extra_css = '''
 .wk .card .out{margin-top:10px;font:500 .68rem var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 .illu{display:inline-flex;align-items:center;gap:6px;font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(242,184,75,.5);border-radius:99px;padding:4px 9px}
 .flow.f5{grid-template-columns:repeat(5,1fr)}
+.flow.f4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.flow.f4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.flow.f4{grid-template-columns:1fr}}
 @media(max-width:980px){.flow.f5{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.flow.f5{grid-template-columns:1fr}}
 .hero .fun{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -378,7 +381,7 @@ overview = '''
 
   <section>
     <div class="head"><p class="eyebrow">What the model is built on</p><h2>Four rules that keep marketing and sales on one page</h2></div>
-    <div class="flow" style="grid-template-columns:repeat(4,1fr)">
+    <div class="flow f4">
       <div class="step"><span class="n">01</span><svg class="i"><use href="#chart"/></svg><h3>Score in the open</h3><p>Every weight is visible. A rep can challenge an account's rank and see exactly why it sits there.</p></div>
       <div class="step"><span class="n">02</span><svg class="i"><use href="#doc"/></svg><h3>One definition, signed</h3><p>Marketing and sales sign the MQL and SQL criteria together. Changes are versioned in the CRM.</p></div>
       <div class="step"><span class="n">03</span><svg class="i"><use href="#route"/></svg><h3>Route by segment</h3><p>Buyer, channel and order size decide who follows up and with what.</p></div>
@@ -598,6 +601,7 @@ script = '''
 })();
 </script>
 <script src="/b2b/wf-b2b-i18n.v2.js" defer></script>
+<script src="/wf-totop.v1.js" defer></script>
 '''
 
 overview, scoring, playbook = label_tables(overview), label_tables(scoring), label_tables(playbook)
