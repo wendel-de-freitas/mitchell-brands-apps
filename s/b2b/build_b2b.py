@@ -11,7 +11,7 @@ sprite = body[body.find('<svg width="0"'):sprite_end]
 logo_tpl = body[body.find('<template id="wflogo">'):body.find('</template>') + 11]
 header = body[body.find('<header class="sitehdr">'):body.find('</header>') + 9]
 footer = body[body.find('<footer class="sitefoot">'):body.find('</footer>') + 9]
-tail = body[body.find("</body><script>'undefined'"):]
+tail = '</body></html>'
 
 # ---------- head ----------
 head = head.replace('<title>Amazon and Walmart Marketplaces | Wendel Freitas</title>',
