@@ -1,0 +1,1638 @@
+{
+"B2B · Demand generation · MQL to SQL · CRM routing": [
+"B2B · Generación de demanda · MQL a SQL · Enrutamiento en CRM",
+"B2B · Geração de demanda · MQL a SQL · Roteamento no CRM"
+],
+"B2B demand generation": [
+"Generación de demanda B2B",
+"Geração de demanda B2B"
+],
+"Illustrative model": [
+"Modelo ilustrativo",
+"Modelo ilustrativo"
+],
+"From inbound interest to qualified sales pipeline: a scored account model, a one-day handoff SLA, routing by segment, and the dashboard the executive team reads every Monday. Every figure is Modeled to show the method.": [
+"Del interés inbound al pipeline de ventas calificado: un modelo de cuentas con puntaje, un SLA de traspaso de un día, enrutamiento por segmento y el tablero que el equipo ejecutivo lee cada lunes. Cada cifra es Modelada para mostrar el método.",
+"Do interesse inbound ao pipeline de vendas qualificado: um modelo de contas com pontuação, um SLA de passagem de um dia, roteamento por segmento e o painel que a diretoria lê toda segunda. Cada número é Modelado para mostrar o método."
+],
+"Dashboard": [
+"Tablero",
+"Painel"
+],
+"Scoring": [
+"Puntaje",
+"Pontuação"
+],
+"Playbook": [
+"Playbook",
+"Playbook"
+],
+"Dashboard · MQL to SQL funnel": [
+"Tablero · Embudo de MQL a SQL",
+"Painel · Funil de MQL a SQL"
+],
+"Pipeline dashboard": [
+"Tablero de pipeline",
+"Painel de pipeline"
+],
+"MQL to SQL acceptance · Modeled": [
+"Aceptación de MQL a SQL · Modelado",
+"Aceitação de MQL a SQL · Modelado"
+],
+"SQLs per month": [
+"SQL por mes",
+"SQLs por mês"
+],
+"Cost per SQL": [
+"Costo por SQL",
+"Custo por SQL"
+],
+"View Case Study →": [
+"Ver caso →",
+"Ver case →"
+],
+"Scoring · Fit + engagement": [
+"Puntaje · Fit + engagement",
+"Pontuação · Fit + engajamento"
+],
+"Lead scoring model": [
+"Modelo de lead scoring",
+"Modelo de lead scoring"
+],
+"MQL threshold out of 100": [
+"Umbral de MQL sobre 100",
+"Limite de MQL em 100"
+],
+"Fit and engagement points": [
+"Puntos de fit y engagement",
+"Pontos de fit e engajamento"
+],
+"30 days": [
+"30 días",
+"30 dias"
+],
+"Engagement decay": [
+"Caducidad del engagement",
+"Decaimento do engajamento"
+],
+"Playbook · First 90 days": [
+"Playbook · Primeros 90 días",
+"Playbook · Primeiros 90 dias"
+],
+"90-day rollout": [
+"Despliegue de 90 días",
+"Implantação em 90 dias"
+],
+"Speed-to-lead SLA": [
+"SLA de velocidad de respuesta",
+"SLA de velocidade de resposta"
+],
+"Handoff steps": [
+"Pasos del traspaso",
+"Etapas da passagem"
+],
+"Week 10": [
+"Semana 10",
+"Semana 10"
+],
+"Executive dashboard live": [
+"Tablero ejecutivo en vivo",
+"Painel executivo no ar"
+],
+"MQL to SQL acceptance": [
+"Aceptación de MQL a SQL",
+"Aceitação de MQL a SQL"
+],
+"128 of 320 MQLs accepted by sales each month · Modeled": [
+"128 de 320 MQL aceptados por ventas cada mes · Modelado",
+"128 de 320 MQLs aceitos por vendas a cada mês · Modelado"
+],
+"Speed to lead": [
+"Velocidad de respuesta",
+"Velocidade de resposta"
+],
+"Median, against a 24-hour SLA": [
+"Mediana, frente a un SLA de 24 horas",
+"Mediana, contra um SLA de 24 horas"
+],
+"Blended across six channels": [
+"Combinado en seis canales",
+"Combinado em seis canais"
+],
+"New customers": [
+"Clientes nuevos",
+"Novos clientes"
+],
+"Per month from 1,000 engaged leads": [
+"Por mes a partir de 1.000 leads activos",
+"Por mês a partir de 1.000 leads engajados"
+],
+"Stage": [
+"Etapa",
+"Etapa"
+],
+"Per month": [
+"Por mes",
+"Por mês"
+],
+"Conversion": [
+"Conversión",
+"Conversão"
+],
+"Owner": [
+"Responsable",
+"Responsável"
+],
+"Service level": [
+"Nivel de servicio",
+"Nível de serviço"
+],
+"Engaged lead": [
+"Lead activo",
+"Lead engajado"
+],
+"Marketing": [
+"Marketing",
+"Marketing"
+],
+"Nurture starts same day": [
+"El nurture empieza el mismo día",
+"O nurture começa no mesmo dia"
+],
+"Routed within 1 hour": [
+"Enrutado en 1 hora",
+"Roteado em 1 hora"
+],
+"Sales": [
+"Ventas",
+"Vendas"
+],
+"First contact in 24 hours": [
+"Primer contacto en 24 horas",
+"Primeiro contato em 24 horas"
+],
+"Opportunity": [
+"Oportunidad",
+"Oportunidade"
+],
+"Proposal in 5 days": [
+"Propuesta en 5 días",
+"Proposta em 5 dias"
+],
+"Closed-won": [
+"Cerrado ganado",
+"Fechado ganho"
+],
+"$1,339 cost per new customer": [
+"US$ 1.339 de costo por cliente nuevo",
+"US$ 1.339 de custo por novo cliente"
+],
+"Scope.": [
+"Alcance.",
+"Escopo."
+],
+"An illustrative model, not a named client result. Volumes, rates and costs are Modeled from published B2B benchmarks and my own operating ranges; the scoring logic, handoff rules and 90-day sequence are the ones I run.": [
+"Un modelo ilustrativo, no el resultado de un cliente concreto. Volúmenes, tasas y costos son Modelados a partir de benchmarks B2B publicados y de mis propios rangos operativos; la lógica de puntaje, las reglas de traspaso y la secuencia de 90 días son las que aplico.",
+"Um modelo ilustrativo, não o resultado de um cliente específico. Volumes, taxas e custos são Modelados a partir de benchmarks B2B publicados e das minhas faixas operacionais; a lógica de pontuação, as regras de passagem e a sequência de 90 dias são as que eu aplico."
+],
+"B2B demand generation sections": [
+"Secciones de generación de demanda B2B",
+"Seções de geração de demanda B2B"
+],
+"B2B Demand Generation: MQL to SQL Pipeline Model | Wendel Freitas": [
+"Generación de demanda B2B: modelo de pipeline de MQL a SQL | Wendel Freitas",
+"Geração de demanda B2B: modelo de pipeline de MQL a SQL | Wendel Freitas"
+],
+"Scoring model": [
+"Modelo de puntaje",
+"Modelo de pontuação"
+],
+"90-day playbook": [
+"Playbook de 90 días",
+"Playbook de 90 dias"
+],
+"Case study · B2B demand generation": [
+"Caso de estudio · Generación de demanda B2B",
+"Case · Geração de demanda B2B"
+],
+"From inbound interest to": [
+"Del interés inbound al",
+"Do interesse inbound ao"
+],
+"qualified sales pipeline": [
+"pipeline de ventas calificado",
+"pipeline de vendas qualificado"
+],
+"A B2B manufacturer sells direct, through distributors and online. Marketing creates demand, but sales time is finite. This is the system I build to decide which accounts earn that time: a scored account model, an MQL to SQL handoff with a one-day SLA, routing by segment, and one dashboard the executive team reviews weekly. Every number on this page is Modeled to show the method, not a client result.": [
+"Un fabricante B2B vende directo, a través de distribuidores y online. Marketing crea demanda, pero el tiempo de ventas es finito. Este es el sistema que construyo para decidir qué cuentas merecen ese tiempo: un modelo de cuentas con puntaje, un traspaso de MQL a SQL con SLA de un día, enrutamiento por segmento y un tablero que el equipo ejecutivo revisa cada semana. Cada número de esta página es Modelado para mostrar el método, no el resultado de un cliente.",
+"Um fabricante B2B vende direto, por distribuidores e online. O marketing cria demanda, mas o tempo de vendas é finito. Este é o sistema que construo para decidir quais contas merecem esse tempo: um modelo de contas com pontuação, uma passagem de MQL a SQL com SLA de um dia, roteamento por segmento e um painel que a diretoria revisa toda semana. Cada número desta página é Modelado para mostrar o método, não o resultado de um cliente."
+],
+"See the dashboard": [
+"Ver el tablero",
+"Ver o painel"
+],
+"Monthly funnel · Modeled": [
+"Embudo mensual · Modelado",
+"Funil mensal · Modelado"
+],
+"Monthly funnel, Modeled": [
+"Embudo mensual, Modelado",
+"Funil mensal, Modelado"
+],
+"Engaged leads": [
+"Leads activos",
+"Leads engajados"
+],
+"Marketing owns": [
+"Lo lleva marketing",
+"Marketing é dono"
+],
+"Sales owns": [
+"Lo lleva ventas",
+"Vendas é dono"
+],
+"Percent = conversion from the stage above": [
+"Porcentaje = conversión desde la etapa anterior",
+"Percentual = conversão a partir da etapa acima"
+],
+"MQL to SQL acceptance, the number the handoff is judged on": [
+"Aceptación de MQL a SQL, el número por el que se juzga el traspaso",
+"Aceitação de MQL a SQL, o número pelo qual a passagem é julgada"
+],
+"Median speed to lead against a 24-hour SLA": [
+"Mediana de velocidad de respuesta frente a un SLA de 24 horas",
+"Mediana de velocidade de resposta contra um SLA de 24 horas"
+],
+"Cost per SQL, blended across paid, content and partners": [
+"Costo por SQL, combinado entre pago, contenido y socios",
+"Custo por SQL, combinado entre mídia paga, conteúdo e parceiros"
+],
+"Weighted pipeline created per month": [
+"Pipeline ponderado creado por mes",
+"Pipeline ponderado criado por mês"
+],
+"Executive dashboard · Modeled": [
+"Tablero ejecutivo · Modelado",
+"Painel executivo · Modelado"
+],
+"One page the executive team reads every Monday": [
+"Una página que el equipo ejecutivo lee cada lunes",
+"Uma página que a diretoria lê toda segunda"
+],
+"Volume first, then quality, then cost. If the first three numbers move the wrong way, the fourth explains why.": [
+"Primero volumen, luego calidad, luego costo. Si los tres primeros números se mueven mal, el cuarto explica por qué.",
+"Primeiro volume, depois qualidade, depois custo. Se os três primeiros números andarem na direção errada, o quarto explica o porquê."
+],
+"MQLs per month": [
+"MQL por mes",
+"MQLs por mês"
+],
+"From 1,000 engaged leads · 32% qualify": [
+"De 1.000 leads activos · 32% califica",
+"De 1.000 leads engajados · 32% qualificam"
+],
+"40% accepted by sales": [
+"40% aceptado por ventas",
+"40% aceitos por vendas"
+],
+"New deals per month": [
+"Negocios nuevos por mes",
+"Novos negócios por mês"
+],
+"51 opportunities · 35% win rate": [
+"51 oportunidades · 35% de cierre",
+"51 oportunidades · 35% de conversão"
+],
+"Cost per deal": [
+"Costo por negocio",
+"Custo por negócio"
+],
+"$24K monthly program spend": [
+"US$ 24K de inversión mensual en el programa",
+"US$ 24K de investimento mensal no programa"
+],
+"Funnel by stage": [
+"Embudo por etapa",
+"Funil por etapa"
+],
+"Who owns each stage, the exit rule, and the service level attached to it.": [
+"Quién lleva cada etapa, la regla de salida y el nivel de servicio asociado.",
+"Quem é dono de cada etapa, a regra de saída e o nível de serviço associado."
+],
+"Exit rule": [
+"Regla de salida",
+"Regra de saída"
+],
+"Email known or gated content opened": [
+"Email conocido o contenido cerrado abierto",
+"E-mail conhecido ou conteúdo fechado aberto"
+],
+"Fit ≥ 30 and engagement ≥ 15, total ≥ 55": [
+"Fit ≥ 30 y engagement ≥ 15, total ≥ 55",
+"Fit ≥ 30 e engajamento ≥ 15, total ≥ 55"
+],
+"Need, decision role, timeline and quantity confirmed": [
+"Necesidad, rol de decisión, plazo y cantidad confirmados",
+"Necessidade, papel de decisão, prazo e quantidade confirmados"
+],
+"Scoped project, budget range, decision process": [
+"Proyecto definido, rango de presupuesto, proceso de decisión",
+"Projeto definido, faixa de orçamento, processo de decisão"
+],
+"First order placed, direct or through a distributor": [
+"Primer pedido realizado, directo o vía distribuidor",
+"Primeiro pedido feito, direto ou via distribuidor"
+],
+"Handed to account management": [
+"Pasa a gestión de cuentas",
+"Passa para gestão de contas"
+],
+"marketing-qualified lead, fit and engagement meet the threshold": [
+"lead calificado por marketing, fit y engagement superan el umbral",
+"lead qualificado por marketing, fit e engajamento atingem o limite"
+],
+"sales-qualified lead, a rep confirmed need, role, timeline and quantity": [
+"lead calificado por ventas, un representante confirmó necesidad, rol, plazo y cantidad",
+"lead qualificado por vendas, um vendedor confirmou necessidade, papel, prazo e quantidade"
+],
+"hours from MQL to first human contact": [
+"horas desde MQL hasta el primer contacto humano",
+"horas do MQL até o primeiro contato humano"
+],
+"Weighted pipeline": [
+"Pipeline ponderado",
+"Pipeline ponderado"
+],
+"opportunity value times stage probability": [
+"valor de la oportunidad por la probabilidad de la etapa",
+"valor da oportunidade vezes a probabilidade da etapa"
+],
+"Volumes, rates and costs are Modeled from published B2B manufacturing benchmarks and my own operating ranges, so the method is visible end to end. In a live engagement each cell is replaced by CRM data in the first two weeks.": [
+"Volúmenes, tasas y costos son Modelados a partir de benchmarks publicados de manufactura B2B y de mis propios rangos operativos, para que el método se vea de punta a punta. En un proyecto real cada celda se reemplaza con datos del CRM en las dos primeras semanas.",
+"Volumes, taxas e custos são Modelados a partir de benchmarks publicados de manufatura B2B e das minhas faixas operacionais, para que o método fique visível de ponta a ponta. Em um projeto real cada célula é substituída por dados do CRM nas duas primeiras semanas."
+],
+"Where qualified pipeline comes from · Modeled": [
+"De dónde sale el pipeline calificado · Modelado",
+"De onde vem o pipeline qualificado · Modelado"
+],
+"Six channels, one cost-per-SQL line": [
+"Seis canales, una línea de costo por SQL",
+"Seis canais, uma linha de custo por SQL"
+],
+"Paid search brings volume, owned and partner channels bring the cheapest SQLs. Budget moves toward the right-hand column every month.": [
+"La búsqueda paga trae volumen; los canales propios y de socios traen los SQL más baratos. El presupuesto se mueve hacia la columna derecha cada mes.",
+"A busca paga traz volume; os canais próprios e de parceiros trazem os SQLs mais baratos. O orçamento migra para a coluna da direita todo mês."
+],
+"Channel": [
+"Canal",
+"Canal"
+],
+"MQLs / month": [
+"MQL / mes",
+"MQLs / mês"
+],
+"MQL to SQL": [
+"MQL a SQL",
+"MQL a SQL"
+],
+"Paid search": [
+"Búsqueda paga",
+"Busca paga"
+],
+"of MQLs": [
+"de los MQL",
+"dos MQLs"
+],
+"per SQL": [
+"por SQL",
+"por SQL"
+],
+"$7.6K spend": [
+"US$ 7,6K de inversión",
+"US$ 7,6K de investimento"
+],
+"Paid social": [
+"Social pago",
+"Social pago"
+],
+"$4.2K spend": [
+"US$ 4,2K de inversión",
+"US$ 4,2K de investimento"
+],
+"SEO and content": [
+"SEO y contenido",
+"SEO e conteúdo"
+],
+"Guides, templates, product pages": [
+"Guías, plantillas, páginas de producto",
+"Guias, templates, páginas de produto"
+],
+"$3.2K content cost": [
+"US$ 3,2K de costo de contenido",
+"US$ 3,2K de custo de conteúdo"
+],
+"Email nurture": [
+"Nurture por email",
+"Nurture por e-mail"
+],
+"Lifecycle and reactivation": [
+"Ciclo de vida y reactivación",
+"Ciclo de vida e reativação"
+],
+"Owned channel": [
+"Canal propio",
+"Canal próprio"
+],
+"Distributor referrals": [
+"Referidos de distribuidores",
+"Indicações de distribuidores"
+],
+"Shared leads from partners": [
+"Leads compartidos por socios",
+"Leads compartilhados por parceiros"
+],
+"Co-op and sell sheets": [
+"Co-op y fichas de venta",
+"Co-op e folhas de venda"
+],
+"Events and trade shows": [
+"Eventos y ferias",
+"Eventos e feiras"
+],
+"Booths, webinars": [
+"Stands, webinars",
+"Estandes, webinars"
+],
+"Seasonal": [
+"Estacional",
+"Sazonal"
+],
+"Reading it.": [
+"Cómo leerlo.",
+"Como ler."
+],
+"Paid search and social produce 52 of 128 SQLs but cost two to three times the owned channels. The playbook shifts 10% of paid budget per quarter into content and distributor programs while volume holds.": [
+"Búsqueda y social pagos producen 52 de 128 SQL, pero cuestan de dos a tres veces más que los canales propios. El playbook mueve 10% del presupuesto pago por trimestre a contenido y programas con distribuidores mientras el volumen se mantiene.",
+"Busca e social pagos produzem 52 de 128 SQLs, mas custam de duas a três vezes mais que os canais próprios. O playbook move 10% do orçamento pago por trimestre para conteúdo e programas com distribuidores enquanto o volume se mantém."
+],
+"Seasonality · Modeled": [
+"Estacionalidad · Modelado",
+"Sazonalidade · Modelado"
+],
+"Budget resets and trade-show season set the rhythm": [
+"Los nuevos presupuestos y la temporada de ferias marcan el ritmo",
+"Novos orçamentos e a temporada de feiras ditam o ritmo"
+],
+"January brings new budgets, September to November brings uniform refreshes, events and holiday merchandise orders. July and December are the troughs.": [
+"Enero trae presupuestos nuevos; de septiembre a noviembre llegan renovaciones de uniformes, eventos y pedidos de fin de año. Julio y diciembre son los valles.",
+"Janeiro traz orçamentos novos; de setembro a novembro vêm renovações de uniformes, eventos e pedidos de fim de ano. Julho e dezembro são os vales."
+],
+"MQLs and SQLs by month": [
+"MQL y SQL por mes",
+"MQLs e SQLs por mês"
+],
+"Spend follows the curve. Paid budgets lift 25% in September and October, nurture does the work in July and December when buyers are away.": [
+"La inversión sigue la curva. Los presupuestos pagos suben 25% en septiembre y octubre; el nurture hace el trabajo en julio y diciembre, cuando los compradores no están.",
+"O investimento segue a curva. Os orçamentos pagos sobem 25% em setembro e outubro; o nurture faz o trabalho em julho e dezembro, quando os compradores estão fora."
+],
+"Routing · Modeled": [
+"Enrutamiento · Modelado",
+"Roteamento · Modelado"
+],
+"Four segments, four motions": [
+"Cuatro segmentos, cuatro abordajes",
+"Quatro segmentos, quatro abordagens"
+],
+"Every SQL is routed by segment, so an enterprise facilities manager and a small-business owner never get the same pitch.": [
+"Cada SQL se enruta por segmento, así que un gerente de instalaciones corporativo y el dueño de una pyme nunca reciben el mismo discurso.",
+"Cada SQL é roteado por segmento, então um gerente de facilities corporativo e o dono de uma pequena empresa nunca recebem o mesmo discurso."
+],
+"Enterprise corporate": [
+"Corporativo",
+"Corporativo"
+],
+"Enterprise": [
+"Corporativo",
+"Corporativo"
+],
+"Facilities, HR, brand": [
+"Instalaciones, RR. HH., marca",
+"Facilities, RH, marca"
+],
+"Share of SQLs": [
+"Parte de los SQL",
+"Parcela dos SQLs"
+],
+"Routed to": [
+"Enrutado a",
+"Roteado para"
+],
+"Direct AE": [
+"Ejecutivo directo",
+"Executivo direto"
+],
+"Motion": [
+"Abordaje",
+"Abordagem"
+],
+"Account plan, samples, pilot": [
+"Plan de cuenta, muestras, piloto",
+"Plano de conta, amostras, piloto"
+],
+"Avg first order": [
+"Primer pedido promedio",
+"Primeiro pedido médio"
+],
+"Sports, teams and events": [
+"Deportes, equipos y eventos",
+"Esportes, times e eventos"
+],
+"Teams and events": [
+"Equipos y eventos",
+"Times e eventos"
+],
+"Event and team managers": [
+"Gestores de eventos y equipos",
+"Gestores de eventos e times"
+],
+"Inside sales": [
+"Ventas internas",
+"Inside sales"
+],
+"Event calendar, rush capacity": [
+"Calendario de eventos, capacidad urgente",
+"Calendário de eventos, capacidade urgente"
+],
+"Distributors and dealers": [
+"Distribuidores y revendedores",
+"Distribuidores e revendedores"
+],
+"Distributors": [
+"Distribuidores",
+"Distribuidores"
+],
+"Partner sales reps": [
+"Vendedores de socios",
+"Vendedores parceiros"
+],
+"Partner team": [
+"Equipo de socios",
+"Time de parceiros"
+],
+"Shared leads, co-branded sheets": [
+"Leads compartidos, fichas co-branded",
+"Leads compartilhados, folhas co-branded"
+],
+"Small business and online": [
+"Pymes y online",
+"Pequenas empresas e online"
+],
+"Small business": [
+"Pymes",
+"Pequenas empresas"
+],
+"Owners, office managers": [
+"Dueños, gerentes de oficina",
+"Donos, gerentes de escritório"
+],
+"Self-serve + nurture": [
+"Autoservicio + nurture",
+"Autoatendimento + nurture"
+],
+"Configurator, reorder flows": [
+"Configurador, flujos de recompra",
+"Configurador, fluxos de recompra"
+],
+"Distributor territory rule.": [
+"Regla de territorio del distribuidor.",
+"Regra de território do distribuidor."
+],
+"A lead inside a distributor's territory goes to that distributor first, and their response is logged on the same CRM record. Attribution stays clean and the partner stays motivated.": [
+"Un lead dentro del territorio de un distribuidor va primero a ese distribuidor, y su respuesta queda registrada en la misma ficha del CRM. La atribución se mantiene limpia y el socio, motivado.",
+"Um lead dentro do território de um distribuidor vai primeiro para esse distribuidor, e a resposta dele fica registrada no mesmo cadastro do CRM. A atribuição fica limpa e o parceiro, motivado."
+],
+"Model it yourself · Modeled": [
+"Modélalo tú mismo · Modelado",
+"Modele você mesmo · Modelado"
+],
+"Move the rates, watch the pipeline": [
+"Mueve las tasas, mira el pipeline",
+"Mova as taxas, veja o pipeline"
+],
+"The same arithmetic the dashboard runs. Drag the sliders to see how acceptance rate and speed change what sales receives.": [
+"La misma aritmética que corre el tablero. Mueve los controles para ver cómo la tasa de aceptación y la velocidad cambian lo que recibe ventas.",
+"A mesma aritmética que o painel roda. Arraste os controles para ver como a taxa de aceitação e a velocidade mudam o que vendas recebe."
+],
+"Engaged leads per month": [
+"Leads activos por mes",
+"Leads engajados por mês"
+],
+"Everyone who gave an email or opened gated content": [
+"Todos los que dejaron un email o abrieron contenido cerrado",
+"Todos que deixaram um e-mail ou abriram conteúdo fechado"
+],
+"MQL rate": [
+"Tasa de MQL",
+"Taxa de MQL"
+],
+"Share of engaged leads that clear the score threshold": [
+"Parte de los leads activos que superan el umbral de puntaje",
+"Parcela dos leads engajados que passam do limite de pontuação"
+],
+"SQL acceptance": [
+"Aceptación de SQL",
+"Aceitação de SQL"
+],
+"Share of MQLs sales confirms after the qualification call": [
+"Parte de los MQL que ventas confirma tras la llamada de calificación",
+"Parcela dos MQLs que vendas confirma após a ligação de qualificação"
+],
+"Win rate from opportunity": [
+"Tasa de cierre desde oportunidad",
+"Taxa de fechamento a partir da oportunidade"
+],
+"40% of SQLs become opportunities in this model": [
+"40% de los SQL se convierten en oportunidades en este modelo",
+"40% dos SQLs viram oportunidades neste modelo"
+],
+"Monthly program spend": [
+"Inversión mensual del programa",
+"Investimento mensal do programa"
+],
+"Paid media, content and partner programs": [
+"Medios pagos, contenido y programas con socios",
+"Mídia paga, conteúdo e programas com parceiros"
+],
+"Opportunities": [
+"Oportunidades",
+"Oportunidades"
+],
+"New customers per month": [
+"Clientes nuevos por mes",
+"Novos clientes por mês"
+],
+"Cost per new customer": [
+"Costo por cliente nuevo",
+"Custo por novo cliente"
+],
+"What the model is built on": [
+"En qué se apoya el modelo",
+"No que o modelo se apoia"
+],
+"Four rules that keep marketing and sales on one page": [
+"Cuatro reglas que mantienen a marketing y ventas en la misma página",
+"Quatro regras que mantêm marketing e vendas na mesma página"
+],
+"Score in the open": [
+"Puntaje a la vista",
+"Pontuação às claras"
+],
+"Every weight is visible. A rep can challenge an account's rank and see exactly why it sits there.": [
+"Cada peso es visible. Un vendedor puede cuestionar el ranking de una cuenta y ver exactamente por qué está ahí.",
+"Cada peso é visível. Um vendedor pode questionar o ranking de uma conta e ver exatamente por que ela está ali."
+],
+"One definition, signed": [
+"Una definición, firmada",
+"Uma definição, assinada"
+],
+"Marketing and sales sign the MQL and SQL criteria together. Changes are versioned in the CRM.": [
+"Marketing y ventas firman juntos los criterios de MQL y SQL. Los cambios se versionan en el CRM.",
+"Marketing e vendas assinam juntos os critérios de MQL e SQL. As mudanças são versionadas no CRM."
+],
+"Route by segment": [
+"Enrutar por segmento",
+"Rotear por segmento"
+],
+"Buyer, channel and order size decide who follows up and with what.": [
+"Comprador, canal y tamaño del pedido deciden quién hace el seguimiento y con qué.",
+"Comprador, canal e tamanho do pedido decidem quem faz o follow-up e com o quê."
+],
+"Treat scores as directional": [
+"Tratar el puntaje como orientativo",
+"Tratar a pontuação como direcional"
+],
+"Contacts are verified before outreach. The model prioritises, people qualify.": [
+"Los contactos se verifican antes del contacto. El modelo prioriza, las personas califican.",
+"Os contatos são verificados antes da abordagem. O modelo prioriza, as pessoas qualificam."
+],
+"Scoring model · Modeled": [
+"Modelo de puntaje · Modelado",
+"Modelo de pontuação · Modelado"
+],
+"Fit says": [
+"El fit dice",
+"O fit diz"
+],
+". Engagement says": [
+". El engagement dice",
+". O engajamento diz"
+],
+"who": [
+"quién",
+"quem"
+],
+"when": [
+"cuándo",
+"quando"
+],
+"A lead becomes an MQL when both halves clear their bar: fit of at least 30 out of 60, engagement of at least 15 out of 40, and a total of 55 or more. One half alone is never enough. A perfect-fit account that has never visited pricing stays in nurture; an eager contact at the wrong company gets a polite self-serve path.": [
+"Un lead se convierte en MQL cuando las dos mitades superan su barra: fit de al menos 30 sobre 60, engagement de al menos 15 sobre 40 y un total de 55 o más. Una mitad sola nunca alcanza. Una cuenta de fit perfecto que nunca visitó precios se queda en nurture; un contacto entusiasta en la empresa equivocada recibe un camino de autoservicio cortés.",
+"Um lead vira MQL quando as duas metades passam da barra: fit de pelo menos 30 em 60, engajamento de pelo menos 15 em 40 e total de 55 ou mais. Uma metade sozinha nunca basta. Uma conta de fit perfeito que nunca visitou preços fica no nurture; um contato animado na empresa errada recebe um caminho de autoatendimento educado."
+],
+"Minimum fit score": [
+"Puntaje mínimo de fit",
+"Pontuação mínima de fit"
+],
+"Minimum engagement score": [
+"Puntaje mínimo de engagement",
+"Pontuação mínima de engajamento"
+],
+"Engagement points decay to zero": [
+"Los puntos de engagement caen a cero",
+"Os pontos de engajamento caem a zero"
+],
+"The two halves": [
+"Las dos mitades",
+"As duas metades"
+],
+"How 100 points are earned": [
+"Cómo se ganan los 100 puntos",
+"Como os 100 pontos são ganhos"
+],
+"Fit": [
+"Fit",
+"Fit"
+],
+"max 60": [
+"máx. 60",
+"máx. 60"
+],
+"Is this an account we want? Firmographic, mostly static, refreshed quarterly.": [
+"¿Es una cuenta que queremos? Firmográfico, casi estático, se actualiza cada trimestre.",
+"É uma conta que queremos? Firmográfico, quase estático, atualizado a cada trimestre."
+],
+"Target industry": [
+"Industria objetivo",
+"Setor-alvo"
+],
+"Corporate, healthcare, hospitality, sports, education": [
+"Corporativo, salud, hotelería, deportes, educación",
+"Corporativo, saúde, hotelaria, esportes, educação"
+],
+"Company size in band": [
+"Tamaño de empresa en rango",
+"Porte da empresa na faixa"
+],
+"100 to 5,000 staff": [
+"De 100 a 5.000 empleados",
+"De 100 a 5.000 funcionários"
+],
+"Buying role present": [
+"Rol comprador presente",
+"Papel comprador presente"
+],
+"Purchasing, facilities, HR, events, brand": [
+"Compras, instalaciones, RR. HH., eventos, marca",
+"Compras, facilities, RH, eventos, marca"
+],
+"Distributor territory match": [
+"Coincide con territorio de distribuidor",
+"Coincide com território de distribuidor"
+],
+"Partner already covers the account": [
+"Un socio ya cubre la cuenta",
+"Um parceiro já cobre a conta"
+],
+"Trigger event": [
+"Evento disparador",
+"Evento gatilho"
+],
+"New contract, rebrand, new location, event": [
+"Nuevo contrato, rebranding, nueva sede, evento",
+"Novo contrato, rebranding, nova unidade, evento"
+],
+"Engagement": [
+"Engagement",
+"Engajamento"
+],
+"max 40": [
+"máx. 40",
+"máx. 40"
+],
+"Is this contact showing buying behaviour now? Behavioural, decays over 30 days.": [
+"¿Este contacto muestra conducta de compra ahora? Conductual, caduca en 30 días.",
+"Este contato mostra comportamento de compra agora? Comportamental, decai em 30 dias."
+],
+"Quote or sample requested": [
+"Pidió cotización o muestra",
+"Pediu cotação ou amostra"
+],
+"Strongest buying signal": [
+"La señal de compra más fuerte",
+"O sinal de compra mais forte"
+],
+"Pricing or MOQ pages, 2+ visits": [
+"Páginas de precios o pedido mínimo, 2+ visitas",
+"Páginas de preço ou pedido mínimo, 2+ visitas"
+],
+"Within 30 days": [
+"En 30 días",
+"Em 30 dias"
+],
+"Technical guide or template downloaded": [
+"Descargó guía técnica o plantilla",
+"Baixou guia técnico ou template"
+],
+"Artwork specs, sizing, materials": [
+"Especificaciones de arte, tallas, materiales",
+"Especificações de arte, tamanhos, materiais"
+],
+"Three or more nurture emails opened": [
+"Abrió tres o más emails de nurture",
+"Abriu três ou mais e-mails de nurture"
+],
+"Across the sequence": [
+"A lo largo de la secuencia",
+"Ao longo da sequência"
+],
+"Webinar or trade-show session": [
+"Webinar o sesión en feria",
+"Webinar ou sessão em feira"
+],
+"Attended, not just registered": [
+"Asistió, no solo se registró",
+"Participou, não só se inscreveu"
+],
+"Why a quote request is worth 15 and a webinar 2.": [
+"Por qué una cotización vale 15 y un webinar 2.",
+"Por que uma cotação vale 15 e um webinar 2."
+],
+"The weights follow what converted to SQL in the last quarter, not what feels important. Engagement weights are re-fitted monthly from accepted and rejected MQLs; fit weights change quarterly.": [
+"Los pesos siguen lo que convirtió a SQL en el último trimestre, no lo que parece importante. Los pesos de engagement se reajustan cada mes con los MQL aceptados y rechazados; los de fit cambian cada trimestre.",
+"Os pesos seguem o que converteu em SQL no último trimestre, não o que parece importante. Os pesos de engajamento são reajustados todo mês com os MQLs aceitos e rejeitados; os de fit mudam a cada trimestre."
+],
+"Worked examples · Modeled": [
+"Ejemplos resueltos · Modelado",
+"Exemplos resolvidos · Modelado"
+],
+"Three leads, three outcomes": [
+"Tres leads, tres resultados",
+"Três leads, três resultados"
+],
+"Facilities manager, 800 staff": [
+"Gerente de instalaciones, 800 empleados",
+"Gerente de facilities, 800 funcionários"
+],
+"Target industry, right size, buying role, no distributor overlap, new location announced: fit 50. Requested a sample and visited pricing twice: engagement 25.": [
+"Industria objetivo, tamaño correcto, rol comprador, sin distribuidor encima, nueva sede anunciada: fit 50. Pidió una muestra y visitó precios dos veces: engagement 25.",
+"Setor-alvo, porte certo, papel comprador, sem distribuidor na área, nova unidade anunciada: fit 50. Pediu amostra e visitou preços duas vezes: engajamento 25."
+],
+"Total 75.": [
+"Total 75.",
+"Total 75."
+],
+"Routed to a direct AE within the hour.": [
+"Enrutado a un ejecutivo directo en menos de una hora.",
+"Roteado para um executivo direto em menos de uma hora."
+],
+"Procurement lead, 12,000 staff": [
+"Líder de compras, 12.000 empleados",
+"Líder de compras, 12.000 funcionários"
+],
+"Nurture": [
+"Nurture",
+"Nurture"
+],
+"Great industry and role but above the size band and inside a distributor's territory: fit 40. Opened three emails, nothing else: engagement 5.": [
+"Buena industria y rol, pero por encima del rango de tamaño y dentro del territorio de un distribuidor: fit 40. Abrió tres emails, nada más: engagement 5.",
+"Bom setor e papel, mas acima da faixa de porte e dentro do território de um distribuidor: fit 40. Abriu três e-mails, nada mais: engajamento 5."
+],
+"Total 45.": [
+"Total 45.",
+"Total 45."
+],
+"Shared with the distributor, stays in nurture.": [
+"Compartido con el distribuidor, sigue en nurture.",
+"Compartilhado com o distribuidor, segue no nurture."
+],
+"Owner, 9-person studio": [
+"Dueño, estudio de 9 personas",
+"Dono, estúdio de 9 pessoas"
+],
+"Self-serve": [
+"Autoservicio",
+"Autoatendimento"
+],
+"Outside the size band, no trigger: fit 20. Requested a quote: engagement 15.": [
+"Fuera del rango de tamaño, sin disparador: fit 20. Pidió cotización: engagement 15.",
+"Fora da faixa de porte, sem gatilho: fit 20. Pediu cotação: engajamento 15."
+],
+"Total 35.": [
+"Total 35.",
+"Total 35."
+],
+"Gets the online configurator and a reorder flow, not a rep's afternoon.": [
+"Recibe el configurador online y un flujo de recompra, no la tarde de un vendedor.",
+"Recebe o configurador online e um fluxo de recompra, não a tarde de um vendedor."
+],
+"Account layer": [
+"Capa de cuentas",
+"Camada de contas"
+],
+"Leads score contacts. Accounts rank companies.": [
+"Los leads puntúan contactos. Las cuentas ordenan empresas.",
+"Leads pontuam contatos. Contas ranqueiam empresas."
+],
+"On top of lead scoring sits a ranked account universe: every target company gets a weighted demand score, and the top tier receives named outreach whether or not anyone there has filled in a form yet.": [
+"Sobre el lead scoring hay un universo de cuentas ordenado: cada empresa objetivo recibe un puntaje de demanda ponderado, y el nivel superior recibe contacto nominal aunque nadie allí haya llenado un formulario todavía.",
+"Sobre o lead scoring há um universo de contas ranqueado: cada empresa-alvo recebe uma pontuação de demanda ponderada, e o nível superior recebe abordagem nominal mesmo que ninguém lá tenha preenchido um formulário ainda."
+],
+"Account demand score": [
+"Puntaje de demanda de la cuenta",
+"Pontuação de demanda da conta"
+],
+"Fit, 40%.": [
+"Fit, 40%.",
+"Fit, 40%."
+],
+"Industry, size, number of buying roles on LinkedIn.": [
+"Industria, tamaño, número de roles compradores en LinkedIn.",
+"Setor, porte, número de papéis compradores no LinkedIn."
+],
+"Channel coverage, 20%.": [
+"Cobertura de canal, 20%.",
+"Cobertura de canal, 20%."
+],
+"Direct territory, distributor territory, or white space.": [
+"Territorio directo, territorio de distribuidor o espacio en blanco.",
+"Território direto, território de distribuidor ou espaço em branco."
+],
+"Trigger events, 20%.": [
+"Eventos disparadores, 20%.",
+"Eventos gatilho, 20%."
+],
+"Contracts, rebrands, expansions, event calendar.": [
+"Contratos, rebrandings, expansiones, calendario de eventos.",
+"Contratos, rebrandings, expansões, calendário de eventos."
+],
+"Recurring demand, 20%.": [
+"Demanda recurrente, 20%.",
+"Demanda recorrente, 20%."
+],
+"Uniform cycles, seasonal programs, reorder history.": [
+"Ciclos de uniformes, programas estacionales, historial de recompra.",
+"Ciclos de uniformes, programas sazonais, histórico de recompra."
+],
+"What the tiers get": [
+"Qué recibe cada nivel",
+"O que cada nível recebe"
+],
+"Tier 1, top 10%.": [
+"Nivel 1, el 10% superior.",
+"Nível 1, os 10% do topo."
+],
+"Named outreach from an AE, samples, a pilot order offer.": [
+"Contacto nominal de un ejecutivo, muestras, oferta de pedido piloto.",
+"Abordagem nominal de um executivo, amostras, oferta de pedido piloto."
+],
+"Tier 2, next 30%.": [
+"Nivel 2, el 30% siguiente.",
+"Nível 2, os 30% seguintes."
+],
+"Segment-specific nurture and retargeting until engagement lifts them.": [
+"Nurture y retargeting por segmento hasta que el engagement los suba.",
+"Nurture e retargeting por segmento até o engajamento subi-los."
+],
+"Tier 3, the rest.": [
+"Nivel 3, el resto.",
+"Nível 3, o restante."
+],
+"General campaigns and the self-serve path.": [
+"Campañas generales y el camino de autoservicio.",
+"Campanhas gerais e o caminho de autoatendimento."
+],
+"Tiers are recomputed monthly; a trigger event can promote an account overnight.": [
+"Los niveles se recalculan cada mes; un evento disparador puede subir una cuenta de un día para otro.",
+"Os níveis são recalculados todo mês; um evento gatilho pode promover uma conta da noite para o dia."
+],
+"Definitions first,": [
+"Primero las definiciones,",
+"Primeiro as definições,"
+],
+"dashboard by week ten": [
+"tablero en la semana diez",
+"painel na semana dez"
+],
+"The order matters. Scoring built before sales agrees on the definitions gets ignored. A dashboard built before the CRM fields are clean reports noise. So the first two weeks are audit and agreement, and nothing automated ships until week three.": [
+"El orden importa. Un puntaje construido antes de que ventas acuerde las definiciones se ignora. Un tablero construido antes de limpiar los campos del CRM reporta ruido. Por eso las dos primeras semanas son auditoría y acuerdo, y nada automático sale antes de la semana tres.",
+"A ordem importa. Uma pontuação construída antes de vendas concordar com as definições é ignorada. Um painel construído antes de limpar os campos do CRM reporta ruído. Por isso as duas primeiras semanas são auditoria e acordo, e nada automatizado sai antes da semana três."
+],
+"Week 2": [
+"Semana 2",
+"Semana 2"
+],
+"MQL and SQL definitions signed by both teams": [
+"Definiciones de MQL y SQL firmadas por ambos equipos",
+"Definições de MQL e SQL assinadas pelos dois times"
+],
+"Week 4": [
+"Semana 4",
+"Semana 4"
+],
+"Scoring live on every new lead": [
+"Puntaje en vivo en cada lead nuevo",
+"Pontuação ao vivo em cada novo lead"
+],
+"Week 6": [
+"Semana 6",
+"Semana 6"
+],
+"First MQL cohort routed with SLA alerts": [
+"Primera cohorte de MQL enrutada con alertas de SLA",
+"Primeira coorte de MQLs roteada com alertas de SLA"
+],
+"Executive dashboard in the Monday meeting": [
+"Tablero ejecutivo en la reunión del lunes",
+"Painel executivo na reunião de segunda"
+],
+"The handoff": [
+"El traspaso",
+"A passagem"
+],
+"Five steps between an MQL and a sales conversation": [
+"Cinco pasos entre un MQL y una conversación de ventas",
+"Cinco etapas entre um MQL e uma conversa de vendas"
+],
+"Threshold cleared": [
+"Umbral superado",
+"Limite atingido"
+],
+"Fit and engagement both pass. The CRM stamps the MQL date and the segment.": [
+"Fit y engagement pasan. El CRM sella la fecha de MQL y el segmento.",
+"Fit e engajamento passam. O CRM carimba a data de MQL e o segmento."
+],
+"Routed in an hour": [
+"Enrutado en una hora",
+"Roteado em uma hora"
+],
+"Segment and territory rules assign an owner: AE, inside sales, partner team or self-serve.": [
+"Las reglas de segmento y territorio asignan responsable: ejecutivo, ventas internas, equipo de socios o autoservicio.",
+"As regras de segmento e território definem o responsável: executivo, inside sales, time de parceiros ou autoatendimento."
+],
+"Contact inside 24 hours": [
+"Contacto en 24 horas",
+"Contato em 24 horas"
+],
+"The SLA clock is visible to both teams. Misses are reviewed weekly, not punished, until the pattern is understood.": [
+"El reloj del SLA es visible para ambos equipos. Los incumplimientos se revisan cada semana, no se castigan, hasta entender el patrón.",
+"O relógio do SLA é visível para os dois times. As falhas são revisadas toda semana, não punidas, até o padrão ser entendido."
+],
+"Qualify or recycle": [
+"Calificar o reciclar",
+"Qualificar ou reciclar"
+],
+"Need, decision role, timeline, quantity. All four confirmed means SQL. Otherwise a rejection reason is required.": [
+"Necesidad, rol de decisión, plazo, cantidad. Los cuatro confirmados significan SQL. Si no, se exige un motivo de rechazo.",
+"Necessidade, papel de decisão, prazo, quantidade. Os quatro confirmados significam SQL. Caso contrário, um motivo de rejeição é obrigatório."
+],
+"Feed the weights": [
+"Alimentar los pesos",
+"Alimentar os pesos"
+],
+"Rejected MQLs go back to nurture with a review date. Monthly, the reasons reshape the scoring weights.": [
+"Los MQL rechazados vuelven a nurture con fecha de revisión. Cada mes, los motivos reajustan los pesos del puntaje.",
+"Os MQLs rejeitados voltam ao nurture com data de revisão. Todo mês, os motivos reajustam os pesos da pontuação."
+],
+"Rejection reasons are the product.": [
+"Los motivos de rechazo son el producto.",
+"Os motivos de rejeição são o produto."
+],
+"\"Wrong fit\", \"no need now\", \"competitor in place\" and \"bad data\" each trigger a different fix: a weight change, a nurture track, a battlecard, or an enrichment rule.": [
+"\"Fit incorrecto\", \"sin necesidad ahora\", \"competidor instalado\" y \"datos malos\" disparan cada uno un arreglo distinto: un cambio de peso, una pista de nurture, una battlecard o una regla de enriquecimiento.",
+"\"Fit errado\", \"sem necessidade agora\", \"concorrente instalado\" e \"dados ruins\" disparam cada um uma correção diferente: uma mudança de peso, uma trilha de nurture, um battlecard ou uma regra de enriquecimento."
+],
+"Six fortnights": [
+"Seis quincenas",
+"Seis quinzenas"
+],
+"Weeks 1 to 2": [
+"Semanas 1 a 2",
+"Semanas 1 a 2"
+],
+"Audit and agree": [
+"Auditar y acordar",
+"Auditar e acordar"
+],
+"CRM fields, UTM tagging, lead sources, current conversion. Sign MQL and SQL definitions.": [
+"Campos del CRM, etiquetas UTM, fuentes de leads, conversión actual. Firmar las definiciones de MQL y SQL.",
+"Campos do CRM, tags UTM, fontes de leads, conversão atual. Assinar as definições de MQL e SQL."
+],
+"Output: signed definitions, data-gap list": [
+"Entrega: definiciones firmadas, lista de brechas de datos",
+"Entrega: definições assinadas, lista de lacunas de dados"
+],
+"Weeks 3 to 4": [
+"Semanas 3 a 4",
+"Semanas 3 a 4"
+],
+"Build scoring": [
+"Construir el puntaje",
+"Construir a pontuação"
+],
+"Fit and engagement scores in the CRM. Routing rules and SLA alerts configured.": [
+"Puntajes de fit y engagement en el CRM. Reglas de enrutamiento y alertas de SLA configuradas.",
+"Pontuações de fit e engajamento no CRM. Regras de roteamento e alertas de SLA configurados."
+],
+"Output: live scoring on new leads": [
+"Entrega: puntaje en vivo en leads nuevos",
+"Entrega: pontuação ao vivo em novos leads"
+],
+"Weeks 5 to 6": [
+"Semanas 5 a 6",
+"Semanas 5 a 6"
+],
+"Launch motions": [
+"Lanzar los abordajes",
+"Lançar as abordagens"
+],
+"Segment nurture tracks, named outreach to Tier 1 accounts, distributor lead sharing.": [
+"Pistas de nurture por segmento, contacto nominal a cuentas de nivel 1, leads compartidos con distribuidores.",
+"Trilhas de nurture por segmento, abordagem nominal às contas de nível 1, compartilhamento de leads com distribuidores."
+],
+"Output: first MQL cohort, partner pilot": [
+"Entrega: primera cohorte de MQL, piloto con socios",
+"Entrega: primeira coorte de MQLs, piloto com parceiros"
+],
+"Weeks 7 to 8": [
+"Semanas 7 a 8",
+"Semanas 7 a 8"
+],
+"Tune": [
+"Ajustar",
+"Ajustar"
+],
+"Review rejection reasons, adjust weights, add quote-request and configurator tracking.": [
+"Revisar motivos de rechazo, ajustar pesos, agregar seguimiento de cotizaciones y configurador.",
+"Revisar motivos de rejeição, ajustar pesos, adicionar rastreamento de cotações e configurador."
+],
+"Output: scoring v2": [
+"Entrega: puntaje v2",
+"Entrega: pontuação v2"
+],
+"Weeks 9 to 10": [
+"Semanas 9 a 10",
+"Semanas 9 a 10"
+],
+"Weekly executive view: volume, acceptance, speed to lead, cost per SQL by channel.": [
+"Vista ejecutiva semanal: volumen, aceptación, velocidad de respuesta, costo por SQL por canal.",
+"Visão executiva semanal: volume, aceitação, velocidade de resposta, custo por SQL por canal."
+],
+"Output: Monday dashboard in use": [
+"Entrega: tablero del lunes en uso",
+"Entrega: painel de segunda em uso"
+],
+"Weeks 11 to 12": [
+"Semanas 11 a 12",
+"Semanas 11 a 12"
+],
+"Plan the quarter": [
+"Planificar el trimestre",
+"Planejar o trimestre"
+],
+"Targets by channel and segment. Automation shortlist: enrichment, routing, reporting, personalisation.": [
+"Metas por canal y segmento. Lista corta de automatización: enriquecimiento, enrutamiento, reportes, personalización.",
+"Metas por canal e segmento. Lista curta de automação: enriquecimento, roteamento, relatórios, personalização."
+],
+"Output: quarterly plan with budget": [
+"Entrega: plan trimestral con presupuesto",
+"Entrega: plano trimestral com orçamento"
+],
+"Metrics": [
+"Métricas",
+"Métricas"
+],
+"What gets reviewed, and how often": [
+"Qué se revisa y con qué frecuencia",
+"O que é revisado e com que frequência"
+],
+"Targets are starting points from the model. Real baselines replace them after the first full month of clean data.": [
+"Las metas son puntos de partida del modelo. Las líneas base reales las reemplazan tras el primer mes completo de datos limpios.",
+"As metas são pontos de partida do modelo. As linhas de base reais as substituem após o primeiro mês completo de dados limpos."
+],
+"Metric": [
+"Métrica",
+"Métrica"
+],
+"Definition": [
+"Definición",
+"Definição"
+],
+"Cadence": [
+"Frecuencia",
+"Frequência"
+],
+"Starting target": [
+"Meta inicial",
+"Meta inicial"
+],
+"MQL volume by channel": [
+"Volumen de MQL por canal",
+"Volume de MQLs por canal"
+],
+"New MQLs by source and segment": [
+"MQL nuevos por fuente y segmento",
+"Novos MQLs por fonte e segmento"
+],
+"Weekly": [
+"Semanal",
+"Semanal"
+],
+"320 / month": [
+"320 / mes",
+"320 / mês"
+],
+"SQLs divided by MQLs accepted by sales": [
+"SQL divididos por MQL aceptados por ventas",
+"SQLs divididos pelos MQLs aceitos por vendas"
+],
+"Median hours from MQL to first human contact": [
+"Mediana de horas desde MQL hasta el primer contacto humano",
+"Mediana de horas do MQL ao primeiro contato humano"
+],
+"Under 4h, SLA 24h": [
+"Menos de 4 h, SLA 24 h",
+"Menos de 4 h, SLA 24 h"
+],
+"SQL to opportunity": [
+"SQL a oportunidad",
+"SQL a oportunidade"
+],
+"Opportunities created divided by SQLs": [
+"Oportunidades creadas divididas por SQL",
+"Oportunidades criadas divididas pelos SQLs"
+],
+"Monthly": [
+"Mensual",
+"Mensal"
+],
+"Opportunity value times stage probability": [
+"Valor de la oportunidad por la probabilidad de la etapa",
+"Valor da oportunidade vezes a probabilidade da etapa"
+],
+"$245K / month": [
+"US$ 245K / mes",
+"US$ 245K / mês"
+],
+"Cost per SQL by channel": [
+"Costo por SQL por canal",
+"Custo por SQL por canal"
+],
+"Channel spend divided by channel SQLs": [
+"Inversión del canal dividida por los SQL del canal",
+"Investimento do canal dividido pelos SQLs do canal"
+],
+"$188 blended": [
+"US$ 188 combinado",
+"US$ 188 combinado"
+],
+"Distributor-sourced pipeline": [
+"Pipeline originado por distribuidores",
+"Pipeline originado por distribuidores"
+],
+"Pipeline created or influenced by partners": [
+"Pipeline creado o influido por socios",
+"Pipeline criado ou influenciado por parceiros"
+],
+"25% of SQLs": [
+"25% de los SQL",
+"25% dos SQLs"
+],
+"Online conversion": [
+"Conversión online",
+"Conversão online"
+],
+"Visit to quote request, visit to order, by page": [
+"Visita a cotización, visita a pedido, por página",
+"Visita para cotação, visita para pedido, por página"
+],
+"Baseline first": [
+"Primero la línea base",
+"Primeiro a linha de base"
+],
+"What I own in this model": [
+"Qué me corresponde en este modelo",
+"O que é meu neste modelo"
+],
+"Head of demand generation, end to end": [
+"Responsable de generación de demanda, de punta a punta",
+"Responsável pela geração de demanda, de ponta a ponta"
+],
+"Design the weights, set the thresholds, re-fit them from accepted and rejected MQLs.": [
+"Diseñar los pesos, fijar los umbrales, reajustarlos con los MQL aceptados y rechazados.",
+"Desenhar os pesos, definir os limites, reajustá-los com os MQLs aceitos e rejeitados."
+],
+"Routing and SLAs": [
+"Enrutamiento y SLA",
+"Roteamento e SLAs"
+],
+"Segment rules, distributor territory rule, the 24-hour clock both teams can see.": [
+"Reglas por segmento, regla de territorio del distribuidor, el reloj de 24 horas que ambos equipos ven.",
+"Regras por segmento, regra de território do distribuidor, o relógio de 24 horas que os dois times veem."
+],
+"Budget": [
+"Presupuesto",
+"Orçamento"
+],
+"Paid, content and partner spend allocated by cost per SQL, moved quarterly toward owned channels.": [
+"Inversión en pago, contenido y socios asignada por costo por SQL, movida cada trimestre hacia canales propios.",
+"Investimento em mídia paga, conteúdo e parceiros alocado por custo por SQL, movido a cada trimestre para canais próprios."
+],
+"Executive reporting": [
+"Reporte ejecutivo",
+"Reporte executivo"
+],
+"The Monday dashboard, the monthly weight review, and the quarterly plan by channel and segment.": [
+"El tablero del lunes, la revisión mensual de pesos y el plan trimestral por canal y segmento.",
+"O painel de segunda, a revisão mensal de pesos e o plano trimestral por canal e segmento."
+],
+"Built on the same tools I run elsewhere on this site: CRM scoring and routing, GA4 with a shared UTM convention, lifecycle email, attribution split by direct, distributor and online.": [
+"Construido con las mismas herramientas que uso en el resto de este sitio: puntaje y enrutamiento en CRM, GA4 con una convención UTM compartida, email de ciclo de vida, atribución separada en directo, distribuidor y online.",
+"Construído com as mesmas ferramentas que uso no restante deste site: pontuação e roteamento no CRM, GA4 com uma convenção UTM compartilhada, e-mail de ciclo de vida, atribuição separada em direto, distribuidor e online."
+],
+"How to read the numbers": [
+"Cómo leer los números",
+"Como ler os números"
+],
+"Modeled, then replaced": [
+"Modelado, luego reemplazado",
+"Modelado, depois substituído"
+],
+"Modeled on this page": [
+"Modelado en esta página",
+"Modelado nesta página"
+],
+"Funnel volumes and conversion rates sit inside published B2B manufacturing ranges and my own operating experience.": [
+"Los volúmenes del embudo y las tasas de conversión están dentro de los rangos publicados de manufactura B2B y de mi propia experiencia operativa.",
+"Os volumes do funil e as taxas de conversão estão dentro das faixas publicadas de manufatura B2B e da minha experiência operacional."
+],
+"Channel mix and cost per SQL follow the usual order: owned and partner channels cheapest, events most expensive per SQL.": [
+"La mezcla de canales y el costo por SQL siguen el orden habitual: canales propios y de socios los más baratos, eventos los más caros por SQL.",
+"O mix de canais e o custo por SQL seguem a ordem usual: canais próprios e de parceiros os mais baratos, eventos os mais caros por SQL."
+],
+"Seasonality assumes January budget resets and a September to November peak.": [
+"La estacionalidad asume presupuestos nuevos en enero y un pico de septiembre a noviembre.",
+"A sazonalidade assume orçamentos novos em janeiro e um pico de setembro a novembro."
+],
+"Replaced in a live engagement": [
+"Reemplazado en un proyecto real",
+"Substituído em um projeto real"
+],
+"Every volume and rate comes from the CRM after the week-two audit.": [
+"Cada volumen y tasa sale del CRM tras la auditoría de la semana dos.",
+"Cada volume e taxa sai do CRM após a auditoria da semana dois."
+],
+"Scoring weights are re-fitted from the client's own accepted and rejected MQLs.": [
+"Los pesos del puntaje se reajustan con los MQL aceptados y rechazados del propio cliente.",
+"Os pesos da pontuação são reajustados com os MQLs aceitos e rejeitados do próprio cliente."
+],
+"Targets are set from the first clean month, not from this page.": [
+"Las metas se fijan con el primer mes limpio, no con esta página.",
+"As metas são definidas a partir do primeiro mês limpo, não desta página."
+],
+"Benchmark context: B2B lead-to-MQL and MQL-to-SQL ranges from": [
+"Contexto de benchmarks: rangos B2B de lead a MQL y de MQL a SQL de",
+"Contexto de benchmarks: faixas B2B de lead a MQL e de MQL a SQL de"
+],
+"; speed-to-lead research from": [
+"; investigación de velocidad de respuesta de",
+"; pesquisa de velocidade de resposta da"
+],
+"Data sources": [
+"Fuentes de datos",
+"Fontes dos dados"
+],
+"This case study is an illustrative model of how I build B2B demand generation. All volumes, rates, costs and targets are Modeled from published benchmarks and my operating ranges; none come from a named client's CRM. The structure, the scoring logic, the handoff rules and the 90-day sequence are the ones I run.": [
+"Este caso es un modelo ilustrativo de cómo construyo generación de demanda B2B. Todos los volúmenes, tasas, costos y metas son Modelados a partir de benchmarks publicados y de mis rangos operativos; ninguno sale del CRM de un cliente concreto. La estructura, la lógica de puntaje, las reglas de traspaso y la secuencia de 90 días son las que aplico.",
+"Este case é um modelo ilustrativo de como construo geração de demanda B2B. Todos os volumes, taxas, custos e metas são Modelados a partir de benchmarks publicados e das minhas faixas operacionais; nenhum vem do CRM de um cliente específico. A estrutura, a lógica de pontuação, as regras de passagem e a sequência de 90 dias são as que eu aplico."
+],
+"Overview": [
+"Resumen",
+"Visão geral"
+],
+"Next": [
+"Siguiente",
+"Próximo"
+],
+"Previous": [
+"Anterior",
+"Anterior"
+],
+"All case studies": [
+"Todos los casos",
+"Todos os cases"
+],
+"More cases": [
+"Más casos",
+"Mais cases"
+],
+"Back to all cases": [
+"Volver a todos los casos",
+"Voltar para todos os cases"
+],
+"Back to overview": [
+"Volver al resumen",
+"Voltar à visão geral"
+],
+"Jan": [
+"Ene",
+"Jan"
+],
+"Feb": [
+"Feb",
+"Fev"
+],
+"Mar": [
+"Mar",
+"Mar"
+],
+"Apr": [
+"Abr",
+"Abr"
+],
+"May": [
+"May",
+"Mai"
+],
+"Jun": [
+"Jun",
+"Jun"
+],
+"Jul": [
+"Jul",
+"Jul"
+],
+"Aug": [
+"Ago",
+"Ago"
+],
+"Sep": [
+"Sep",
+"Set"
+],
+"Oct": [
+"Oct",
+"Out"
+],
+"Nov": [
+"Nov",
+"Nov"
+],
+"Dec": [
+"Dic",
+"Dez"
+],
+"Target band 35% to 45%": [
+"Banda objetivo 35% a 45%",
+"Faixa-alvo 35% a 45%"
+],
+"Median, SLA 24h; under 4h is the goal": [
+"Mediana, SLA 24 h; menos de 4 h es la meta",
+"Mediana, SLA 24 h; menos de 4 h é a meta"
+],
+"Target band $150 to $250 blended": [
+"Banda objetivo US$ 150 a US$ 250 combinado",
+"Faixa-alvo US$ 150 a US$ 250 combinado"
+],
+"Pipeline coverage": [
+"Cobertura de pipeline",
+"Cobertura de pipeline"
+],
+"Weighted pipeline over quota; 3x is healthy": [
+"Pipeline ponderado sobre la cuota; 3x es saludable",
+"Pipeline ponderado sobre a meta; 3x é saudável"
+],
+"Current, Modeled": [
+"Actual, Modelado",
+"Atual, Modelado"
+],
+"Target band": [
+"Banda objetivo",
+"Faixa-alvo"
+],
+"Gauges read left to right; each one has its own scale": [
+"Los medidores se leen de izquierda a derecha; cada uno tiene su propia escala",
+"Os medidores leem da esquerda para a direita; cada um tem sua própria escala"
+],
+"By month": [
+"Por mes",
+"Por mês"
+],
+"MQLs in lime, SQLs in green.": [
+"MQL en lima, SQL en verde.",
+"MQLs em lima, SQLs em verde."
+],
+"By quarter": [
+"Por trimestre",
+"Por trimestre"
+],
+"Share of the year's MQLs.": [
+"Parte de los MQL del año.",
+"Parcela dos MQLs do ano."
+],
+"MQLs / YEAR": [
+"MQL / AÑO",
+"MQLs / ANO"
+],
+"Share of MQLs by quarter": [
+"Parte de los MQL por trimestre",
+"Parcela dos MQLs por trimestre"
+],
+"Budget resets, winter programs": [
+"Nuevos presupuestos, programas de invierno",
+"Novos orçamentos, programas de inverno"
+],
+"Steady, event prep": [
+"Estable, preparación de eventos",
+"Estável, preparação de eventos"
+],
+"July trough, September surge": [
+"Valle de julio, repunte de septiembre",
+"Vale de julho, salto de setembro"
+],
+"Trade shows, holiday orders": [
+"Ferias, pedidos de fin de año",
+"Feiras, pedidos de fim de ano"
+],
+"Geography · Modeled": [
+"Geografía · Modelado",
+"Geografia · Modelado"
+],
+"Where the demand sits on the map": [
+"Dónde está la demanda en el mapa",
+"Onde a demanda está no mapa"
+],
+"A demand index per state, built from the same fit and trigger signals as the lead score: company density in target industries, distributor coverage, events on the calendar. Tap a region to isolate it.": [
+"Un índice de demanda por estado, construido con las mismas señales de fit y disparadores que el lead score: densidad de empresas en industrias objetivo, cobertura de distribuidores, eventos en el calendario. Toca una región para aislarla.",
+"Um índice de demanda por estado, construído com os mesmos sinais de fit e gatilho do lead score: densidade de empresas nos setores-alvo, cobertura de distribuidores, eventos no calendário. Toque em uma região para isolá-la."
+],
+"US demand heat map by state, Modeled": [
+"Mapa de calor de demanda de EE. UU. por estado, Modelado",
+"Mapa de calor de demanda dos EUA por estado, Modelado"
+],
+"Lower demand": [
+"Menor demanda",
+"Menor demanda"
+],
+"Higher demand · colour = region, brightness = index": [
+"Mayor demanda · color = región, brillo = índice",
+"Maior demanda · cor = região, brilho = índice"
+],
+"All regions": [
+"Todas las regiones",
+"Todas as regiões"
+],
+"Northeast": [
+"Noreste",
+"Nordeste"
+],
+"Southeast": [
+"Sureste",
+"Sudeste"
+],
+"Midwest": [
+"Medio Oeste",
+"Meio-Oeste"
+],
+"Southwest": [
+"Suroeste",
+"Sudoeste"
+],
+"West": [
+"Oeste",
+"Oeste"
+],
+"FL, GA, NC, TN lead · hospitality and sports": [
+"Lideran FL, GA, NC, TN · hotelería y deportes",
+"FL, GA, NC, TN lideram · hotelaria e esportes"
+],
+"NY, NJ, PA, MA · corporate and healthcare": [
+"NY, NJ, PA, MA · corporativo y salud",
+"NY, NJ, PA, MA · corporativo e saúde"
+],
+"IL, OH, MI, IN · manufacturing and uniforms": [
+"IL, OH, MI, IN · manufactura y uniformes",
+"IL, OH, MI, IN · manufatura e uniformes"
+],
+"TX, AZ · fast-growing corporate campuses": [
+"TX, AZ · campus corporativos en rápido crecimiento",
+"TX, AZ · campi corporativos em rápido crescimento"
+],
+"CA, WA, CO · tech, events, outdoor": [
+"CA, WA, CO · tecnología, eventos, outdoor",
+"CA, WA, CO · tecnologia, eventos, outdoor"
+],
+"Share of MQLs and SQL acceptance by region. Southeast over-indexes on distributor coverage, which is why its acceptance runs highest.": [
+"Parte de los MQL y aceptación de SQL por región. El Sureste sobreindexa en cobertura de distribuidores, por eso su aceptación es la más alta.",
+"Parcela dos MQLs e aceitação de SQL por região. O Sudeste sobreindexa em cobertura de distribuidores, por isso sua aceitação é a mais alta."
+]
+}
